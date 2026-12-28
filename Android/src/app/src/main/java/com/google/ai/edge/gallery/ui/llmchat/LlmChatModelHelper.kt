@@ -122,6 +122,31 @@ object LlmChatModelHelper : LlmModelHelper {
   /** I-6: peticiones canceladas a mano por el usuario, para no confundir su final con un error. */
   private val manualStops = java.util.concurrent.ConcurrentHashMap<String, AtomicBoolean>()
 
+  /** Firma del sampler con el que se creó la conversación viva de cada modelo LiteRT-LM. */
+  private val samplerFingerprints = java.util.concurrent.ConcurrentHashMap<String, String>()
+
+  private fun isNpuSampler(accelerator: String): Boolean =
+    accelerator == Accelerator.NPU.label || accelerator == Accelerator.TPU.label
+
+  private fun samplerFingerprint(model: Model): String {
+    val accelerator =
+      model.getStringConfigValue(key = ConfigKeys.ACCELERATOR, defaultValue = Accelerator.GPU.label)
+    if (isNpuSampler(accelerator)) return "npu"
+    val topK = model.getIntConfigValue(key = ConfigKeys.TOPK, defaultValue = DEFAULT_TOPK)
+    val topP = model.getFloatConfigValue(key = ConfigKeys.TOPP, defaultValue = DEFAULT_TOPP)
+    val temperature =
+      model.getFloatConfigValue(key = ConfigKeys.TEMPERATURE, defaultValue = DEFAULT_TEMPERATURE)
+    return "$topK|$topP|$temperature"
+  }
+
+  private fun rememberSampler(model: Model) {
+    samplerFingerprints[model.name] = samplerFingerprint(model)
+  }
+
+  /** true si el modelo cambió su muestreo desde que se creó la conversación viva. */
+  fun samplerChanged(model: Model): Boolean =
+    samplerFingerprints[model.name]?.let { it != samplerFingerprint(model) } ?: false
+
   /**
    * I-6 (19/11, segunda ronda): en LiteRT-LM 0.18.1 una `Conversation` que se cancela a mitad queda
    * inservible: los envíos siguientes terminan en 0-3 ms sin ningún token. El chat reutilizaba esa
@@ -339,6 +364,7 @@ object LlmChatModelHelper : LlmModelHelper {
         )
       ExperimentalFlags.enableConversationConstrainedDecoding = false
       model.instance = LlmModelInstance(engine = engine, conversation = conversation)
+      rememberSampler(model)
     } catch (e: Exception) {
       ExperimentalFlags.enableBenchmark = benchmarkBefore
       onDone(cleanUpMediapipeTaskErrorMessage(e.message ?: res(R.string.unknown_error)))
@@ -389,7 +415,7 @@ object LlmChatModelHelper : LlmModelHelper {
           engine.createConversation(
             ConversationConfig(
               samplerConfig =
-                if (accelerator == Accelerator.NPU.label) {
+                if (isNpuSampler(accelerator)) {
                   null
                 } else {
                   SamplerConfig(
@@ -404,6 +430,7 @@ object LlmChatModelHelper : LlmModelHelper {
           )
         ExperimentalFlags.enableConversationConstrainedDecoding = false
         instance.conversation = newConversation
+        rememberSampler(model)
 
         Log.d(TAG, "Resetting done")
       }
@@ -463,7 +490,7 @@ object LlmChatModelHelper : LlmModelHelper {
           instance.engine.createConversation(
             ConversationConfig(
               samplerConfig =
-                if (accelerator == Accelerator.NPU.label) {
+                if (isNpuSampler(accelerator)) {
                   null
                 } else {
                   SamplerConfig(
@@ -477,6 +504,7 @@ object LlmChatModelHelper : LlmModelHelper {
             )
           )
         instance.conversation = newConversation
+        rememberSampler(model)
         Log.d(TAG, "Reset with history done")
       }
     } catch (e: Exception) {
@@ -513,6 +541,7 @@ object LlmChatModelHelper : LlmModelHelper {
         }
         // I-6: al recargar el motor completo la marca de cancelación deja de tener sentido.
         cancelledTurns.remove(model.name)
+        samplerFingerprints.remove(model.name)
 
         // BUG (12:44): la instancia puede no ser de LiteRT (p. ej. un GGUF cargado por otra tarea
         // cuya limpieza llegó aquí de casualidad): el cast duro acababa en ClassCastException y

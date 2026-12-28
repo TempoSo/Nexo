@@ -350,6 +350,11 @@ fun ModelEditDialog(
                   contextTokens =
                     if (model.isLlm && effectiveContext != recommendedContext) effectiveContext
                     else null,
+                  // El muestreo de LiteRT se edita en «Muestreo»: al editar capacidades/motor no se
+                  // debe perder lo que el usuario ya hubiera elegido.
+                  temperature = savedOverrides?.temperature,
+                  topP = savedOverrides?.topP,
+                  topK = savedOverrides?.topK,
                 )
               )
             }

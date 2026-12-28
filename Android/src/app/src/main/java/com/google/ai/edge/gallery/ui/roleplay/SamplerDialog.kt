@@ -24,6 +24,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.google.ai.edge.gallery.R
+import com.google.ai.edge.gallery.data.ConfigKeys
+import com.google.ai.edge.gallery.data.DEFAULT_TEMPERATURE
+import com.google.ai.edge.gallery.data.DEFAULT_TOPK
+import com.google.ai.edge.gallery.data.DEFAULT_TOPP
+import com.google.ai.edge.gallery.data.Model
+import com.google.ai.edge.gallery.data.isGguf
 import com.google.ai.edge.gallery.data.characters.SamplerMode
 import com.google.ai.edge.gallery.data.characters.SamplerPresets
 import com.google.ai.edge.gallery.data.characters.SamplerSettings
@@ -31,12 +37,25 @@ import com.google.ai.edge.gallery.data.characters.SamplerSettingsStore
 import com.google.ai.edge.gallery.ui.home.NexoScaffold
 
 /**
- * Ajustes de muestreo en pantalla completa (solo modelos GGUF). Los modos
- * Default/Creative/Precise traen valores fijos; al tocar cualquier número se pasa a Custom y esos
- * valores se guardan al momento.
+ * Ajustes de muestreo en pantalla completa. Con GGUF muestra la lista completa y los presets
+ * Default/Creative/Precise; con LiteRT-LM (CPU/GPU) solo Temperatura, Top-P y Top-K, que se
+ * guardan por modelo. Con LiteRT-LM en NPU/TPU la tarjeta ni siquiera se muestra en Configuración.
  */
 @Composable
-fun SamplerScreen(onBack: () -> Unit) {
+fun SamplerScreen(
+    onBack: () -> Unit,
+    activeModel: Model? = null,
+    onLiteRtSamplingChange: (Float, Float, Int) -> Unit = { _, _, _ -> },
+) {
+    val liteRt = activeModel != null && !activeModel.isGguf()
+    if (liteRt) {
+        SamplerLiteRtScreen(
+            onBack = onBack,
+            model = activeModel!!,
+            onChange = onLiteRtSamplingChange,
+        )
+        return
+    }
     val context = LocalContext.current
     val store = remember { SamplerSettingsStore(context) }
     var mode by remember { mutableStateOf(store.mode()) }
@@ -92,9 +111,9 @@ fun SamplerScreen(onBack: () -> Unit) {
                 onNew = { name -> store.saveNamedPreset(name, shown); named = store.namedPresets() },
             )
             NumField(stringResource(R.string.rp_temperature), shown.temperature) { v -> edit { it.copy(temperature = v) } }
-            NumField(stringResource(R.string.rp_dyn_temp_range), shown.dynTempRange) { v -> edit { it.copy(dynTempRange = v) } }
-            IntField(stringResource(R.string.rp_top_k), shown.topK) { v -> edit { it.copy(topK = v) } }
             NumField(stringResource(R.string.rp_top_p), shown.topP) { v -> edit { it.copy(topP = v) } }
+            IntField(stringResource(R.string.rp_top_k), shown.topK) { v -> edit { it.copy(topK = v) } }
+            NumField(stringResource(R.string.rp_dyn_temp_range), shown.dynTempRange) { v -> edit { it.copy(dynTempRange = v) } }
             NumField(stringResource(R.string.rp_min_p), shown.minP) { v -> edit { it.copy(minP = v) } }
             NumField(stringResource(R.string.rp_xtc_probability), shown.xtcProbability) { v -> edit { it.copy(xtcProbability = v) } }
             NumField(stringResource(R.string.rp_xtc_threshold), shown.xtcThreshold) { v -> edit { it.copy(xtcThreshold = v) } }
@@ -103,6 +122,51 @@ fun SamplerScreen(onBack: () -> Unit) {
             NumField(stringResource(R.string.rp_dry_multiplier), shown.dryMultiplier) { v -> edit { it.copy(dryMultiplier = v) } }
             NumField(stringResource(R.string.rp_dry_base), shown.dryBase) { v -> edit { it.copy(dryBase = v) } }
             IntField(stringResource(R.string.rp_dry_allowed_length), shown.dryAllowedLength) { v -> edit { it.copy(dryAllowedLength = v) } }
+            Spacer(Modifier.height(24.dp))
+        }
+    }
+}
+
+@Composable
+private fun SamplerLiteRtScreen(
+    onBack: () -> Unit,
+    model: Model,
+    onChange: (Float, Float, Int) -> Unit,
+) {
+    var temperature by remember(model.name) {
+        mutableStateOf(model.getFloatConfigValue(ConfigKeys.TEMPERATURE, DEFAULT_TEMPERATURE))
+    }
+    var topP by remember(model.name) {
+        mutableStateOf(model.getFloatConfigValue(ConfigKeys.TOPP, DEFAULT_TOPP))
+    }
+    var topK by remember(model.name) {
+        mutableStateOf(model.getIntConfigValue(ConfigKeys.TOPK, DEFAULT_TOPK))
+    }
+    fun save(newTemperature: Float = temperature, newTopP: Float = topP, newTopK: Int = topK) {
+        // El campo puede quedar a medio escribir (p. ej. "0."): se guarda tal cual en el estado
+        // local y el saneado de rangos lo hace ModelManagerViewModel al persistir.
+        temperature = newTemperature
+        topP = newTopP
+        topK = newTopK
+        onChange(temperature, topP, topK)
+    }
+    NexoScaffold(
+        title = stringResource(R.string.rp_sampler_title),
+        subtitle = stringResource(R.string.rp_sampler_subtitle_litert),
+        onBack = onBack,
+    ) {
+        Column(
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                stringResource(R.string.rp_sampler_intro_litert),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            NumField(stringResource(R.string.rp_temperature), temperature) { v -> save(newTemperature = v) }
+            NumField(stringResource(R.string.rp_top_p), topP) { v -> save(newTopP = v) }
+            IntField(stringResource(R.string.rp_top_k), topK) { v -> save(newTopK = v) }
             Spacer(Modifier.height(24.dp))
         }
     }

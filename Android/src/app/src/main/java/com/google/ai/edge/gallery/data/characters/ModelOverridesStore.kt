@@ -3,9 +3,10 @@ package com.google.ai.edge.gallery.data.characters
 import android.content.Context
 
 /**
- * Ajustes por modelo que el usuario cambia desde «Modelos → Editar»: qué capacidades tiene (imagen,
- * audio, pensamiento, Mobile Actions), con qué motor se ejecuta (CPU/GPU/NPU) y con qué motor corre
- * el codificador de imagen cuando el modelo lee fotos ([visionAccelerator]).
+ * Ajustes por modelo que el usuario cambia desde «Modelos → Editar» y «Muestreo»: qué capacidades
+ * tiene (imagen, audio, pensamiento, Mobile Actions), con qué motor se ejecuta (CPU/GPU/NPU), con
+ * qué motor corre el codificador de imagen cuando lee fotos ([visionAccelerator]) y, en LiteRT-LM,
+ * su temperatura, Top-P y Top-K propios.
  *
  * La allowlist y los modelos importados se vuelven a leer en cada arranque, así que estos ajustes se
  * guardan aparte y se reaplican a las instancias nuevas ([ModelManagerViewModel.processTasks]).
@@ -24,6 +25,10 @@ class ModelOverridesStore(context: Context) {
     val visionAccelerator: String? = null,
     /** Contexto máximo elegido en «Modelos → Editar»; `null` = recomendado por RAM/modelo. */
     val contextTokens: Int? = null,
+    /** Muestreo de LiteRT-LM (CPU/GPU); `null` = valores propios del modelo. */
+    val temperature: Float? = null,
+    val topP: Float? = null,
+    val topK: Int? = null,
   ) {
     val isEmpty: Boolean
       get() =
@@ -33,7 +38,10 @@ class ModelOverridesStore(context: Context) {
           supportMobileActions == null &&
           accelerator.isNullOrBlank() &&
           visionAccelerator.isNullOrBlank() &&
-          contextTokens == null
+          contextTokens == null &&
+          temperature == null &&
+          topP == null &&
+          topK == null
   }
 
   fun load(modelName: String): Overrides? {
@@ -49,6 +57,10 @@ class ModelOverridesStore(context: Context) {
           prefs.getString(key + KEY_VISION_ACCELERATOR, null)?.takeIf { it.isNotBlank() },
         contextTokens =
           if (prefs.contains(key + KEY_CONTEXT)) prefs.getInt(key + KEY_CONTEXT, 0) else null,
+        temperature =
+          if (prefs.contains(key + KEY_TEMPERATURE)) prefs.getFloat(key + KEY_TEMPERATURE, 0f) else null,
+        topP = if (prefs.contains(key + KEY_TOP_P)) prefs.getFloat(key + KEY_TOP_P, 0f) else null,
+        topK = if (prefs.contains(key + KEY_TOP_K)) prefs.getInt(key + KEY_TOP_K, 0) else null,
       )
     return overrides.takeUnless { it.isEmpty }
   }
@@ -66,6 +78,12 @@ class ModelOverridesStore(context: Context) {
     else editor.putString(key + KEY_VISION_ACCELERATOR, overrides.visionAccelerator)
     if (overrides.contextTokens == null) editor.remove(key + KEY_CONTEXT)
     else editor.putInt(key + KEY_CONTEXT, overrides.contextTokens)
+    if (overrides.temperature == null) editor.remove(key + KEY_TEMPERATURE)
+    else editor.putFloat(key + KEY_TEMPERATURE, overrides.temperature)
+    if (overrides.topP == null) editor.remove(key + KEY_TOP_P)
+    else editor.putFloat(key + KEY_TOP_P, overrides.topP)
+    if (overrides.topK == null) editor.remove(key + KEY_TOP_K)
+    else editor.putInt(key + KEY_TOP_K, overrides.topK)
     editor.apply()
   }
 
@@ -81,6 +99,9 @@ class ModelOverridesStore(context: Context) {
       KEY_ACCELERATOR,
       KEY_VISION_ACCELERATOR,
       KEY_CONTEXT,
+      KEY_TEMPERATURE,
+      KEY_TOP_P,
+      KEY_TOP_K,
     ).forEach { editor.remove(key + it) }
     editor.apply()
   }
@@ -103,5 +124,8 @@ class ModelOverridesStore(context: Context) {
     const val KEY_ACCELERATOR = "accelerator"
     const val KEY_VISION_ACCELERATOR = "vision_accelerator"
     const val KEY_CONTEXT = "context_tokens"
+    const val KEY_TEMPERATURE = "temperature"
+    const val KEY_TOP_P = "top_p"
+    const val KEY_TOP_K = "top_k"
   }
 }

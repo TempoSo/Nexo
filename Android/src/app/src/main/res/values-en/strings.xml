@@ -553,8 +553,10 @@ Any use of an Agent Skill is subject to the applicable terms for that Skill.</st
   <string name="rp_new_group">New group</string>
   <string name="rp_create_group">Create group</string>
   <string name="rp_sampler_title">Sampling</string>
-  <string name="rp_sampler_subtitle">Temperature, Min-P, XTC, DRY and your presets · GGUF models only</string>
-  <string name="rp_sampler_intro">Controls how creative or repetitive the response is. Changes apply on the next message. LiteRT uses its own model settings.</string>
+  <string name="rp_sampler_subtitle">Temperature, Top-P, Top-K, Min-P, XTC, DRY and your presets</string>
+  <string name="rp_sampler_intro">Controls how creative or repetitive the response is on GGUF models. Changes apply on the next message.</string>
+  <string name="rp_sampler_subtitle_litert">Temperature, Top-P and Top-K · LiteRT-LM</string>
+  <string name="rp_sampler_intro_litert">Sampling settings for this LiteRT-LM model (CPU or GPU). Changes apply on the next message.</string>
   <string name="rp_temperature">Temperature</string>
   <string name="rp_dyn_temp_range">Dynamic temp. range (0 = fixed)</string>
   <string name="rp_top_k">Top-K (0 = disabled)</string>
@@ -1361,7 +1363,7 @@ Any use of an Agent Skill is subject to the applicable terms for that Skill.</st
   <string name="rpmain_appearance">Appearance</string>
   <string name="rpmain_appearance_subtitle">Light/dark theme and color palette (Material You or Nexo palettes)</string>
   <string name="rpmain_sampler">Sampling</string>
-  <string name="rpmain_sampler_subtitle">Temperature, Min-P, XTC, DRY and saved presets</string>
+  <string name="rpmain_sampler_subtitle">Temperature, Top-P, Top-K, Min-P, XTC, DRY and saved presets</string>
   <string name="rpmain_engine_perf">Engine performance</string>
   <string name="rpmain_engine_perf_subtitle">Threads, batch, flash attention and vision</string>
   <string name="rpmain_support_section">Support and data</string>

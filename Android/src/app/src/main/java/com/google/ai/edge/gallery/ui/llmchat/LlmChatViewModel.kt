@@ -714,17 +714,23 @@ open class LlmChatViewModelBase(protected val context: Context) : ChatViewModel(
       lastMemorySummary = summary
       val reason =
         if (extraDrop > 0) LiteRtSessionSync.Reason.WINDOW_DROP else baseReason
+      val samplerChanged = helper.samplerChanged(model)
       com.google.ai.edge.gallery.data.characters.LiteRtPerf.lastResetReason =
-        if (reason == LiteRtSessionSync.Reason.NONE) "" else reason.name
-      if (reason != LiteRtSessionSync.Reason.NONE) {
+        when {
+          reason != LiteRtSessionSync.Reason.NONE -> reason.name
+          samplerChanged -> "SAMPLER_CHANGED"
+          else -> ""
+        }
+      if (reason != LiteRtSessionSync.Reason.NONE || samplerChanged) {
+        val why = if (reason != LiteRtSessionSync.Reason.NONE) reason.name else "SAMPLER_CHANGED"
         Log.i(
           TAG,
-          "LiteRT '${model.name}': se recrea la conversación (motivo=$reason, " +
+          "LiteRT '${model.name}': se recrea la conversación (motivo=$why, " +
             "historial=${previous.size}, prompt=${prompt.length} chars, descartes=$dropped)",
         )
       }
 
-      if (reason != LiteRtSessionSync.Reason.NONE) {
+      if (reason != LiteRtSessionSync.Reason.NONE || samplerChanged) {
         val window = previous.take(keep) + previous.drop(keep + dropped)
         helper.resetConversationWithHistory(
           model = model,

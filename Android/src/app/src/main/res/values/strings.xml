@@ -553,8 +553,10 @@ Cualquier uso de una Habilidad del agente está sujeto a los términos aplicable
   <string name="rp_new_group">Nuevo grupo</string>
   <string name="rp_create_group">Crear grupo</string>
   <string name="rp_sampler_title">Muestreo</string>
-  <string name="rp_sampler_subtitle">Temperatura, Min-P, XTC, DRY y tus presets · solo modelos GGUF</string>
-  <string name="rp_sampler_intro">Controla qué tan creativa o repetitiva es la respuesta. Los cambios se aplican en el siguiente mensaje. LiteRT usa sus propios ajustes del modelo.</string>
+  <string name="rp_sampler_subtitle">Temperatura, Top-P, Top-K, Min-P, XTC, DRY y tus presets</string>
+  <string name="rp_sampler_intro">Controla qué tan creativa o repetitiva es la respuesta en modelos GGUF. Los cambios se aplican en el siguiente mensaje.</string>
+  <string name="rp_sampler_subtitle_litert">Temperatura, Top-P y Top-K · LiteRT-LM</string>
+  <string name="rp_sampler_intro_litert">Ajustes de muestreo para este modelo LiteRT-LM (CPU o GPU). Los cambios se aplican en el siguiente mensaje.</string>
   <string name="rp_temperature">Temperatura</string>
   <string name="rp_dyn_temp_range">Rango de temp. dinámica (0 = fija)</string>
   <string name="rp_top_k">Top-K (0 = desactivado)</string>
@@ -1361,7 +1363,7 @@ Cualquier uso de una Habilidad del agente está sujeto a los términos aplicable
   <string name="rpmain_appearance">Apariencia</string>
   <string name="rpmain_appearance_subtitle">Tema claro/oscuro y paleta de colores (Material You o paletas Nexo)</string>
   <string name="rpmain_sampler">Muestreo</string>
-  <string name="rpmain_sampler_subtitle">Temperatura, Min-P, XTC, DRY y ajustes guardados</string>
+  <string name="rpmain_sampler_subtitle">Temperatura, Top-P, Top-K, Min-P, XTC, DRY y ajustes guardados</string>
   <string name="rpmain_engine_perf">Rendimiento del motor</string>
   <string name="rpmain_engine_perf_subtitle">Hilos, batch, flash attention y visión</string>
   <string name="rpmain_support_section">Soporte y datos</string>

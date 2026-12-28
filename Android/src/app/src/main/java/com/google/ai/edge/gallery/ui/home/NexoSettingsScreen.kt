@@ -39,6 +39,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.google.ai.edge.gallery.R
+import com.google.ai.edge.gallery.data.Accelerator
+import com.google.ai.edge.gallery.data.ConfigKeys
+import com.google.ai.edge.gallery.data.Model
+import com.google.ai.edge.gallery.data.isGguf
 import com.google.ai.edge.gallery.data.characters.LogExporter
 import com.google.ai.edge.gallery.i18n.NexoLocale
 import com.google.ai.edge.gallery.ui.modelmanager.ModelManagerViewModel
@@ -56,12 +60,24 @@ import kotlinx.coroutines.withContext
 fun NexoSettingsScreen(
   onBack: () -> Unit,
   onOpenInference: () -> Unit,
-  activeModelIsGguf: Boolean = false,
+  activeModel: Model? = null,
   viewModel: RoleplayViewModel = hiltViewModel(),
   modelManagerViewModel: ModelManagerViewModel = hiltViewModel(),
 ) {
   val context = LocalContext.current
   val scope = rememberCoroutineScope()
+  val activeModelIsGguf = activeModel?.isGguf() == true
+  val activeModelAccelerator =
+    activeModel?.takeIf { !activeModelIsGguf }?.let { model ->
+      model.getStringConfigValue(
+        ConfigKeys.ACCELERATOR,
+        model.accelerators.firstOrNull()?.label ?: Accelerator.CPU.label,
+      )
+    }
+  val activeModelIsNpu =
+    activeModelAccelerator == Accelerator.NPU.label || activeModelAccelerator == Accelerator.TPU.label
+  val showSamplerCard =
+    activeModelIsGguf || (activeModel != null && !activeModelIsGguf && !activeModelIsNpu)
   var showTts by remember { mutableStateOf(false) }
   var showNexoSettings by rememberSaveable { mutableStateOf(false) }
   var showAppearance by remember { mutableStateOf(false) }
@@ -130,7 +146,14 @@ fun NexoSettingsScreen(
         onOpenAppearance = { showAppearance = true },
       )
     showTts -> TtsSettingsScreen(onBack = { showTts = false })
-    showSampler -> SamplerScreen(onBack = { showSampler = false })
+    showSampler && showSamplerCard ->
+      SamplerScreen(
+        onBack = { showSampler = false },
+        activeModel = activeModel,
+        onLiteRtSamplingChange = { temperature, topP, topK ->
+          activeModel?.let { modelManagerViewModel.saveLiteRtSampling(it, temperature, topP, topK) }
+        },
+      )
     showPerf -> EnginePerfScreen(onBack = { showPerf = false })
     else -> NexoScaffold(title = stringResource(R.string.rpmain_settings_title), subtitle = stringResource(R.string.rpmain_settings_subtitle), onBack = onBack) {
     Column(
@@ -155,15 +178,17 @@ fun NexoSettingsScreen(
         onClick = { showNexoSettings = true },
       )
 
-      // Muestreo y rendimiento solo se aplican a modelos GGUF (llama.cpp): con un LiteRT-LM activo
-      // no tienen efecto, así que se ocultan igual que «Visión LLM (solo GGUF)» en Inferencia.
-      if (activeModelIsGguf) {
+      // Muestreo: GGUF completo; LiteRT-LM solo Temperatura/Top-P/Top-K en CPU/GPU (en NPU/TPU
+      // LiteRT ignora el sampler, así que la tarjeta se oculta). Rendimiento sigue siendo solo GGUF.
+      if (showSamplerCard) {
         NexoActionCard(
           icon = Icons.Rounded.Tune,
           title = stringResource(R.string.rpmain_sampler),
           subtitle = stringResource(R.string.rpmain_sampler_subtitle),
           onClick = { showSampler = true },
         )
+      }
+      if (activeModelIsGguf) {
         NexoActionCard(
           icon = Icons.Rounded.Speed,
           title = stringResource(R.string.rpmain_engine_perf),

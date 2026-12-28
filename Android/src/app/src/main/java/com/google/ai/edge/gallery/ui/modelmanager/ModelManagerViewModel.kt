@@ -49,6 +49,7 @@ import com.google.ai.edge.gallery.data.RuntimeType
 import com.google.ai.edge.gallery.data.SOC
 import com.google.ai.edge.gallery.data.TMP_FILE_EXT
 import com.google.ai.edge.gallery.data.Task
+import com.google.ai.edge.gallery.data.isGguf
 import com.google.ai.edge.gallery.data.ValueType
 import com.google.ai.edge.gallery.data.createLlmChatConfigs
 import com.google.ai.edge.gallery.data.characters.EnginePerfStore
@@ -340,6 +341,16 @@ constructor(
       // configValues, que es lo que leen el motor, el planeador y el indicador del chat.
       model.configValues = model.configValues + (ConfigKeys.MAX_TOKENS.label to contextTokens)
     }
+    // Muestreo propio de LiteRT-LM elegido en «Configuración → Muestreo» (solo CPU/GPU lo usan).
+    overrides?.temperature?.let {
+      model.configValues = model.configValues + (ConfigKeys.TEMPERATURE.label to it.coerceIn(0f, 5f))
+    }
+    overrides?.topP?.let {
+      model.configValues = model.configValues + (ConfigKeys.TOPP.label to it.coerceIn(0.01f, 1f))
+    }
+    overrides?.topK?.let {
+      model.configValues = model.configValues + (ConfigKeys.TOPK.label to it.coerceIn(0, 1000))
+    }
   }
 
   /** RAM total del dispositivo en GB, para el contexto recomendado. */
@@ -352,6 +363,23 @@ constructor(
   /** Ajustes guardados de un modelo, o `null` si el usuario nunca lo ha editado. */
   fun loadModelOverrides(model: Model): ModelOverridesStore.Overrides? =
     modelOverridesStore.load(model.name)
+
+  /** Guarda el muestreo propio de un modelo LiteRT-LM (CPU/GPU) desde la pantalla «Muestreo». */
+  fun saveLiteRtSampling(model: Model, temperature: Float, topP: Float, topK: Int) {
+    if (!model.isLlm || model.isGguf()) return
+    val current = loadModelOverrides(model) ?: ModelOverridesStore.Overrides()
+    modelOverridesStore.save(
+      model.name,
+      current.copy(
+        temperature = temperature.coerceIn(0f, 5f),
+        topP = topP.coerceIn(0.01f, 1f),
+        topK = topK.coerceIn(0, 1000),
+      ),
+    )
+    applyModelOverrides(model)
+    updateConfigValuesUpdateTrigger()
+    _uiState.update { it.copy(modelImportingUpdateTrigger = System.currentTimeMillis()) }
+  }
 
   /** Guarda y aplica al momento las capacidades y el motor elegidos para un modelo. */
   fun saveModelOverrides(model: Model, overrides: ModelOverridesStore.Overrides) {

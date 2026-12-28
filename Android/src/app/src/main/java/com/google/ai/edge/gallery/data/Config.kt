@@ -283,11 +283,11 @@ fun createLlmChatConfigs(
     listOf(
         maxTokensConfig,
         NumberSliderConfig(
-          key = ConfigKeys.TOPK,
-          sliderMin = 5f,
-          sliderMax = 100f,
-          defaultValue = defaultTopK.toFloat(),
-          valueType = ValueType.INT,
+          key = ConfigKeys.TEMPERATURE,
+          sliderMin = 0.0f,
+          sliderMax = 2.0f,
+          defaultValue = defaultTemperature,
+          valueType = ValueType.FLOAT,
         ),
         NumberSliderConfig(
           key = ConfigKeys.TOPP,
@@ -297,11 +297,11 @@ fun createLlmChatConfigs(
           valueType = ValueType.FLOAT,
         ),
         NumberSliderConfig(
-          key = ConfigKeys.TEMPERATURE,
-          sliderMin = 0.0f,
-          sliderMax = 2.0f,
-          defaultValue = defaultTemperature,
-          valueType = ValueType.FLOAT,
+          key = ConfigKeys.TOPK,
+          sliderMin = 5f,
+          sliderMax = 100f,
+          defaultValue = defaultTopK.toFloat(),
+          valueType = ValueType.INT,
         ),
         SegmentedButtonConfig(
           key = ConfigKeys.ACCELERATOR,

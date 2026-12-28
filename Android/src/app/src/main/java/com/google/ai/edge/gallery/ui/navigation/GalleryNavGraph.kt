@@ -437,7 +437,7 @@ fun GalleryNavHost(
       com.google.ai.edge.gallery.ui.home.NexoSettingsScreen(
         onBack = { navController.navigateUp() },
         onOpenInference = { navController.navigate(ROUTE_INFERENCE) },
-        activeModelIsGguf = activeModel?.isGguf() == true,
+        activeModel = activeModel,
       )
     }
 
