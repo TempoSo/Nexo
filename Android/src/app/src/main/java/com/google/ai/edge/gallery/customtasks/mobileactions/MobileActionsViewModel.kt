@@ -163,7 +163,8 @@ constructor(@ApplicationContext private val appContext: Context) : ViewModel() {
       }
 
       conversation
-        .sendMessageAsync(Contents.of(contents))
+        // LiteRT-LM 0.21 deprecó sendMessageAsync en favor de sendMessageStream.
+        .sendMessageStream(Contents.of(contents))
         .catch {
           Log.e(TAG, "Failed to run inference", it)
           onError(it.message ?: "Unknown error")

@@ -109,7 +109,11 @@ dependencies {
   implementation("cn.enaium.rnnoise:rnnoise-kmp:1.0.2-fixed.0.2.0")
   // PocketTTS vía MediaPipe + LiteRT (voces laterales PKTV). 1.5.0 corrige el bucle/memoria de
   // versiones anteriores y trae solo el .so arm64 (8,4 MB).
-  implementation("com.google.mediapipe:tasks-audio:1.5.0")
+  // LiteRT-LM 0.21 incluye litert-ynnpack (sustituto de litert con su propio libLiteRt.so); se
+  // excluye el litert 2.4.2 de MediaPipe para no empaquetar dos libLiteRt.so distintas.
+  implementation("com.google.mediapipe:tasks-audio:1.5.0") {
+    exclude(group = "com.google.ai.edge.litert", module = "litert")
+  }
   implementation(libs.commonmark)
   implementation(libs.richtext)
   implementation(libs.tflite)

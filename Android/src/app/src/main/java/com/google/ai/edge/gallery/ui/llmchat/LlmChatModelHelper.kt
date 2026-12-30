@@ -47,6 +47,8 @@ import com.google.ai.edge.litertlm.Message
 import com.google.ai.edge.litertlm.MessageCallback
 import com.google.ai.edge.litertlm.ModelInfo
 import com.google.ai.edge.litertlm.SamplerConfig
+import com.google.ai.edge.litertlm.SpeculativeDecodingConfig
+import com.google.ai.edge.litertlm.SpeculativeDecodingMode
 import com.google.ai.edge.litertlm.ToolProvider
 import java.io.ByteArrayOutputStream
 import java.util.concurrent.CancellationException
@@ -239,7 +241,10 @@ object LlmChatModelHelper : LlmModelHelper {
     Log.d(TAG, "Preferred backend: $preferredBackend")
 
     val modelPath = model.getPath(context = context)
-    fun configFor(withImage: Boolean, withAudio: Boolean) =
+    // LiteRT-LM 0.21 configura la decodificación especulativa por motor con
+    // SpeculativeDecodingConfig; el antiguo ExperimentalFlags.enableSpeculativeDecoding quedó
+    // deprecado. Se fija el modo en cada intento para no dejar estado global entre motores.
+    fun configFor(withImage: Boolean, withAudio: Boolean, withSpeculative: Boolean) =
       EngineConfig(
         modelPath = modelPath,
         backend = preferredBackend,
@@ -250,6 +255,10 @@ object LlmChatModelHelper : LlmModelHelper {
           if (modelPath.startsWith("/data/local/tmp"))
             context.getExternalFilesDir(null)?.absolutePath
           else null,
+        speculativeDecodingConfig =
+          SpeculativeDecodingConfig(
+            mode = if (withSpeculative) SpeculativeDecodingMode.ON else SpeculativeDecodingMode.OFF,
+          ),
       )
 
     // Renderización de métricas: sin esta marca el nativo no rellena BenchmarkInfo y no podemos
@@ -313,13 +322,8 @@ object LlmChatModelHelper : LlmModelHelper {
             TAG,
             "Creating engine: image=$withImage audio=$withAudio speculative=$withSpeculative",
           )
-          ExperimentalFlags.enableSpeculativeDecoding = withSpeculative
-          candidate = Engine(configFor(withImage, withAudio))
-          try {
-            candidate.initialize()
-          } finally {
-            ExperimentalFlags.enableSpeculativeDecoding = false
-          }
+          candidate = Engine(configFor(withImage, withAudio, withSpeculative))
+          candidate.initialize()
           created = candidate
           if (useSpeculative && !withSpeculative) {
             // El motor no pudo arrancar con decodificación especulativa: se deja constancia en el
@@ -720,7 +724,8 @@ object LlmChatModelHelper : LlmModelHelper {
       }
 
       try {
-        conversation.sendMessageAsync(
+        // LiteRT-LM 0.21 deprecó sendMessageAsync en favor de sendMessageStream (misma firma).
+        conversation.sendMessageStream(
           Contents.of(contents),
           object : MessageCallback {
             override fun onMessage(message: Message) {
