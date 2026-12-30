@@ -401,6 +401,14 @@ object TtsManager {
   /** Pocket: por encima de esto se considera bucle/repetição del modelo y se reintenta partido. */
   private const val POCKET_MAX_MS_PER_CHAR = 125.0
 
+  /**
+   * Límite de audio pre-renderizado para la app «Texto a voz» con Pocket (3 min, mismo tope que el
+   * WAV exportable). Pocket en CPU puede ir a RTF > 1; para un documento se sintetiza todo antes
+   * de arrancar y así no hay pausas por colchón bajo. Si el texto supera este límite, se empieza a
+   * reproducir al llegar a él y se sigue sintetizando en streaming como respaldo.
+   */
+  private const val PRERENDER_MAX_MS = 180_000L
+
   /** Al pausar por colchón bajo se deja margen para que la pausa llegue antes del underrun. */
   private const val PAUSE_BUFFER_MS = 400
 
@@ -421,10 +429,15 @@ object TtsManager {
    * como palabras, mientras que la lectura del chat y el modo llamada las siguen limpiando.
    */
   fun speakDocument(context: Context, message: String) {
-    speakInternal(context, message, speakMarkdownMarks = true)
+    speakInternal(context, message, speakMarkdownMarks = true, preRenderAll = true)
   }
 
-  private fun speakInternal(context: Context, message: String, speakMarkdownMarks: Boolean) {
+  private fun speakInternal(
+    context: Context,
+    message: String,
+    speakMarkdownMarks: Boolean,
+    preRenderAll: Boolean = false,
+  ) {
     val app = context.applicationContext
     val settings = TtsSettingsStore(app)
     val text = SpeechText.extract(message, settings.scope(), speakMarkdownMarks)
@@ -437,7 +450,7 @@ object TtsManager {
     val queue = LinkedBlockingQueue<String>()
     SpeechText.mergeTiny(chunks).forEach { queue.put(it) }
     queue.put(END)
-    launchJob(app, settings, inputs, queue)
+    launchJob(app, settings, inputs, queue, preRenderAll = preRenderAll)
   }
 
   // --- Voz en vivo: empieza a hablar con la primera frase completa mientras el modelo sigue escribiendo.
@@ -764,7 +777,13 @@ object TtsManager {
     }
   }
 
-  private fun launchJob(app: Context, settings: TtsSettingsStore, inputs: Inputs, queue: LinkedBlockingQueue<String>) {
+  private fun launchJob(
+    app: Context,
+    settings: TtsSettingsStore,
+    inputs: Inputs,
+    queue: LinkedBlockingQueue<String>,
+    preRenderAll: Boolean = false,
+  ) {
     // Un solo consumidor de audio: antes de abrir el turno nuevo se pausa y vacía la pista anterior.
     // Así ni un cambio de turno ni una lectura lanzada desde otro botón pueden solaparse.
     stopPlayback()
@@ -781,12 +800,17 @@ object TtsManager {
     val sinPasos = inputs.type == TtsModelType.KOKORO || inputs.type == TtsModelType.MEDIAPIPE
     val stepsText = if (sinPasos) "" else "pasos=$steps "
     val isPocket = inputs.type == TtsModelType.POCKET
+    // En «Texto a voz» con Pocket se sintetiza el documento entero antes de reproducir: el motor
+    // puede ir más lento que el tiempo real y el streaming producía pausas audibles.
+    val preRenderPocket = preRenderAll && isPocket
     val stats = JobStats()
     Log.i(
       TAG,
       "Turno de voz: ${inputs.type.label}, " +
         (if (sinPasos) "sin pasos" else "pasos=$steps") +
-        ", hilos=$engineThreads, velocidad=$speed" + if (live != null) ", en vivo" else "",
+        ", hilos=$engineThreads, velocidad=$speed" +
+        (if (live != null) ", en vivo" else "") +
+        (if (preRenderPocket) ", pre-render" else ""),
     )
     executor.execute {
       var playerStarted = false
@@ -831,12 +855,15 @@ object TtsManager {
             chunksReady,
             timing,
             stats,
+            preRenderAll = preRenderPocket,
           )
         }
         playerStarted = true
 
         // Tope de audio por delante (~30 s): si el reproductor se atasca, no se acumula sin fin.
-        val cap = 30L * sr
+        // En pre-render se permite hasta el tope de 3 min.
+        val cap =
+          if (preRenderPocket) PRERENDER_MAX_MS * sr / 1000L else 30L * sr
         var lastActivity = System.currentTimeMillis()
         try {
           while (generation.get() == myGen && !failed.get()) {
@@ -1190,6 +1217,7 @@ object TtsManager {
     chunksReady: AtomicInteger,
     timing: SynthTiming,
     stats: JobStats,
+    preRenderAll: Boolean = false,
   ) {
     var out: AudioTrack? = null
     // Copia del audio para poder exportarlo como WAV. En PCM16 (2 B/muestra) y con tope: antes era
@@ -1226,34 +1254,47 @@ object TtsManager {
       Process.setThreadPriority(Process.THREAD_PRIORITY_URGENT_AUDIO)
 
       if (preRollMinMs > 0) {
-        while (generation.get() == myGen && !failed.get() && !producerDone.get()) {
-          val now = System.currentTimeMillis()
-          val snapshot =
-            timing.snapshot(
-              nowMs = now,
-              queuedAudioMs = queued.get() * 1000L / sr.coerceAtLeast(1),
-              minAudioMs = preRollMinMs,
-              chunksReady = chunksReady.get(),
-              producerDone = producerDone.get(),
-            )
-          if (PreRollPolicy.shouldStart(snapshot)) break
+        while (generation.get() == myGen && !failed.get()) {
+          val queuedMs = queued.get() * 1000L / sr.coerceAtLeast(1)
+          if (preRenderAll) {
+            // Se espera a que termine toda la síntesis para no quedarse sin colchón a mitad.
+            if (producerDone.get() || queuedMs >= PRERENDER_MAX_MS) break
+          } else {
+            if (producerDone.get()) break
+            val snapshot =
+              timing.snapshot(
+                nowMs = System.currentTimeMillis(),
+                queuedAudioMs = queuedMs,
+                minAudioMs = preRollMinMs,
+                chunksReady = chunksReady.get(),
+                producerDone = producerDone.get(),
+              )
+            if (PreRollPolicy.shouldStart(snapshot)) break
+          }
           Thread.sleep(20)
         }
         if (generation.get() != myGen || failed.get()) return
         val queuedMs = queued.get() * 1000L / sr.coerceAtLeast(1)
-        val inicio =
-          timing.snapshot(
-            nowMs = System.currentTimeMillis(),
-            queuedAudioMs = queuedMs,
-            minAudioMs = preRollMinMs,
-            chunksReady = chunksReady.get(),
-            producerDone = producerDone.get(),
+        if (preRenderAll) {
+          Log.i(
+            TAG,
+            "Voz: arranque pre-renderizado con ${chunksReady.get()} frase(s), $queuedMs ms de audio",
           )
-        Log.i(
-          TAG,
-          "Voz: arranque con ${chunksReady.get()} frase(s), $queuedMs ms de audio " +
-            "(mín. $preRollMinMs ms, próximo estimado ${PreRollPolicy.remainingSynthMs(inicio)} ms)",
-        )
+        } else {
+          val inicio =
+            timing.snapshot(
+              nowMs = System.currentTimeMillis(),
+              queuedAudioMs = queuedMs,
+              minAudioMs = preRollMinMs,
+              chunksReady = chunksReady.get(),
+              producerDone = producerDone.get(),
+            )
+          Log.i(
+            TAG,
+            "Voz: arranque con ${chunksReady.get()} frase(s), $queuedMs ms de audio " +
+              "(mín. $preRollMinMs ms, próximo estimado ${PreRollPolicy.remainingSynthMs(inicio)} ms)",
+          )
+        }
       }
 
       var playing = false

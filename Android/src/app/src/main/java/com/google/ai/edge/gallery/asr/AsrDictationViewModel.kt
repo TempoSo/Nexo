@@ -113,6 +113,11 @@ class AsrDictationViewModel @Inject constructor(@ApplicationContext private val 
     engine?.stop()
   }
 
+  /** Cierra el turno actual y entrega el texto reconocido (mantener pulsado). */
+  fun finalizar() {
+    engine?.finalizarTurno()
+  }
+
   /** Corta el dictado y olvida los callbacks del turno. */
   fun detener() {
     engine?.stop()

@@ -128,6 +128,7 @@ fun VoiceProOverlay(
   var lastSpokeAt by remember { mutableStateOf(0L) }
   val store = remember { TtsSettingsStore(context) }
   val visualizerStyle = remember { store.callVisualizer() }
+  val holdToListen = remember { store.holdToListen() }
 
   DisposableEffect(Unit) {
     TtsManager.appContext = context.applicationContext
@@ -164,7 +165,7 @@ fun VoiceProOverlay(
       speaking -> stringResource(R.string.common_state_speaking)
       inProgress -> stringResource(R.string.common_state_thinking)
       active -> if (voiceOn) stringResource(R.string.common_state_listening) else stringResource(R.string.common_state_listening_muted)
-      else -> stringResource(R.string.common_tap_mic_to_speak)
+      else -> if (holdToListen) stringResource(R.string.common_hold_mic_to_speak) else stringResource(R.string.common_tap_mic_to_speak)
     }
   val voiceLevel =
     when {
@@ -403,6 +404,7 @@ fun VoiceProOverlay(
         onAmplitude = { micAmplitude = it },
         onSpeechStarted = onSpeechStarted,
         acceptTranscript = acceptTranscript,
+        holdToTalk = holdToListen,
       )
       Spacer(Modifier.height(8.dp))
     }
@@ -703,6 +705,7 @@ private fun CallDock(
   onAmplitude: (Float) -> Unit,
   onSpeechStarted: (Boolean, Float) -> Unit,
   acceptTranscript: (String, Boolean) -> Boolean,
+  holdToTalk: Boolean = false,
 ) {
   val palette = callPalette()
   val scheme = MaterialTheme.colorScheme
@@ -754,7 +757,8 @@ private fun CallDock(
         onTranscript = onTranscript,
         onPartial = onPartial,
         autoSend = true,
-        autoStart = true,
+        autoStart = !holdToTalk,
+        holdToTalk = holdToTalk,
         restartDelayMs = 450,
         onActiveChanged = onActiveChanged,
         onStatus = onStatus,

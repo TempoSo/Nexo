@@ -106,6 +106,11 @@ constructor(@ApplicationContext private val context: Context) : ViewModel() {
     return true
   }
 
+  /** Cierra el turno en curso y transcribe lo grabado (mantener pulsado). */
+  fun finalizar() {
+    engine?.finalizarTurno()
+  }
+
   /** Corta el turno en curso sin transcribirlo; el modelo sigue cargado. */
   fun detener() {
     engine?.stop()

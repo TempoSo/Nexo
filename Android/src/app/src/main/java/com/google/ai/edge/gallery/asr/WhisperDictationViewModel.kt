@@ -97,6 +97,11 @@ constructor(@ApplicationContext private val context: Context) : ViewModel() {
     return true
   }
 
+  /** Cierra el turno en curso y transcribe lo grabado (mantener pulsado). */
+  fun finalizar() {
+    dictation?.finalizarTurno()
+  }
+
   /** Corta el turno en curso sin transcribirlo. */
   fun detener() {
     dictation?.stop()

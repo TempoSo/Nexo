@@ -117,6 +117,7 @@ fun TtsSettingsPanel(
     var refresh by remember { mutableIntStateOf(0) }
     var autoRead by remember { mutableStateOf(store.autoRead()) }
     var live by remember { mutableStateOf(store.streamWhileGenerating()) }
+    var holdToListen by remember { mutableStateOf(store.holdToListen()) }
     var scope by remember { mutableStateOf(store.scope()) }
     var speed by remember { mutableStateOf(store.speed().toString()) }
     var steps by remember { mutableIntStateOf(store.numSteps()) }
@@ -401,41 +402,6 @@ fun TtsSettingsPanel(
                     }
                 }
 
-                Text(stringResource(R.string.tts_call_visualizer), style = MaterialTheme.typography.titleSmall)
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    VoiceVisualizerStyle.entries.forEach { st ->
-                        FilterChip(
-                            selected = visualizer == st,
-                            onClick = { visualizer = st; store.setCallVisualizer(st) },
-                            label = { Text(stringResource(st.labelRes)) },
-                        )
-                    }
-                }
-                Row(
-                    Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    VoiceVisualizer(
-                        style = visualizer,
-                        color = Color(0xFF60A5FA),
-                        speaking = true,
-                        listening = true,
-                        loading = false,
-                        level = 0.65f,
-                        modifier = Modifier.size(88.dp),
-                    )
-                    Column(Modifier.weight(1f)) {
-                        val visualizerDesc = stringResource(visualizer.descriptionRes)
-                        Text(stringResource(visualizer.labelRes), style = MaterialTheme.typography.bodyMedium)
-                        Text(
-                            stringResource(R.string.tts_visualizer_desc, visualizerDesc),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
-
                 OutlinedTextField(
                     value = speed,
                     onValueChange = { t ->
@@ -525,6 +491,57 @@ fun TtsSettingsPanel(
                             Text(stringResource(R.string.tts_auto_read_title), style = MaterialTheme.typography.bodyMedium)
                             Text(
                                 stringResource(R.string.tts_auto_read_desc),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Switch(
+                            checked = holdToListen,
+                            onCheckedChange = { holdToListen = it; store.setHoldToListen(it) },
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        Column {
+                            Text(stringResource(R.string.tts_hold_to_listen_title), style = MaterialTheme.typography.bodyMedium)
+                            Text(
+                                stringResource(R.string.tts_hold_to_listen_desc),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+
+                    Text(stringResource(R.string.tts_call_visualizer), style = MaterialTheme.typography.titleSmall)
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        VoiceVisualizerStyle.entries.forEach { st ->
+                            FilterChip(
+                                selected = visualizer == st,
+                                onClick = { visualizer = st; store.setCallVisualizer(st) },
+                                label = { Text(stringResource(st.labelRes)) },
+                            )
+                        }
+                    }
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        VoiceVisualizer(
+                            style = visualizer,
+                            color = Color(0xFF60A5FA),
+                            speaking = true,
+                            listening = true,
+                            loading = false,
+                            level = 0.65f,
+                            modifier = Modifier.size(88.dp),
+                        )
+                        Column(Modifier.weight(1f)) {
+                            val visualizerDesc = stringResource(visualizer.descriptionRes)
+                            Text(stringResource(visualizer.labelRes), style = MaterialTheme.typography.bodyMedium)
+                            Text(
+                                stringResource(R.string.tts_visualizer_desc, visualizerDesc),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )

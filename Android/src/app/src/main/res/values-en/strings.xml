@@ -1144,6 +1144,7 @@ Any use of an Agent Skill is subject to the applicable terms for that Skill.</st
   <string name="common_status_processing">⏳ processing…</string>
   <string name="common_stop">Stop</string>
   <string name="common_swipe_down_for_text">Swipe down to view the text</string>
+  <string name="common_hold_mic_to_speak">Hold the microphone to talk</string>
   <string name="common_tap_mic_to_speak">Tap the microphone to speak</string>
   <string name="common_tap_record_to_start">Tap the record button to start</string>
   <string name="common_tos_app_body">By using this application, you agree to the [Google Terms of Service](https://policies.google.com/terms?hl=en-US).\n\nTo learn what information we collect and why, how we use it, and how to review and update it, see the [Google Privacy Policy](https://policies.google.com/privacy?hl=en-US).\n\nThe use of each model is subject to the license terms of the corresponding model.</string>
@@ -1194,6 +1195,8 @@ Any use of an Agent Skill is subject to the applicable terms for that Skill.</st
   <string name="tts_scope_all">Everything</string>
   <string name="tts_scope_dialogue">Dialogue only</string>
   <string name="tts_scope_narration_dialogue">Narration and dialogue</string>
+  <string name="tts_hold_to_listen_title">Hold to listen</string>
+  <string name="tts_hold_to_listen_desc">In call mode, hold the microphone to speak and release to send. Other chats keep their current voice button.</string>
   <string name="tts_call_visualizer">Call visualizer</string>
   <string name="tts_visualizer_desc">%1$s Reacts to the microphone and TTS voice.</string>
   <string name="tts_speed_label">Speed (0.5 - 2.0)</string>

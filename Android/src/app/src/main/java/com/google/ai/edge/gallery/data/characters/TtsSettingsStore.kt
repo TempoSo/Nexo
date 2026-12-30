@@ -16,6 +16,11 @@ class TtsSettingsStore(context: Context) {
 
   fun setStreamWhileGenerating(v: Boolean) = prefs.edit().putBoolean("stream_live", v).apply()
 
+  /** Modo llamada: mantener pulsado el micrófono para escuchar y soltar para enviar. */
+  fun holdToListen(): Boolean = prefs.getBoolean("hold_to_listen", false)
+
+  fun setHoldToListen(v: Boolean) = prefs.edit().putBoolean("hold_to_listen", v).apply()
+
   fun scope(): SpeechScope =
     runCatching { SpeechScope.valueOf(prefs.getString("scope", null) ?: "") }.getOrDefault(SpeechScope.ALL)
 

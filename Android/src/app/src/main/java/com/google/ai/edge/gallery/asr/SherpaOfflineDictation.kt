@@ -65,6 +65,9 @@ class SherpaOfflineDictation(
   /** Generación del hilo de escucha: evita que un hilo viejo siga grabando tras reiniciar. */
   @Volatile private var generation = 0
 
+  /** Petición de cerrar el turno al soltar el botón (mantener pulsado): transcribe lo grabado. */
+  @Volatile private var finalizeRequested = false
+
   /** Hilo único de transcripción para no cerrar el micrófono mientras Parakeet decodifica. */
   private var tx: ExecutorService? = null
 
@@ -110,6 +113,7 @@ class SherpaOfflineDictation(
   fun start(newListener: Listener) {
     synchronized(lock) {
       listener = newListener
+      finalizeRequested = false
       if (running) return
       running = true
       generation++
@@ -122,8 +126,14 @@ class SherpaOfflineDictation(
     }
   }
 
+  /** Cierra el turno en curso y transcribe lo grabado hasta ahora. */
+  fun finalizarTurno() {
+    if (running) finalizeRequested = true
+  }
+
   /** Cancela el turno en curso (sin transcribir) pero mantiene el modelo cargado. */
   fun stop() {
+    finalizeRequested = false
     val t =
       synchronized(lock) {
         running = false
@@ -274,6 +284,13 @@ class SherpaOfflineDictation(
         if (!speechNotified && gate.voicedMs >= SPEECH_NOTIFY_MS && gate.hasEnoughSpeech()) {
           speechNotified = true
           aviso.onSpeechStarted(aecActivo, level)
+        }
+        if (finalizeRequested && !continuo) {
+          if (gate.hasEnoughSpeech()) {
+            audioFinal = buffer.copyOf(fill)
+            listo = true
+          }
+          break
         }
         when (decision) {
           SpeechGate.Decision.END_TURN ->

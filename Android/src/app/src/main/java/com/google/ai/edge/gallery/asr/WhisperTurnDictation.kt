@@ -48,6 +48,9 @@ class WhisperTurnDictation(
   @Volatile private var worker: Thread? = null
   /** Cada turno tiene su token: un worker viejo no debe entregar su resultado al turno nuevo. */
   private var token = 0
+
+  /** Petición de cerrar el turno al soltar el botón (mantener pulsado): transcribe lo grabado. */
+  @Volatile private var finalizeRequested = false
   @Volatile private var listener: Listener? = null
   @Volatile private var modelAtual: com.google.ai.edge.gallery.data.Model? = null
   @Volatile private var languageAtual: String = "auto"
@@ -74,6 +77,7 @@ class WhisperTurnDictation(
       listener = newListener
       modelAtual = model
       languageAtual = language
+      finalizeRequested = false
       if (running) return
       running = true
       val myToken = ++token
@@ -81,8 +85,14 @@ class WhisperTurnDictation(
     }
   }
 
+  /** Cierra el turno en curso y transcribe lo grabado hasta ahora. */
+  fun finalizarTurno() {
+    if (running) finalizeRequested = true
+  }
+
   /** Cancela el turno en curso. No entrega resultado. */
   fun stop() {
+    finalizeRequested = false
     val t =
       synchronized(lock) {
         running = false
@@ -185,6 +195,15 @@ class WhisperTurnDictation(
         if (!speechNotified && gate.voicedMs >= SPEECH_NOTIFY_MS && gate.hasEnoughSpeech()) {
           speechNotified = true
           aviso.onSpeechStarted(aecActivo, lastLevel)
+        }
+        if (finalizeRequested && !continuo) {
+          if (gate.hasEnoughSpeech()) {
+            audioFinal = MonoAudio(samples = buffer.copyOf(fill), sampleRate = SAMPLE_RATE)
+            modeloFinal = modelAtual
+            idiomaFinal = languageAtual
+            listo = true
+          }
+          break
         }
         when (decision) {
           SpeechGate.Decision.END_TURN ->

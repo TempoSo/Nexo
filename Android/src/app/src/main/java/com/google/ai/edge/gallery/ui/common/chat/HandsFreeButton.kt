@@ -6,7 +6,13 @@ import android.util.Log
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.waitForUpOrCancellation
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.MicOff
@@ -23,7 +29,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -92,6 +101,8 @@ fun HandsFreeButton(
    * segundo parámetro avisa de que la voz se captó mientras el TTS estaba hablando.
    */
   acceptTranscript: (String, Boolean) -> Boolean = { _, _ -> true },
+  /** En modo llamada: mantener pulsado para escuchar y soltar para enviar. */
+  holdToTalk: Boolean = false,
   /** Botón e icono configurables para el dock grande del modo llamada. */
   buttonSize: Dp = 48.dp,
   iconSize: Dp = 24.dp,
@@ -106,6 +117,9 @@ fun HandsFreeButton(
   var activo by remember { mutableStateOf(false) }
   var esperando by remember { mutableStateOf(false) }
   var reiniciando by remember { mutableStateOf(false) }
+  /** Motor que se está usando en el turno actual (para cerrar el turno al soltar). */
+  var motor by remember { mutableStateOf("") }
+  val holdRef = rememberUpdatedState(holdToTalk)
   /** La voz de este turno se captó mientras el TTS hablaba: hay que filtrar eco por texto. */
   var riesgoEco by remember { mutableStateOf(false) }
   val ttsSpeaking by TtsManager.speaking.collectAsState()
@@ -149,7 +163,7 @@ fun HandsFreeButton(
         Log.i("AGHandsFree", "Se ignora una transcripción de ruido: «${texto.take(30)}»")
         onStatusRef.value("")
         VoiceLatency.descartar()
-        esperando = true
+        esperando = !holdToTalk
         return
       }
       if (!acceptRef.value(texto, capturadoMientrasHabla)) {
@@ -158,12 +172,12 @@ fun HandsFreeButton(
         Log.i("AGHandsFree", "Se ignora un posible eco del TTS: «${texto.take(40)}»")
         onStatusRef.value("")
         VoiceLatency.descartar()
-        esperando = true
+        esperando = !holdToTalk
         return
       }
       onStatusRef.value("")
       VoiceLatency.vozTerminada()
-      esperando = true
+      esperando = !holdToTalk
       onTranscriptRef.value(texto)
       VoiceLatency.enviado()
     } else {
@@ -182,7 +196,7 @@ fun HandsFreeButton(
   }
 
   fun iniciarParakeet(): Boolean {
-    val continuo = autoSend && bargeIn
+    val continuo = autoSend && bargeIn && !holdToTalk
     return dictadoParakeet.iniciar(
       onUtterance = { texto ->
         // En modo llamada el micrófono sigue abierto (barge-in continuo); fuera de él se cierra
@@ -231,7 +245,7 @@ fun HandsFreeButton(
         riesgoEco = TtsManager.speaking.value
         onSpeechStartedRef.value(aec, level)
       },
-      continuo = autoSend && bargeIn,
+      continuo = autoSend && bargeIn && !holdToTalk,
     )
 
   fun iniciarLocal(): Boolean =
@@ -240,7 +254,7 @@ fun HandsFreeButton(
       onUtterance = { texto ->
         // En modo llamada (barge-in) el micrófono sigue abierto y continuo: no se pierden las
         // primeras palabras de una interrupción ni las frases siguientes del usuario.
-        if (!autoSend || !bargeIn) dictadoLocal.pausar()
+        if (!autoSend || !bargeIn || holdToTalk) dictadoLocal.pausar()
         entregar(texto)
       },
       onError = { mensaje ->
@@ -258,10 +272,19 @@ fun HandsFreeButton(
         riesgoEco = TtsManager.speaking.value
         onSpeechStartedRef.value(aec, level)
       },
-      continuo = autoSend && bargeIn,
+      continuo = autoSend && bargeIn && !holdToTalk,
     )
 
   fun iniciarSistema() {
+    if (holdToTalk) {
+      dictate.startSpeechRecognition(
+        onDone = { texto ->
+          if (texto.isNotBlank()) entregar(texto)
+        },
+        onAmplitudeChanged = { level -> onAmplitudeRef.value(level / 100f) },
+      )
+      return
+    }
     dictate.startHandsFree(
       onDone = { texto ->
         if (texto.isBlank()) {
@@ -283,19 +306,28 @@ fun HandsFreeButton(
   fun iniciar() {
     esperando = false
     riesgoEco = false
+    motor = ""
     // Al dictar, si el personaje estaba hablando, se corta para no capturar su voz.
     if (!autoSend) TtsManager.stop()
+    if (holdToTalk) {
+      // Mantener pulsado en modo llamada: corta la voz/pensamiento anteriores antes de grabar.
+      TtsManager.stop()
+      onSpeechStartedRef.value(false, 1f)
+    }
     if (usaWhisper() && iniciarWhisper()) {
+      motor = "whisper"
       activo = true
       onActiveRef.value(true)
       return
     }
     if (usaParakeet() && iniciarParakeet()) {
+      motor = "parakeet"
       activo = true
       onActiveRef.value(true)
       return
     }
     if (usaModeloLocal() && iniciarLocal()) {
+      motor = "local"
       activo = true
       onActiveRef.value(true)
       return
@@ -313,11 +345,30 @@ fun HandsFreeButton(
       return
     }
     iniciarSistema()
+    motor = "sistema"
     activo = true
     onActiveRef.value(true)
   }
 
+  /** Suelta el botón en modo mantener pulsado: cierra el turno sin cancelar la transcripción. */
+  fun soltarHold() {
+    if (!holdToTalk) return
+    val m = motor
+    motor = ""
+    activo = false
+    esperando = false
+    riesgoEco = false
+    onActiveRef.value(false)
+    when (m) {
+      "whisper" -> dictadoWhisper.finalizar()
+      "parakeet" -> dictadoParakeet.finalizar()
+      "local" -> dictadoLocal.finalizar()
+      "sistema" -> dictate.stopSpeechRecognition()
+    }
+  }
+
   fun parar() {
+    motor = ""
     activo = false
     esperando = false
     riesgoEco = false
@@ -331,7 +382,9 @@ fun HandsFreeButton(
 
   val permisoLauncher =
     rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { concedido ->
-      if (concedido) iniciar() else parar()
+      if (concedido) {
+        if (!holdRef.value) iniciar()
+      } else parar()
     }
 
   fun alPulsar() {
@@ -344,6 +397,11 @@ fun HandsFreeButton(
     }
   }
 
+  fun alMantenerPulsado() {
+    if (!enabled) return
+    if (tienePermiso(context)) iniciar() else permisoLauncher.launch(Manifest.permission.RECORD_AUDIO)
+  }
+
   LaunchedEffect(Unit) {
     // Precarga el motor activo al abrir el chat: el primer turno no paga la carga del modelo.
     when {
@@ -353,8 +411,8 @@ fun HandsFreeButton(
     }
   }
 
-  LaunchedEffect(autoStart) {
-    if (autoStart && !activo) {
+  LaunchedEffect(autoStart, holdToTalk) {
+    if (!holdToTalk && autoStart && !activo) {
       if (tienePermiso(context)) iniciar() else permisoLauncher.launch(Manifest.permission.RECORD_AUDIO)
     }
   }
@@ -364,7 +422,8 @@ fun HandsFreeButton(
   // continua. En ese caso el micrófono se pausa mientras el personaje piensa o habla.
   val bargeInEfectivo = bargeIn && tieneAsrLocal()
 
-  LaunchedEffect(activo, esperando, inProgress, ttsSpeaking, bargeInEfectivo) {
+  LaunchedEffect(activo, esperando, inProgress, ttsSpeaking, bargeInEfectivo, holdToTalk) {
+    if (holdToTalk) return@LaunchedEffect
     if (autoSend && activo && !bargeInEfectivo && (inProgress || ttsSpeaking)) {
       // Cierra el micro sin tocar `activo` ni la voz: se reabrirá al terminar la respuesta.
       dictadoLocal.pausar()
@@ -409,30 +468,56 @@ fun HandsFreeButton(
     }
   }
 
-  IconButton(
-    onClick = { alPulsar() },
-    enabled = enabled,
-    modifier = modifier.size(buttonSize),
-    colors =
-      IconButtonDefaults.iconButtonColors(
-        containerColor =
-          containerColor
-            ?: if (activo) MaterialTheme.colorScheme.primaryContainer
-            else MaterialTheme.colorScheme.surfaceContainerHigh,
-        contentColor =
-          contentColor
-            ?: if (activo) MaterialTheme.colorScheme.onPrimaryContainer
-            else MaterialTheme.colorScheme.onSurfaceVariant,
-      ),
-  ) {
-    Icon(
-      imageVector = if (activo) Icons.Rounded.MicOff else Icons.Rounded.Mic,
-      contentDescription =
-        if (activo) stringResource(R.string.common_cd_stop_dictation)
-        else if (autoSend) stringResource(R.string.common_cd_hands_free_conversation)
-        else stringResource(R.string.common_cd_dictate_in_message),
-      modifier = Modifier.size(iconSize),
-    )
+  val bgColor =
+    containerColor
+      ?: if (activo) MaterialTheme.colorScheme.primaryContainer
+      else MaterialTheme.colorScheme.surfaceContainerHigh
+  val fgColor =
+    contentColor
+      ?: if (activo) MaterialTheme.colorScheme.onPrimaryContainer
+      else MaterialTheme.colorScheme.onSurfaceVariant
+  val iconDesc =
+    if (activo) stringResource(R.string.common_cd_stop_dictation)
+    else if (holdToTalk) stringResource(R.string.tts_hold_to_listen_title)
+    else if (autoSend) stringResource(R.string.common_cd_hands_free_conversation)
+    else stringResource(R.string.common_cd_dictate_in_message)
+  if (holdToTalk) {
+    Box(
+      modifier =
+        modifier
+          .size(buttonSize)
+          .clip(CircleShape)
+          .background(bgColor)
+          .pointerInput(enabled) {
+            awaitEachGesture {
+              awaitFirstDown(requireUnconsumed = false)
+              alMantenerPulsado()
+              waitForUpOrCancellation()
+              soltarHold()
+            }
+          },
+      contentAlignment = Alignment.Center,
+    ) {
+      Icon(
+        imageVector = if (activo) Icons.Rounded.MicOff else Icons.Rounded.Mic,
+        contentDescription = iconDesc,
+        tint = fgColor,
+        modifier = Modifier.size(iconSize),
+      )
+    }
+  } else {
+    IconButton(
+      onClick = { alPulsar() },
+      enabled = enabled,
+      modifier = modifier.size(buttonSize),
+      colors = IconButtonDefaults.iconButtonColors(containerColor = bgColor, contentColor = fgColor),
+    ) {
+      Icon(
+        imageVector = if (activo) Icons.Rounded.MicOff else Icons.Rounded.Mic,
+        contentDescription = iconDesc,
+        modifier = Modifier.size(iconSize),
+      )
+    }
   }
 }
 

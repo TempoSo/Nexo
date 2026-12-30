@@ -99,6 +99,9 @@ class SherpaStreamingDictation(
   /** Generación del hilo de escucha: evita que un hilo viejo siga grabando tras reiniciar. */
   @Volatile private var generation = 0
 
+  /** Petición de cerrar el turno actual al soltar el botón (modo mantener pulsado). */
+  @Volatile private var finalizeRequested = false
+
   /** true mientras hay un hilo escuchando. */
   val isRunning: Boolean
     get() = running
@@ -139,6 +142,7 @@ class SherpaStreamingDictation(
   fun start(newListener: Listener) {
     synchronized(lock) {
       listener = newListener
+      finalizeRequested = false
       if (running) return
       running = true
       generation++
@@ -151,8 +155,14 @@ class SherpaStreamingDictation(
     }
   }
 
+  /** Cierra el turno en curso y entrega el texto reconocido (mantener pulsado). */
+  fun finalizarTurno() {
+    if (running) finalizeRequested = true
+  }
+
   /** Deja de escuchar pero mantiene el modelo cargado para el siguiente turno. */
   fun stop() {
+    finalizeRequested = false
     val t =
       synchronized(lock) {
         running = false
@@ -288,12 +298,16 @@ class SherpaStreamingDictation(
           ultimoParcial = decision.partial
           aviso.onPartial(decision.partial)
         }
-        if (decision.finalText != null) {
+        val finalizarAhora = finalizeRequested && !continuo
+        val textoFinal =
+          decision.finalText
+            ?: if (finalizarAhora) texto.trim().takeIf { it.isNotBlank() } else null
+        if (textoFinal != null) {
           ultimoParcial = ""
           speechMs = 0
           speechNotified = false
           aviso.onPartial("")
-          aviso.onUtterance(decision.finalText)
+          aviso.onUtterance(textoFinal)
           // Se cierra el turno. En modo continuo se sigue escuchando con el micrófono abierto;
           // si no, se deja de grabar para que el micrófono no capture la respuesta.
           invocar("reset", recognizer!!, stream!!)
@@ -302,6 +316,7 @@ class SherpaStreamingDictation(
           tracker.reset()
           if (!continuo) break
         }
+        if (finalizarAhora) break
         if (endpoint) {
           invocar("reset", recognizer!!, stream!!)
           if (vad != null) invocar("reset", vad!!)
