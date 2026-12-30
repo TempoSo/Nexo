@@ -158,7 +158,7 @@ open class LlmChatViewModelBase(protected val context: Context) : ChatViewModel(
       removeLastMessage(model = model)
     }
     // El motor debe volver a verse "desde el principio del turno": se invalida su estado.
-    liteRtWindows.remove(model.name)
+    invalidateWindow(model.name)
     generateResponse(
       model = model,
       input = userMessage.content,
@@ -217,7 +217,7 @@ open class LlmChatViewModelBase(protected val context: Context) : ChatViewModel(
       }
     }
     // GGUF rearma el historial desde pantalla; LiteRT necesita invalidar su ventana.
-    liteRtWindows.remove(model.name)
+    invalidateWindow(model.name)
     generateResponse(
       model = model,
       input = "Continúa exactamente donde se cortó el mensaje anterior, sin repetir lo ya escrito.",
@@ -261,7 +261,7 @@ open class LlmChatViewModelBase(protected val context: Context) : ChatViewModel(
               hideSenderLabel = old.hideSenderLabel,
             ),
         )
-        liteRtWindows.remove(model.name)
+        invalidateWindow(model.name)
         refreshMessageTools()
       } catch (e: Exception) {
         Log.e(TAG, "Failed to swipe", e)
@@ -292,7 +292,7 @@ open class LlmChatViewModelBase(protected val context: Context) : ChatViewModel(
         ),
     )
     // Para GGUF el historial se rearma desde la pantalla en cada turno; LiteRT necesita invalidar.
-    liteRtWindows.remove(model.name)
+    invalidateWindow(model.name)
     val convId = currentConversationId ?: return
     val repo = chatRepository ?: return
     val role = if (message.side == ChatSide.USER) "user" else "assistant"
@@ -319,7 +319,7 @@ open class LlmChatViewModelBase(protected val context: Context) : ChatViewModel(
       messages.subList(0, index).count { it.type == ChatMessageType.TEXT && it.side != ChatSide.SYSTEM }
     while ((uiState.value.messagesByModel[model.name]?.size ?: 0) > index) removeLastMessage(model)
     // El motor debe reconstruir el historial desde el punto en que se borró el turno.
-    liteRtWindows.remove(model.name)
+    invalidateWindow(model.name)
     refreshMessageTools()
     val convId = currentConversationId ?: return
     val repo = chatRepository ?: return
@@ -477,10 +477,6 @@ open class LlmChatViewModelBase(protected val context: Context) : ChatViewModel(
 
   private val ggufWindows = mutableMapOf<String, GgufWindowState>()
 
-  /** Resumen de lo ya borrado de la ventana (memoria larga), para el panel "Información del chat". */
-  @Volatile var lastMemorySummary: String = ""
-    private set
-
   private fun summaryBudget(maxTokens: Int) = (maxTokens * 0.12f).toInt().coerceIn(0, 600)
 
   private fun buildSummary(previous: List<ChatMessageText>, keep: Int, dropped: Int, maxTokens: Int): String {
@@ -489,25 +485,90 @@ open class LlmChatViewModelBase(protected val context: Context) : ChatViewModel(
     return com.google.ai.edge.gallery.data.characters.MemorySummarizer.summarize(gone, summaryBudget(maxTokens))
   }
 
-  /** Uso real del contexto (lo que el motor ve ahora), para el indicador de la pantalla. */
+  /** Al cambiar de chat o editar su historial, la ventana del modelo anterior deja de valer. */
+  private fun invalidateWindow(modelName: String) {
+    liteRtWindows.remove(modelName)
+    ggufWindows.remove(modelName)
+  }
+
+  private fun invalidateAllWindows() {
+    liteRtWindows.clear()
+    ggufWindows.clear()
+  }
+
+  private fun windowMaxTokens(model: Model): Int =
+    (model.runtimeHelper as? com.google.ai.edge.gallery.runtime.LlamaCppModelHelper)
+      ?.contextSizeOf(model)
+      ?: model.getIntConfigValue(key = ConfigKeys.MAX_TOKENS, defaultValue = DEFAULT_MAX_TOKEN)
+
+  private fun promptTextForUsage(): String =
+    if (com.google.ai.edge.gallery.tts.TtsManager.callMode)
+      com.google.ai.edge.gallery.data.characters.CallMode.appendTo(_currentSystemPrompt.value)
+    else _currentSystemPrompt.value
+
+  /**
+   * Mensajes que la ventana deslizante dejaría fuera en el próximo turno. Si el chat se acaba de
+   * abrir y aún no hay estado en memoria, se calcula la compactación que se aplicará al enviar:
+   * así el indicador y la información del chat muestran el tamaño real de la ventana sin esperar
+   * a que el usuario escriba otro mensaje.
+   */
+  private fun windowDropForDisplay(
+    model: Model,
+    texts: List<ChatMessageText>,
+    keep: Int,
+    maxTokens: Int,
+    promptText: String,
+  ): Int {
+    if (texts.isEmpty()) return 0
+    val maxDroppable = (texts.size - keep).coerceAtLeast(0)
+    val base =
+      (liteRtWindows[model.name]?.dropped ?: ggufWindows[model.name]?.dropped ?: 0)
+        .coerceIn(0, maxDroppable)
+    val visible = texts.take(keep) + texts.drop(keep + base)
+    fun plan(reserve: Int): Int =
+      com.google.ai.edge.gallery.data.characters.ContextWindowPlanner.planDrop(
+        systemTokens =
+          com.google.ai.edge.gallery.data.characters.ContextWindowPlanner.estimateTokens(promptText) +
+            reserve,
+        history = visible.map { it.content },
+        inputTokens = 0,
+        keep = keep,
+        maxTokens = maxTokens,
+      )
+    val hasSummary = base > 0
+    var extra = plan(if (hasSummary) summaryBudget(maxTokens) else 0)
+    // GGUF vuelve a planificar con el hueco del resumen si el primer recorte no lo reservaba.
+    val esGguf =
+      model.runtimeHelper is com.google.ai.edge.gallery.runtime.LlamaCppModelHelper
+    if (extra > 0 && !hasSummary && esGguf) extra = plan(summaryBudget(maxTokens))
+    return (base + extra).coerceIn(0, maxDroppable)
+  }
+
+  /** Uso real del contexto (lo que el motor ve ahora o verá en el próximo turno), para el indicador. */
   fun contextUsage(model: Model): com.google.ai.edge.gallery.data.characters.ContextUsage {
-    val texts =
-      (uiState.value.messagesByModel[model.name] ?: emptyList())
-        .filter { it.type == ChatMessageType.TEXT && it.side != ChatSide.SYSTEM }
-        .filterIsInstance<ChatMessageText>()
+    val texts = allTexts(model)
     val keep = if (texts.firstOrNull()?.side == ChatSide.AGENT) 1 else 0
-    val maxTokens =
-      model.getIntConfigValue(key = ConfigKeys.MAX_TOKENS, defaultValue = DEFAULT_MAX_TOKEN)
+    val maxTokens = windowMaxTokens(model)
+    val promptText = promptTextForUsage()
+    val dropped = windowDropForDisplay(model, texts, keep, maxTokens, promptText)
     return com.google.ai.edge.gallery.data.characters.ContextUsage.compute(
-      promptText =
-        if (com.google.ai.edge.gallery.tts.TtsManager.callMode)
-          com.google.ai.edge.gallery.data.characters.CallMode.appendTo(_currentSystemPrompt.value)
-        else _currentSystemPrompt.value,
+      promptText = promptText,
       texts = texts.map { it.content },
       keep = keep,
-      dropped = liteRtWindows[model.name]?.dropped ?: ggufWindows[model.name]?.dropped ?: 0,
+      dropped = dropped,
       maxTokens = maxTokens,
+      reserveTokens = if (dropped > 0) summaryBudget(maxTokens) else 0,
     )
+  }
+
+  /** Resumen de lo que la ventana deslizante ha dejado fuera (o dejará fuera al enviar). */
+  fun memorySummary(model: Model): String {
+    val texts = allTexts(model)
+    if (texts.isEmpty()) return ""
+    val keep = if (texts.firstOrNull()?.side == ChatSide.AGENT) 1 else 0
+    val maxTokens = windowMaxTokens(model)
+    val dropped = windowDropForDisplay(model, texts, keep, maxTokens, promptTextForUsage())
+    return buildSummary(texts, keep, dropped, maxTokens)
   }
 
   private fun allTexts(model: Model): List<ChatMessageText> =
@@ -642,7 +703,6 @@ open class LlmChatViewModelBase(protected val context: Context) : ChatViewModel(
         gDropped += extra
         ggufWindows[model.name] = GgufWindowState(gDropped, previous.size)
         val summary = buildSummary(previous, gKeep, gDropped, ctx)
-        lastMemorySummary = summary
         val window = previous.take(gKeep) + previous.drop(gKeep + gDropped)
         val history =
           window.map { (if (it.side == ChatSide.USER) "user" else "assistant") to it.content }
@@ -711,7 +771,6 @@ open class LlmChatViewModelBase(protected val context: Context) : ChatViewModel(
         )
       val dropped = alreadyDropped + extraDrop
       val summary = buildSummary(previous, keep, dropped, maxTokens)
-      lastMemorySummary = summary
       val reason =
         if (extraDrop > 0) LiteRtSessionSync.Reason.WINDOW_DROP else baseReason
       val samplerChanged = helper.samplerChanged(model)
@@ -796,6 +855,7 @@ open class LlmChatViewModelBase(protected val context: Context) : ChatViewModel(
    * Nexo: Set the current conversation ID for continuing an existing conversation
    */
   fun setCurrentConversationId(conversationId: String) {
+    if (currentConversationId != conversationId) invalidateAllWindows()
     currentConversationId = conversationId
     // Se usa para no recuperar como "recuerdo" lo que acaba de pasar en este mismo chat.
     memoryConversationId = conversationId
@@ -845,6 +905,7 @@ open class LlmChatViewModelBase(protected val context: Context) : ChatViewModel(
               modelName = model.name,
               systemPrompt = _currentSystemPrompt.value,
             )
+            invalidateWindow(model.name)
             currentConversationId = conv.id
             Log.d(TAG, "Created conversation with ID: ${conv.id}")
             conv.id
@@ -1513,6 +1574,7 @@ open class LlmChatViewModelBase(protected val context: Context) : ChatViewModel(
     viewModelScope.launch(Dispatchers.Default) {
       setIsResettingSession(true)
       clearAllMessages(model = model)
+      invalidateWindow(model.name)
       stopResponse(model = model)
 
       while (true) {

@@ -25,6 +25,7 @@ data class ContextUsage(
          * @param texts todos los mensajes de texto del chat, en orden.
          * @param keep cuántos mensajes iniciales nunca se borran (el saludo = 1).
          * @param dropped cuántos mensajes (después de `keep`) ya salieron de la ventana.
+         * @param reserveTokens espacio reservado para el resumen de la memoria larga (0 si no hay).
          */
         fun compute(
             promptText: String,
@@ -32,13 +33,15 @@ data class ContextUsage(
             keep: Int,
             dropped: Int,
             maxTokens: Int,
+            reserveTokens: Int = 0,
         ): ContextUsage {
             val k = keep.coerceIn(0, texts.size)
             val d = dropped.coerceIn(0, texts.size - k)
             val visible = texts.take(k) + texts.drop(k + d)
             val raw =
                 (if (promptText.isBlank()) 0 else ContextWindowPlanner.estimateTokens(promptText)) +
-                    visible.sumOf { ContextWindowPlanner.estimateTokens(it) }
+                    visible.sumOf { ContextWindowPlanner.estimateTokens(it) } +
+                    reserveTokens.coerceAtLeast(0)
             val max = if (maxTokens > 0) maxTokens else 1
             return ContextUsage(
                 usedTokens = raw.coerceAtMost(max),

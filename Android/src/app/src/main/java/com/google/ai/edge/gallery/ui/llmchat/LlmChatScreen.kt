@@ -843,7 +843,7 @@ private fun ContextWindowIndicator(model: Model, viewModel: LlmChatViewModelBase
   var showInfo by remember { mutableStateOf(false) }
 
   if (showInfo) {
-    val summary = viewModel.lastMemorySummary
+    val summary = viewModel.memorySummary(model)
     AlertDialog(
       onDismissRequest = { showInfo = false },
       confirmButton = { TextButton(onClick = { showInfo = false }) { Text(stringResource(R.string.close)) } },

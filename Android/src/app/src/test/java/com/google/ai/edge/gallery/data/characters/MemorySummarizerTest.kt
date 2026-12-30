@@ -34,4 +34,16 @@ class MemorySummarizerTest {
         assertEquals("P", MemorySummarizer.withSummary("P", ""))
         assertTrue(MemorySummarizer.withSummary("P", "S").endsWith("S"))
     }
+
+    @Test fun limpiaMarkdownYLatex() {
+        val s = MemorySummarizer.summarize(
+            listOf(
+                false to "### Plan\n**Lunes**: entrena en **Quito** y calcula $$\\text{Salvación} = \\text{IA} \\times \\text{Voluntad}$$."
+            ),
+            500,
+        )
+        assertTrue(s.contains("Quito"))
+        assertTrue(s.contains("Salvación = IA × Voluntad"))
+        assertTrue(!s.contains("**") && !s.contains("###") && !s.contains("$") && !s.contains("\\"))
+    }
 }

@@ -1,5 +1,7 @@
 package com.google.ai.edge.gallery.data.characters
 
+import com.google.ai.edge.gallery.common.LatexText
+
 /**
  * Memoria larga sin gastar una generación extra: cuando la ventana deslizante borra mensajes
  * viejos, se condensan en un resumen extractivo (las frases más informativas: nombres, lugares,
@@ -10,9 +12,22 @@ package com.google.ai.edge.gallery.data.characters
 object MemorySummarizer {
     const val HEADER = "[Resumen de lo ocurrido antes en esta historia]"
 
+    /** Limpia marcas de Markdown/LaTeX para que el resumen se lea como texto normal. */
+    internal fun clean(text: String): String =
+        LatexText.toReadable(text)
+            .replace(Regex("```[\\s\\S]*?```"), " ")
+            .replace(Regex("!?\\[([^\\]]*)]\\([^)]*\\)"), "$1")
+            .replace(Regex("(?m)^\\s*#{1,6}\\s*"), "")
+            .replace(Regex("(?m)^\\s*[-*+•]\\s+"), "")
+            .replace(Regex("(?m)^\\s*(?:---+|\\*\\*\\*+|___+)\\s*$"), " ")
+            .replace(Regex("\\|?\\.?-{3,}:?\\|?"), " ")
+            .replace(Regex("[\\|*_~`]+"), " ")
+            .replace(Regex("\\s+"), " ")
+            .trim()
+
     /** Frases candidatas de un mensaje, sin acotaciones vacías. */
     internal fun sentences(text: String): List<String> =
-        text.replace('\n', ' ')
+        clean(text)
             .split(Regex("(?<=[.!?…])\\s+"))
             .map { it.trim().trim('*', '_', '"') }
             .filter { it.length >= 12 }
