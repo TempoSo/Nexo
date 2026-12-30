@@ -757,7 +757,7 @@ private fun CallDock(
         onTranscript = onTranscript,
         onPartial = onPartial,
         autoSend = true,
-        autoStart = !holdToTalk,
+        autoStart = true,
         holdToTalk = holdToTalk,
         restartDelayMs = 450,
         onActiveChanged = onActiveChanged,

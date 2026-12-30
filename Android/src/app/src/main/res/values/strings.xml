@@ -1144,7 +1144,7 @@ Cualquier uso de una Habilidad del agente está sujeto a los términos aplicable
   <string name="common_status_processing">⏳ procesando…</string>
   <string name="common_stop">Parar</string>
   <string name="common_swipe_down_for_text">Desliza hacia abajo para ver el texto</string>
-  <string name="common_hold_mic_to_speak">Mantén pulsado el micrófono para hablar</string>
+  <string name="common_hold_mic_to_speak">Toca para el micro o mantén pulsado para hablar</string>
   <string name="common_tap_mic_to_speak">Toca el micrófono para hablar</string>
   <string name="common_tap_record_to_start">Toca el botón de grabar para empezar</string>
   <string name="common_tos_app_body">Al usar esta aplicación, aceptas los [Términos del Servicio de Google](https://policies.google.com/terms?hl=en-US).\n\nPara saber qué información recopilamos y por qué, cómo la usamos y cómo revisarla y actualizarla, consulta la [Política de Privacidad de Google](https://policies.google.com/privacy?hl=en-US).\n\nEl uso de cada modelo está sujeto a los términos de licencia del modelo correspondiente.</string>
@@ -1196,7 +1196,7 @@ Cualquier uso de una Habilidad del agente está sujeto a los términos aplicable
   <string name="tts_scope_dialogue">Solo diálogo</string>
   <string name="tts_scope_narration_dialogue">Narración y diálogo</string>
   <string name="tts_hold_to_listen_title">Mantener pulsado para escuchar</string>
-  <string name="tts_hold_to_listen_desc">En el modo llamada, mantén pulsado el micrófono para hablar y suéltalo para enviar. En el resto de chats no cambia el botón de voz.</string>
+  <string name="tts_hold_to_listen_desc">En el modo llamada, toca el micrófono para activar o desactivar el manos libres, o mantenlo pulsado para hablar y soltarlo al terminar. Desactívalo si prefieres usar solo el toque normal.</string>
   <string name="tts_call_visualizer">Visualizador de llamada</string>
   <string name="tts_visualizer_desc">%1$s Reacciona al micrófono y a la voz del TTS.</string>
   <string name="tts_speed_label">Velocidad (0.5 - 2.0)</string>

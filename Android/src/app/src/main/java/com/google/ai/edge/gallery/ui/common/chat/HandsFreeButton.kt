@@ -53,6 +53,7 @@ import com.google.ai.edge.gallery.asr.WhisperDictationViewModel
 import com.google.ai.edge.gallery.tts.TtsManager
 import com.google.ai.edge.gallery.ui.common.textandvoiceinput.HoldToDictateViewModel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * Botón de conversación manos libres: un toque empieza a escuchar, cada transcripción se envía como
@@ -101,7 +102,10 @@ fun HandsFreeButton(
    * segundo parámetro avisa de que la voz se captó mientras el TTS estaba hablando.
    */
   acceptTranscript: (String, Boolean) -> Boolean = { _, _ -> true },
-  /** En modo llamada: mantener pulsado para escuchar y soltar para enviar. */
+  /**
+   * Si es true, el botón admite dos gestos: un toque activa/desactiva el manos libres y mantener
+   * pulsado habla mientras se mantiene (push-to-talk), volviendo al estado anterior al soltar.
+   */
   holdToTalk: Boolean = false,
   /** Botón e icono configurables para el dock grande del modo llamada. */
   buttonSize: Dp = 48.dp,
@@ -119,7 +123,12 @@ fun HandsFreeButton(
   var reiniciando by remember { mutableStateOf(false) }
   /** Motor que se está usando en el turno actual (para cerrar el turno al soltar). */
   var motor by remember { mutableStateOf("") }
-  val holdRef = rememberUpdatedState(holdToTalk)
+  /** true mientras dura un turno de mantener pulsado (grabando o esperando transcripción). */
+  var modoPtt by remember { mutableStateOf(false) }
+  /** Estado del manos libres antes de un push-to-talk, para restaurarlo al terminar. */
+  var autoAntesPtt by remember { mutableStateOf(false) }
+  /** Hay un push-to-talk soltado esperando la transcripción. */
+  var pttResultadoPendiente by remember { mutableStateOf(false) }
   /** La voz de este turno se captó mientras el TTS hablaba: hay que filtrar eco por texto. */
   var riesgoEco by remember { mutableStateOf(false) }
   val ttsSpeaking by TtsManager.speaking.collectAsState()
@@ -153,8 +162,26 @@ fun HandsFreeButton(
     }
   }
 
+  /** Cierra el turno push-to-talk y restaura el manos libres si estaba activo antes de pulsar. */
+  fun terminarPtt() {
+    val restaurarAuto = autoAntesPtt
+    modoPtt = false
+    pttResultadoPendiente = false
+    motor = ""
+    if (restaurarAuto) {
+      activo = true
+      esperando = true
+      onActiveRef.value(true)
+    } else {
+      activo = false
+      esperando = false
+      onActiveRef.value(false)
+    }
+  }
+
   fun entregar(texto: String) {
     if (autoSend) {
+      val eraPtt = modoPtt
       val capturadoMientrasHabla = riesgoEco
       riesgoEco = false
       if (com.google.ai.edge.gallery.data.characters.CallGuard.isNoiseTranscript(texto)) {
@@ -163,7 +190,7 @@ fun HandsFreeButton(
         Log.i("AGHandsFree", "Se ignora una transcripción de ruido: «${texto.take(30)}»")
         onStatusRef.value("")
         VoiceLatency.descartar()
-        esperando = !holdToTalk
+        if (eraPtt) terminarPtt() else esperando = true
         return
       }
       if (!acceptRef.value(texto, capturadoMientrasHabla)) {
@@ -172,14 +199,15 @@ fun HandsFreeButton(
         Log.i("AGHandsFree", "Se ignora un posible eco del TTS: «${texto.take(40)}»")
         onStatusRef.value("")
         VoiceLatency.descartar()
-        esperando = !holdToTalk
+        if (eraPtt) terminarPtt() else esperando = true
         return
       }
       onStatusRef.value("")
       VoiceLatency.vozTerminada()
-      esperando = !holdToTalk
+      esperando = !eraPtt
       onTranscriptRef.value(texto)
       VoiceLatency.enviado()
+      if (eraPtt) terminarPtt()
     } else {
       // Dictado: el texto se queda en el campo para editar o enviar; no se manda solo.
       riesgoEco = false
@@ -191,12 +219,13 @@ fun HandsFreeButton(
       dictadoWhisper.detener()
       dictadoParakeet.detener()
       dictate.stopHandsFree()
+      if (modoPtt) terminarPtt()
       if (texto.isNotBlank()) onDictationRef.value(texto)
     }
   }
 
   fun iniciarParakeet(): Boolean {
-    val continuo = autoSend && bargeIn && !holdToTalk
+    val continuo = autoSend && bargeIn && !modoPtt
     return dictadoParakeet.iniciar(
       onUtterance = { texto ->
         // En modo llamada el micrófono sigue abierto (barge-in continuo); fuera de él se cierra
@@ -206,11 +235,13 @@ fun HandsFreeButton(
       },
       onError = { mensaje ->
         Log.e("AGHandsFree", mensaje)
-        activo = false
-        esperando = false
         riesgoEco = false
-        onActiveRef.value(false)
         dictadoParakeet.detener()
+        if (modoPtt) terminarPtt() else {
+          activo = false
+          esperando = false
+          onActiveRef.value(false)
+        }
       },
       onStatus = { mensaje ->
         if (mensaje.isNotBlank()) {
@@ -233,11 +264,13 @@ fun HandsFreeButton(
       },
       onError = { mensaje ->
         Log.e("AGHandsFree", mensaje)
-        activo = false
-        esperando = false
         riesgoEco = false
-        onActiveRef.value(false)
         dictadoWhisper.detener()
+        if (modoPtt) terminarPtt() else {
+          activo = false
+          esperando = false
+          onActiveRef.value(false)
+        }
       },
       onStatus = { mensaje -> avisarStatus(mensaje) },
       onAmplitude = { level -> onAmplitudeRef.value(level / 65_535f) },
@@ -245,7 +278,7 @@ fun HandsFreeButton(
         riesgoEco = TtsManager.speaking.value
         onSpeechStartedRef.value(aec, level)
       },
-      continuo = autoSend && bargeIn && !holdToTalk,
+      continuo = autoSend && bargeIn && !modoPtt,
     )
 
   fun iniciarLocal(): Boolean =
@@ -254,17 +287,19 @@ fun HandsFreeButton(
       onUtterance = { texto ->
         // En modo llamada (barge-in) el micrófono sigue abierto y continuo: no se pierden las
         // primeras palabras de una interrupción ni las frases siguientes del usuario.
-        if (!autoSend || !bargeIn || holdToTalk) dictadoLocal.pausar()
+        if (!autoSend || !bargeIn || modoPtt) dictadoLocal.pausar()
         entregar(texto)
       },
       onError = { mensaje ->
         Log.e("AGHandsFree", mensaje)
-        activo = false
-        esperando = false
         riesgoEco = false
-        onActiveRef.value(false)
         dictadoLocal.detener()
         onPartialRef.value("")
+        if (modoPtt) terminarPtt() else {
+          activo = false
+          esperando = false
+          onActiveRef.value(false)
+        }
       },
       onStatus = { mensaje -> avisarStatus(mensaje) },
       onAmplitude = { level -> onAmplitudeRef.value(level / 65_535f) },
@@ -272,14 +307,14 @@ fun HandsFreeButton(
         riesgoEco = TtsManager.speaking.value
         onSpeechStartedRef.value(aec, level)
       },
-      continuo = autoSend && bargeIn && !holdToTalk,
+      continuo = autoSend && bargeIn && !modoPtt,
     )
 
   fun iniciarSistema() {
-    if (holdToTalk) {
+    if (modoPtt) {
       dictate.startSpeechRecognition(
         onDone = { texto ->
-          if (texto.isNotBlank()) entregar(texto)
+          if (texto.isNotBlank()) entregar(texto) else terminarPtt()
         },
         onAmplitudeChanged = { level -> onAmplitudeRef.value(level / 100f) },
       )
@@ -309,7 +344,7 @@ fun HandsFreeButton(
     motor = ""
     // Al dictar, si el personaje estaba hablando, se corta para no capturar su voz.
     if (!autoSend) TtsManager.stop()
-    if (holdToTalk) {
+    if (modoPtt) {
       // Mantener pulsado en modo llamada: corta la voz/pensamiento anteriores antes de grabar.
       TtsManager.stop()
       onSpeechStartedRef.value(false, 1f)
@@ -350,25 +385,11 @@ fun HandsFreeButton(
     onActiveRef.value(true)
   }
 
-  /** Suelta el botón en modo mantener pulsado: cierra el turno sin cancelar la transcripción. */
-  fun soltarHold() {
-    if (!holdToTalk) return
-    val m = motor
-    motor = ""
-    activo = false
-    esperando = false
-    riesgoEco = false
-    onActiveRef.value(false)
-    when (m) {
-      "whisper" -> dictadoWhisper.finalizar()
-      "parakeet" -> dictadoParakeet.finalizar()
-      "local" -> dictadoLocal.finalizar()
-      "sistema" -> dictate.stopSpeechRecognition()
-    }
-  }
-
   fun parar() {
     motor = ""
+    modoPtt = false
+    pttResultadoPendiente = false
+    autoAntesPtt = false
     activo = false
     esperando = false
     riesgoEco = false
@@ -383,9 +404,46 @@ fun HandsFreeButton(
   val permisoLauncher =
     rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { concedido ->
       if (concedido) {
-        if (!holdRef.value) iniciar()
+        if (!activo && !modoPtt) iniciar()
       } else parar()
     }
+
+  /** Inicia un turno temporal de pulsar para hablar recordando el estado del manos libres. */
+  fun iniciarPtt() {
+    if (!enabled) return
+    if (!tienePermiso(context)) {
+      permisoLauncher.launch(Manifest.permission.RECORD_AUDIO)
+      return
+    }
+    autoAntesPtt = activo
+    // Cancela la escucha automática actual sin cambiar el estado recordado.
+    dictadoLocal.detener()
+    dictadoWhisper.detener()
+    dictadoParakeet.detener()
+    dictate.stopHandsFree()
+    modoPtt = true
+    pttResultadoPendiente = false
+    iniciar()
+  }
+
+  /** Suelta el botón en modo mantener pulsado: cierra el turno sin cancelar la transcripción. */
+  fun soltarPtt() {
+    if (!modoPtt) return
+    val m = motor
+    motor = ""
+    activo = false
+    esperando = false
+    riesgoEco = false
+    onActiveRef.value(false)
+    pttResultadoPendiente = true
+    when (m) {
+      "whisper" -> dictadoWhisper.finalizar()
+      "parakeet" -> dictadoParakeet.finalizar()
+      "local" -> dictadoLocal.finalizar()
+      "sistema" -> dictate.stopSpeechRecognition()
+      else -> terminarPtt()
+    }
+  }
 
   fun alPulsar() {
     if (activo) {
@@ -397,11 +455,6 @@ fun HandsFreeButton(
     }
   }
 
-  fun alMantenerPulsado() {
-    if (!enabled) return
-    if (tienePermiso(context)) iniciar() else permisoLauncher.launch(Manifest.permission.RECORD_AUDIO)
-  }
-
   LaunchedEffect(Unit) {
     // Precarga el motor activo al abrir el chat: el primer turno no paga la carga del modelo.
     when {
@@ -411,9 +464,23 @@ fun HandsFreeButton(
     }
   }
 
-  LaunchedEffect(autoStart, holdToTalk) {
-    if (!holdToTalk && autoStart && !activo) {
+  LaunchedEffect(autoStart) {
+    if (autoStart && !activo) {
       if (tienePermiso(context)) iniciar() else permisoLauncher.launch(Manifest.permission.RECORD_AUDIO)
+    }
+  }
+
+  // Si el usuario suelta sin que llegue transcripción (ruido/silencio), no dejar el PTT colgado.
+  LaunchedEffect(pttResultadoPendiente) {
+    if (pttResultadoPendiente) {
+      delay(15_000)
+      if (pttResultadoPendiente) {
+        dictadoLocal.detener()
+        dictadoWhisper.detener()
+        dictadoParakeet.detener()
+        dictate.stopSpeechRecognition()
+        terminarPtt()
+      }
     }
   }
 
@@ -422,8 +489,8 @@ fun HandsFreeButton(
   // continua. En ese caso el micrófono se pausa mientras el personaje piensa o habla.
   val bargeInEfectivo = bargeIn && tieneAsrLocal()
 
-  LaunchedEffect(activo, esperando, inProgress, ttsSpeaking, bargeInEfectivo, holdToTalk) {
-    if (holdToTalk) return@LaunchedEffect
+  LaunchedEffect(activo, esperando, inProgress, ttsSpeaking, bargeInEfectivo, modoPtt) {
+    if (modoPtt) return@LaunchedEffect
     if (autoSend && activo && !bargeInEfectivo && (inProgress || ttsSpeaking)) {
       // Cierra el micro sin tocar `activo` ni la voz: se reabrirá al terminar la respuesta.
       dictadoLocal.pausar()
@@ -488,12 +555,20 @@ fun HandsFreeButton(
           .size(buttonSize)
           .clip(CircleShape)
           .background(bgColor)
-          .pointerInput(enabled) {
+          .pointerInput(enabled, holdToTalk) {
+            if (!enabled || !holdToTalk) return@pointerInput
             awaitEachGesture {
               awaitFirstDown(requireUnconsumed = false)
-              alMantenerPulsado()
-              waitForUpOrCancellation()
-              soltarHold()
+              val sueltoAntes = withTimeoutOrNull(350L) { waitForUpOrCancellation() }
+              if (sueltoAntes == null) {
+                // Mantener pulsado: push-to-talk hasta soltar.
+                iniciarPtt()
+                waitForUpOrCancellation()
+                soltarPtt()
+              } else {
+                // Toque corto: activar/desactivar el manos libres automático.
+                alPulsar()
+              }
             }
           },
       contentAlignment = Alignment.Center,
