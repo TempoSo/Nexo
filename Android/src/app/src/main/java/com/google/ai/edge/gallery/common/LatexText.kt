@@ -9,25 +9,25 @@ package com.google.ai.edge.gallery.common
  * símbolos matemáticos más frecuentes. Los bloques de código no se tocan.
  */
 object LatexText {
-    private val TEXT_COMMANDS =
+    internal val TEXT_COMMANDS =
         setOf(
             "text", "textrm", "textbf", "textit", "textsf", "texttt", "textnormal",
             "operatorname", "mbox", "hbox",
         )
-    private val IGNORED_COMMANDS =
+    internal val IGNORED_COMMANDS =
         setOf(
             "displaystyle", "textstyle", "scriptstyle", "scriptscriptstyle", "limits", "nolimits",
             "big", "Big", "bigg", "Bigg", "bigl", "bigr", "Bigl", "Bigr", "biggl", "biggr",
             "Biggl", "Biggr", "mathstrut", "phantom", "vphantom", "hphantom",
         )
-    private val FUNCTIONS =
+    internal val FUNCTIONS =
         setOf(
             "sin", "cos", "tan", "cot", "sec", "csc", "sinh", "cosh", "tanh", "coth",
             "arcsin", "arccos", "arctan", "log", "ln", "exp", "lim", "max", "min", "sup", "inf",
             "det", "gcd", "deg", "dim", "ker", "arg", "Pr", "mod", "bmod",
         )
 
-    private val SYMBOLS =
+    internal val SYMBOLS =
         mapOf(
             "times" to "×", "cdot" to "·", "div" to "÷", "pm" to "±", "mp" to "∓",
             "le" to "≤", "leq" to "≤", "ge" to "≥", "geq" to "≥", "ne" to "≠", "neq" to "≠",
@@ -65,12 +65,12 @@ object LatexText {
             "Psi" to "Ψ", "Omega" to "Ω",
         )
 
-    private val DOUBLE_STRUCK =
+    internal val DOUBLE_STRUCK =
         mapOf(
             'C' to "ℂ", 'H' to "ℍ", 'N' to "ℕ", 'P' to "ℙ", 'Q' to "ℚ", 'R' to "ℝ", 'Z' to "ℤ",
         )
 
-    private val SUPERSCRIPT =
+    internal val SUPERSCRIPT =
         mapOf(
             '0' to "⁰", '1' to "¹", '2' to "²", '3' to "³", '4' to "⁴", '5' to "⁵",
             '6' to "⁶", '7' to "⁷", '8' to "⁸", '9' to "⁹",
@@ -85,7 +85,7 @@ object LatexText {
             'V' to "ⱽ", 'W' to "ᵂ", '′' to "′", '°' to "°", '∘' to "°",
         )
 
-    private val SUBSCRIPT =
+    internal val SUBSCRIPT =
         mapOf(
             '0' to "₀", '1' to "₁", '2' to "₂", '3' to "₃", '4' to "₄", '5' to "₅",
             '6' to "₆", '7' to "₇", '8' to "₈", '9' to "₉",
@@ -226,6 +226,68 @@ object LatexText {
             sb.append(c)
         }
         return sb.toString()
+    }
+
+    /** Trozo de un mensaje: Markdown normal o fórmula en bloque para dibujar aparte. */
+    data class LatexPart(val text: String, val isMath: Boolean)
+
+    /**
+     * Separa las fórmulas en bloque (`$$...$$` y `\\[...\\]`) del Markdown para poder dibujarlas
+     * con fracciones apiladas. Respeta bloques y fragmentos de código. Si no hay fórmulas devuelve
+     * el texto completo como un único trozo Markdown.
+     */
+    fun splitDisplayMath(text: String): List<LatexPart> {
+        if (!text.contains("$$") && !text.contains("\\[")) {
+            return listOf(LatexPart(text, false))
+        }
+        val parts = mutableListOf<LatexPart>()
+        val md = StringBuilder()
+        fun flush() {
+            if (md.isNotBlank()) parts.add(LatexPart(md.toString(), false))
+            md.setLength(0)
+        }
+        var i = 0
+        while (i < text.length) {
+            if (text.startsWith("```", i)) {
+                val end = text.indexOf("```", i + 3)
+                val stop = if (end < 0) text.length else end + 3
+                md.append(text, i, stop)
+                i = stop
+                continue
+            }
+            if (text[i] == '`') {
+                val end = text.indexOf('`', i + 1)
+                val stop = if (end < 0) text.length else end + 1
+                md.append(text, i, stop)
+                i = stop
+                continue
+            }
+            if (text[i] == '\\' && i + 1 < text.length && text[i + 1] == '$') {
+                md.append(text, i, i + 2)
+                i += 2
+                continue
+            }
+            if (text.startsWith("$$", i)) {
+                val end = text.indexOf("$$", i + 2)
+                val body = if (end < 0) text.substring(i + 2) else text.substring(i + 2, end)
+                flush()
+                if (body.isNotBlank()) parts.add(LatexPart(body, true))
+                i = if (end < 0) text.length else end + 2
+                continue
+            }
+            if (text.startsWith("\\[", i)) {
+                val end = text.indexOf("\\]", i + 2)
+                val body = if (end < 0) text.substring(i + 2) else text.substring(i + 2, end)
+                flush()
+                if (body.isNotBlank()) parts.add(LatexPart(body, true))
+                i = if (end < 0) text.length else end + 2
+                continue
+            }
+            md.append(text[i])
+            i++
+        }
+        flush()
+        return if (parts.isEmpty()) listOf(LatexPart(text, false)) else parts
     }
 
     private class MathParser(private val src: String) {

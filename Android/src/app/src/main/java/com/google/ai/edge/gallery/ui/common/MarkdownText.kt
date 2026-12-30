@@ -16,6 +16,10 @@
 
 package com.google.ai.edge.gallery.ui.common
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.runtime.Composable
@@ -27,6 +31,8 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.google.ai.edge.gallery.common.LatexText
 import com.google.ai.edge.gallery.ui.theme.customColors
@@ -48,14 +54,60 @@ fun MarkdownText(
   val fontSize =
     if (smallFontSize) MaterialTheme.typography.bodyMedium.fontSize
     else MaterialTheme.typography.bodyLarge.fontSize
-  // El Markdown de CommonMark no entiende LaTeX: se pasa a Unicode legible antes de renderizar.
+  val lineHeight = fontSize * if (smallFontSize) 1.4f else 1.5f
+  // Las fórmulas en bloque se dibujan aparte (fracciones apiladas); el resto va como Markdown con
+  // las fórmulas en línea pasadas a Unicode legible.
+  val parts = remember(text) { LatexText.splitDisplayMath(text) }
+  if (parts.size == 1 && !parts[0].isMath) {
+    MarkdownContent(
+      text = parts[0].text,
+      modifier = modifier,
+      fontSize = fontSize,
+      lineHeight = lineHeight,
+      textColor = textColor,
+      linkColor = linkColor,
+    )
+    return
+  }
+  Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+    parts.forEach { part ->
+      if (part.isMath) {
+        MathFormula(
+          latex = part.text,
+          fontSize = fontSize * 0.95f,
+          color = textColor,
+          modifier = Modifier.fillMaxWidth(),
+        )
+      } else {
+        MarkdownContent(
+          text = part.text,
+          modifier = Modifier.fillMaxWidth(),
+          fontSize = fontSize,
+          lineHeight = lineHeight,
+          textColor = textColor,
+          linkColor = linkColor,
+        )
+      }
+    }
+  }
+}
+
+@Composable
+private fun MarkdownContent(
+  text: String,
+  modifier: Modifier,
+  fontSize: TextUnit,
+  lineHeight: TextUnit,
+  textColor: Color,
+  linkColor: Color,
+) {
   val renderedText = remember(text) { LatexText.toReadable(text) }
   CompositionLocalProvider {
     ProvideTextStyle(
       value =
         TextStyle(
           fontSize = fontSize,
-          lineHeight = fontSize * if (smallFontSize) 1.4f else 1.5f,
+          lineHeight = lineHeight,
           color = textColor,
           letterSpacing = 0.2.sp,
         )
