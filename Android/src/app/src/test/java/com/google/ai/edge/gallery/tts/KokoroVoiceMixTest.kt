@@ -104,17 +104,23 @@ class KokoroVoiceMixTest {
     }
   }
 
-  @Test fun componerConcatenaBaseYMezclas() {
+  @Test fun componerVozReemplazaRanura0YMantieneNumeroDeVoces() {
     val dir = File.createTempFile("kokoro-componer", "").let { f -> f.delete(); File(f.parentFile, "kc_${System.nanoTime()}").apply { mkdirs() } }
     try {
-      val base = File(dir, "voices.bin").apply { writeBytes(ByteArray(KokoroVoiceMix.VOICE_BYTES * 2) { 1 }) }
+      // 2 voces base: la primera se sustituye por la mezcla y la segunda se conserva. El archivo
+      // debe seguir teniendo 2 voces (sherpa valida el número exacto de floats del modelo).
+      val base = File(dir, "voices.bin").apply {
+        writeBytes(ByteArray(KokoroVoiceMix.VOICE_BYTES) { 1 } + ByteArray(KokoroVoiceMix.VOICE_BYTES) { 3 })
+      }
       val mix = File(dir, "mix.bin").apply { writeBytes(ByteArray(KokoroVoiceMix.VOICE_BYTES) { 7 }) }
       val out = File(dir, "out.bin")
-      KokoroCustomVoices.componer(base, listOf(mix), out)
-      assertEquals(KokoroVoiceMix.VOICE_BYTES * 3L, out.length())
+      KokoroCustomVoices.componerVoz(base, mix, out)
+      assertEquals(KokoroVoiceMix.VOICE_BYTES * 2L, out.length())
       val bytes = out.readBytes()
-      assertEquals(1.toByte(), bytes[0])
-      assertEquals(7.toByte(), bytes[KokoroVoiceMix.VOICE_BYTES * 2])
+      assertEquals(7.toByte(), bytes[0])
+      assertEquals(7.toByte(), bytes[KokoroVoiceMix.VOICE_BYTES - 1])
+      assertEquals(3.toByte(), bytes[KokoroVoiceMix.VOICE_BYTES])
+      assertEquals(3.toByte(), bytes[KokoroVoiceMix.VOICE_BYTES * 2 - 1])
     } finally {
       dir.deleteRecursively()
     }

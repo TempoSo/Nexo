@@ -55,9 +55,10 @@ object BackupFormat {
     const val PERSONAS = "personas.json"
     const val ENGINE_PRESETS = "engine_presets.json"
     const val SAMPLER_PRESETS = "sampler_presets.json"
+    const val LITERT_SAMPLER_PRESETS = "litert_sampler_presets.json"
     const val SCENES = "scenes.json"
 
-    private val KNOWN_FILES = setOf(MANIFEST, MEMORIES, RAW_MEMORIES, PERSONAS, ENGINE_PRESETS, SAMPLER_PRESETS, SCENES)
+    private val KNOWN_FILES = setOf(MANIFEST, MEMORIES, RAW_MEMORIES, PERSONAS, ENGINE_PRESETS, SAMPLER_PRESETS, LITERT_SAMPLER_PRESETS, SCENES)
 
     /** Un `.zip` sin manifiesto es de la versión 1: solo tarjetas sueltas en la raíz. */
     fun isLegacy(entryNames: Collection<String>): Boolean = MANIFEST !in entryNames.map { it.trimStart('/') }
@@ -73,7 +74,7 @@ object BackupFormat {
         if (names.any { characterId(it) != null }) out += BackupSection.CHARACTERS
         if (MEMORIES in names || RAW_MEMORIES in names) out += BackupSection.MEMORIES
         if (PERSONAS in names) out += BackupSection.PERSONAS
-        if (ENGINE_PRESETS in names || SAMPLER_PRESETS in names) out += BackupSection.PRESETS
+        if (ENGINE_PRESETS in names || SAMPLER_PRESETS in names || LITERT_SAMPLER_PRESETS in names) out += BackupSection.PRESETS
         if (SCENES in names) out += BackupSection.SCENES
         return out
     }

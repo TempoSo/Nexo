@@ -70,6 +70,8 @@ class BackupRepository @Inject constructor(
             if (engine.isNotEmpty()) put(BackupFormat.ENGINE_PRESETS, EnginePresetJson.encode(engine))
             val sampler = SamplerSettingsStore(context).namedPresets().mapValues { SamplerSettings.encode(it.value) }
             if (sampler.isNotEmpty()) put(BackupFormat.SAMPLER_PRESETS, BackupFormat.encodeStringMap(sampler))
+            val liteRtSampler = SamplerSettingsStore(context).liteRtPresets().mapValues { LiteRtSampling.encode(it.value) }
+            if (liteRtSampler.isNotEmpty()) put(BackupFormat.LITERT_SAMPLER_PRESETS, BackupFormat.encodeStringMap(liteRtSampler))
             val scenes = scenarioStore.all()
             if (scenes.isNotEmpty()) put(BackupFormat.SCENES, ScenarioJson.encode(scenes))
         }
@@ -106,7 +108,8 @@ class BackupRepository @Inject constructor(
             counts[BackupSection.PERSONAS] = entries[BackupFormat.PERSONAS]?.let { BackupFormat.decodePersonas(String(it)).size } ?: 0
             counts[BackupSection.PRESETS] =
                 (entries[BackupFormat.ENGINE_PRESETS]?.let { EnginePresetJson.decode(String(it)).size } ?: 0) +
-                    (entries[BackupFormat.SAMPLER_PRESETS]?.let { BackupFormat.decodeStringMap(String(it)).size } ?: 0)
+                    (entries[BackupFormat.SAMPLER_PRESETS]?.let { BackupFormat.decodeStringMap(String(it)).size } ?: 0) +
+                    (entries[BackupFormat.LITERT_SAMPLER_PRESETS]?.let { BackupFormat.decodeStringMap(String(it)).size } ?: 0)
             counts[BackupSection.SCENES] = entries[BackupFormat.SCENES]?.let { ScenarioJson.decode(String(it)).size } ?: 0
         }
         val sections = BackupFormat.sectionsOf(names).filter { (counts[it] ?: 0) > 0 }.toSet()
@@ -168,6 +171,12 @@ class BackupRepository @Inject constructor(
                     val store = SamplerSettingsStore(context)
                     BackupFormat.decodeStringMap(String(raw)).forEach { (name, enc) ->
                         SamplerSettings.decodeOrNull(enc)?.let { store.saveNamedPreset(name, it); n++ }
+                    }
+                }
+                entries[BackupFormat.LITERT_SAMPLER_PRESETS]?.let { raw ->
+                    val store = SamplerSettingsStore(context)
+                    BackupFormat.decodeStringMap(String(raw)).forEach { (name, enc) ->
+                        LiteRtSampling.decodeOrNull(enc)?.let { store.saveLiteRtPreset(name, it); n++ }
                     }
                 }
                 if (n > 0) done += q(R.plurals.sys_backup_presets, n)

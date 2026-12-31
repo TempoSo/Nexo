@@ -63,4 +63,25 @@ class SamplerSettingsTest {
     assertTrue(SamplerPresets.CREATIVE.temperature > SamplerPresets.PRECISE.temperature)
     assertEquals(0f, SamplerPresets.PRECISE.dryMultiplier, 0f)
   }
+
+  @Test fun liteRtSamplingRoundTripAndSanitize() {
+    val s = LiteRtSampling(temperature = 0.7f, topP = 0.9f, topK = 32)
+    assertEquals(s, LiteRtSampling.decodeOrNull(LiteRtSampling.encode(s)))
+    assertNull(LiteRtSampling.decodeOrNull("{no"))
+    val bad = LiteRtSampling(temperature = 99f, topP = 0f, topK = -4).sanitized()
+    assertEquals(5f, bad.temperature, 0f)
+    assertTrue(bad.topP >= 0.01f)
+    assertEquals(0, bad.topK)
+  }
+
+  @Test fun liteRtBuiltInPresetsMatchGgufValues() {
+    // La pantalla de LiteRT reutiliza Default/Creative/Precise de SamplerPresets (temp/topP/topK).
+    val creative = SamplerPresets.resolve(SamplerMode.CREATIVE, null)
+    assertEquals(1.0f, creative.temperature, 0f)
+    assertEquals(60, creative.topK)
+    val precise = SamplerPresets.resolve(SamplerMode.PRECISE, null)
+    assertEquals(0.55f, precise.temperature, 0f)
+    assertEquals(0.9f, precise.topP, 0f)
+    assertEquals(30, precise.topK)
+  }
 }

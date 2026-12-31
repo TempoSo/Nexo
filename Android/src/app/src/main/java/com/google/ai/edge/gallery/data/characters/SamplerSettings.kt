@@ -116,6 +116,43 @@ data class SamplerSettings(
   }
 }
 
+/** Muestreo de un modelo LiteRT-LM (solo CPU/GPU): temperatura, Top-P y Top-K. */
+data class LiteRtSampling(
+  val temperature: Float = 0.82f,
+  val topP: Float = 1.0f,
+  val topK: Int = 40,
+) {
+  fun sanitized(): LiteRtSampling =
+    LiteRtSampling(
+      temperature = temperature.coerceIn(0f, 5f),
+      topP = topP.coerceIn(0.01f, 1f),
+      topK = topK.coerceIn(0, 1000),
+    )
+
+  companion object {
+    fun encode(s: LiteRtSampling): String =
+      buildJsonObject {
+          put("temperature", JsonPrimitive(s.temperature))
+          put("topP", JsonPrimitive(s.topP))
+          put("topK", JsonPrimitive(s.topK))
+        }
+        .toString()
+
+    fun decodeOrNull(text: String): LiteRtSampling? =
+      runCatching {
+          val o: JsonObject = Json.parseToJsonElement(text).jsonObject
+          val d = LiteRtSampling()
+          LiteRtSampling(
+              temperature = o["temperature"]?.jsonPrimitive?.float ?: d.temperature,
+              topP = o["topP"]?.jsonPrimitive?.float ?: d.topP,
+              topK = o["topK"]?.jsonPrimitive?.int ?: d.topK,
+            )
+            .sanitized()
+        }
+        .getOrNull()
+  }
+}
+
 /** Modos de muestreo. Default = tus valores de Layla; Creative y Precise son variantes. */
 enum class SamplerMode(val id: String, val label: String) {
   DEFAULT("default", "Default"),

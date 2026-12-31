@@ -30,6 +30,7 @@ import com.google.ai.edge.gallery.data.DEFAULT_TOPK
 import com.google.ai.edge.gallery.data.DEFAULT_TOPP
 import com.google.ai.edge.gallery.data.Model
 import com.google.ai.edge.gallery.data.isGguf
+import com.google.ai.edge.gallery.data.characters.LiteRtSampling
 import com.google.ai.edge.gallery.data.characters.SamplerMode
 import com.google.ai.edge.gallery.data.characters.SamplerPresets
 import com.google.ai.edge.gallery.data.characters.SamplerSettings
@@ -133,6 +134,8 @@ private fun SamplerLiteRtScreen(
     model: Model,
     onChange: (Float, Float, Int) -> Unit,
 ) {
+    val context = LocalContext.current
+    val store = remember { SamplerSettingsStore(context) }
     var temperature by remember(model.name) {
         mutableStateOf(model.getFloatConfigValue(ConfigKeys.TEMPERATURE, DEFAULT_TEMPERATURE))
     }
@@ -142,6 +145,16 @@ private fun SamplerLiteRtScreen(
     var topK by remember(model.name) {
         mutableStateOf(model.getIntConfigValue(ConfigKeys.TOPK, DEFAULT_TOPK))
     }
+    var named by remember { mutableStateOf(store.liteRtPresets()) }
+    val builtIn =
+        SamplerMode.entries.filter { it != SamplerMode.CUSTOM }.map { mode ->
+            val s = SamplerPresets.resolve(mode, null)
+            mode to LiteRtSampling(s.temperature, s.topP, s.topK)
+        }
+    val current = LiteRtSampling(temperature, topP, topK).sanitized()
+    val selectedKey =
+        builtIn.firstOrNull { it.second == current }?.let { "mode:${it.first.id}" }
+            ?: named.entries.firstOrNull { it.value == current }?.let { "named:${it.key}" }
     fun save(newTemperature: Float = temperature, newTopP: Float = topP, newTopK: Int = topK) {
         // El campo puede quedar a medio escribir (p. ej. "0."): se guarda tal cual en el estado
         // local y el saneado de rangos lo hace ModelManagerViewModel al persistir.
@@ -163,6 +176,36 @@ private fun SamplerLiteRtScreen(
                 stringResource(R.string.rp_sampler_intro_litert),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            val items =
+                builtIn.map { PresetBarItem("mode:${it.first.id}", it.first.label, deletable = false) } +
+                    named.keys.map { PresetBarItem("named:$it", it) }
+            PresetBar(
+                items = items,
+                selectedKey = selectedKey,
+                statusText =
+                    items.firstOrNull { it.key == selectedKey }?.let {
+                        context.getString(R.string.rp_using_preset, it.label)
+                    } ?: context.getString(R.string.rp_custom_values_unsaved),
+                onPick = { key ->
+                    if (key.startsWith("mode:")) {
+                        val mode = SamplerMode.fromId(key.removePrefix("mode:"))
+                        val s = SamplerPresets.resolve(mode, null)
+                        save(newTemperature = s.temperature, newTopP = s.topP, newTopK = s.topK)
+                    } else {
+                        named[key.removePrefix("named:")]?.let {
+                            save(newTemperature = it.temperature, newTopP = it.topP, newTopK = it.topK)
+                        }
+                    }
+                },
+                onDelete = { key ->
+                    store.deleteLiteRtPreset(key.removePrefix("named:"))
+                    named = store.liteRtPresets()
+                },
+                onNew = { name ->
+                    store.saveLiteRtPreset(name, LiteRtSampling(temperature, topP, topK))
+                    named = store.liteRtPresets()
+                },
             )
             NumField(stringResource(R.string.rp_temperature), temperature) { v -> save(newTemperature = v) }
             NumField(stringResource(R.string.rp_top_p), topP) { v -> save(newTopP = v) }

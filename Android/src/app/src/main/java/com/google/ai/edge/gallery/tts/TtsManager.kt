@@ -603,35 +603,30 @@ object TtsManager {
       val kf = inputs.kokoroFiles!!
       val baseVoices = kf.voices
       val baseCount = KokoroModelFiles.estimatedVoices(baseVoices.parentFile!!)
-      // Si hay mezclas Kokoro propias en la biblioteca, el motor usa un voices.bin derivado:
-      // voces oficiales del modelo + vectores mezclados al final. El original no se toca.
-      val merged =
-        runCatching {
-          KokoroCustomVoices.ensureMerged(
-            app,
-            TtsModels.activeId(app),
-            baseVoices,
-          )
-        }.getOrNull()
-      val voicesFile = merged?.file ?: baseVoices
       val customFile = TtsVoiceRef.kokoroFilePath(inputs.voiceRef)?.let(::File)
-      val customIndex =
-        if (customFile != null) {
-          merged?.customFiles?.indexOfFirst { it.absolutePath == customFile.absolutePath } ?: -1
-        } else -1
       val customLang = TtsVoiceRef.kokoroFileLang(inputs.voiceRef)
-      val useCustom = customIndex >= 0 && customLang != null
+      // Una mezcla propia no se añade al final de voices.bin: sherpa exige exactamente las 54
+      // voces del modelo. Se usa un voices.bin derivado con la mezcla en la ranura 0 (sid=0);
+      // las voces oficiales siguen con el archivo base original.
+      val derivedVoices =
+        if (customFile != null && customFile.isFile && customLang != null) {
+          runCatching {
+            KokoroCustomVoices.ensureVoice(app, TtsModels.activeId(app), baseVoices, customFile)
+          }.getOrNull()
+        } else null
+      val useCustom = derivedVoices != null
+      if (!useCustom && customFile != null && customLang != null) {
+        Log.w(TAG, "Mezcla Kokoro no encontrada o inválida: ${customFile.absolutePath}; se usa la voz por defecto")
+      }
+      val voicesFile = derivedVoices ?: baseVoices
       val sid =
-        if (useCustom) baseCount + customIndex
+        if (useCustom) 0
         else TtsVoiceRef.kokoroSid(inputs.voiceRef) ?: KokoroVoices.defaultSid(baseCount)
       val langCode =
         if (useCustom) customLang!!
         else KokoroVoices.byIndex(sid)?.langCode.orEmpty()
       val lang = KokoroVoices.engineLangForCode(langCode)
       val chinese = langCode == "zh"
-      if (useCustom && customFile != null && !customFile.isFile) {
-        Log.w(TAG, "Mezcla Kokoro no encontrada: ${customFile.absolutePath}; se usa la voz por defecto")
-      }
       // El diccionario IPA va en assets; se lee una sola vez, antes de generar el primer trozo.
       if (lang == "es") KokoroPhonemizer.initialize(app)
       val key =

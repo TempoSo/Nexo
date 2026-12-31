@@ -555,8 +555,8 @@ Any use of an Agent Skill is subject to the applicable terms for that Skill.</st
   <string name="rp_sampler_title">Sampling</string>
   <string name="rp_sampler_subtitle">Temperature, Top-P, Top-K, Min-P, XTC, DRY and your presets</string>
   <string name="rp_sampler_intro">Controls how creative or repetitive the response is on GGUF models. Changes apply on the next message.</string>
-  <string name="rp_sampler_subtitle_litert">Temperature, Top-P and Top-K · LiteRT-LM</string>
-  <string name="rp_sampler_intro_litert">Sampling settings for this LiteRT-LM model (CPU or GPU). Changes apply on the next message.</string>
+  <string name="rp_sampler_subtitle_litert">Temperature, Top-P, Top-K and your presets · LiteRT-LM</string>
+  <string name="rp_sampler_intro_litert">Sampling settings for this LiteRT-LM model (CPU or GPU). Save named presets or pick Default, Creative or Precise; changes apply on the next message.</string>
   <string name="rp_temperature">Temperature</string>
   <string name="rp_dyn_temp_range">Dynamic temp. range (0 = fixed)</string>
   <string name="rp_top_k">Top-K (0 = disabled)</string>

@@ -555,8 +555,8 @@ Cualquier uso de una Habilidad del agente está sujeto a los términos aplicable
   <string name="rp_sampler_title">Muestreo</string>
   <string name="rp_sampler_subtitle">Temperatura, Top-P, Top-K, Min-P, XTC, DRY y tus presets</string>
   <string name="rp_sampler_intro">Controla qué tan creativa o repetitiva es la respuesta en modelos GGUF. Los cambios se aplican en el siguiente mensaje.</string>
-  <string name="rp_sampler_subtitle_litert">Temperatura, Top-P y Top-K · LiteRT-LM</string>
-  <string name="rp_sampler_intro_litert">Ajustes de muestreo para este modelo LiteRT-LM (CPU o GPU). Los cambios se aplican en el siguiente mensaje.</string>
+  <string name="rp_sampler_subtitle_litert">Temperatura, Top-P, Top-K y tus presets · LiteRT-LM</string>
+  <string name="rp_sampler_intro_litert">Ajustes de muestreo para este modelo LiteRT-LM (CPU o GPU). Guarda presets con nombre o elige Default, Creative o Precise; los cambios se aplican en el siguiente mensaje.</string>
   <string name="rp_temperature">Temperatura</string>
   <string name="rp_dyn_temp_range">Rango de temp. dinámica (0 = fija)</string>
   <string name="rp_top_k">Top-K (0 = desactivado)</string>
