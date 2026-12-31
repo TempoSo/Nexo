@@ -24,6 +24,7 @@ import android.util.Log
 import com.google.ai.edge.gallery.R
 import com.google.ai.edge.gallery.common.cleanUpMediapipeTaskErrorMessage
 import com.google.ai.edge.gallery.data.Accelerator
+import com.google.ai.edge.gallery.data.NpuSupport
 import com.google.ai.edge.gallery.data.characters.LiteRtPerf
 import com.google.ai.edge.gallery.data.ConfigKeys
 import com.google.ai.edge.gallery.data.DEFAULT_MAX_TOKEN
@@ -215,10 +216,20 @@ object LlmChatModelHelper : LlmModelHelper {
       model.getFloatConfigValue(key = ConfigKeys.TEMPERATURE, defaultValue = DEFAULT_TEMPERATURE)
     val accelerator =
       model.getStringConfigValue(key = ConfigKeys.ACCELERATOR, defaultValue = Accelerator.GPU.label)
+    val effectiveAccelerator = NpuSupport.effectiveAccelerator(accelerator, model.downloadFileName)
+    if (effectiveAccelerator != accelerator) {
+      Log.w(
+        TAG,
+        "NPU no disponible para '${model.name}' en este SoC; se usa $effectiveAccelerator (BUG-049)",
+      )
+    }
     val visionAccelerator =
-      model.getStringConfigValue(
-        key = ConfigKeys.VISION_ACCELERATOR,
-        defaultValue = model.visionAccelerator.label,
+      NpuSupport.effectiveAccelerator(
+        model.getStringConfigValue(
+          key = ConfigKeys.VISION_ACCELERATOR,
+          defaultValue = model.visionAccelerator.label,
+        ),
+        model.downloadFileName,
       )
     val visionBackend =
       when (visionAccelerator) {
@@ -231,7 +242,7 @@ object LlmChatModelHelper : LlmModelHelper {
     val shouldEnableImage = supportImage
     val shouldEnableAudio = supportAudio
     val preferredBackend =
-      when (accelerator) {
+      when (effectiveAccelerator) {
         Accelerator.CPU.label -> Backend.CPU()
         Accelerator.GPU.label -> Backend.GPU()
         Accelerator.NPU.label, Accelerator.TPU.label ->
@@ -413,13 +424,14 @@ object LlmChatModelHelper : LlmModelHelper {
             key = ConfigKeys.ACCELERATOR,
             defaultValue = Accelerator.GPU.label,
           )
+        val effectiveAccelerator = NpuSupport.effectiveAccelerator(accelerator, model.downloadFileName)
         ExperimentalFlags.enableConversationConstrainedDecoding =
           enableConversationConstrainedDecoding
         val newConversation =
           engine.createConversation(
             ConversationConfig(
               samplerConfig =
-                if (isNpuSampler(accelerator)) {
+                if (isNpuSampler(effectiveAccelerator)) {
                   null
                 } else {
                   SamplerConfig(
@@ -478,6 +490,7 @@ object LlmChatModelHelper : LlmModelHelper {
             key = ConfigKeys.ACCELERATOR,
             defaultValue = Accelerator.GPU.label,
           )
+        val effectiveAccelerator = NpuSupport.effectiveAccelerator(accelerator, model.downloadFileName)
 
         // Gemma pide que los turnos alternen empezando por el usuario. Si el historial empieza con
         // el saludo del personaje (asistente), se antepone un turno de usuario neutro.
@@ -494,7 +507,7 @@ object LlmChatModelHelper : LlmModelHelper {
           instance.engine.createConversation(
             ConversationConfig(
               samplerConfig =
-                if (isNpuSampler(accelerator)) {
+                if (isNpuSampler(effectiveAccelerator)) {
                   null
                 } else {
                   SamplerConfig(

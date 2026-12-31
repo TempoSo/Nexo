@@ -44,6 +44,7 @@ import com.google.ai.edge.gallery.data.Model
 import com.google.ai.edge.gallery.data.ModelAllowlist
 import com.google.ai.edge.gallery.data.ModelDownloadStatus
 import com.google.ai.edge.gallery.data.ModelDownloadStatusType
+import com.google.ai.edge.gallery.data.NpuSupport
 import com.google.ai.edge.gallery.data.NumberSliderConfig
 import com.google.ai.edge.gallery.data.RuntimeType
 import com.google.ai.edge.gallery.data.SOC
@@ -1728,6 +1729,10 @@ constructor(
       accelerators.add(0, Accelerator.CPU)
     }
     accelerators.sortBy { if (it == Accelerator.CPU) 0 else 1 }
+    // BUG-049: en MediaTek sin bundle NPU del SoC no se ofrece NPU (colgaría la inferencia).
+    val supportedAccelerators = NpuSupport.filterAccelerators(accelerators, info.fileName).toMutableList()
+    accelerators.clear()
+    accelerators.addAll(supportedAccelerators)
     val llmMaxToken = info.llmConfig.defaultMaxTokens
     val llmSupportImage = info.llmConfig.supportImage
     val llmSupportAudio = info.llmConfig.supportAudio

@@ -140,6 +140,8 @@ data class AllowedModel(
         if (accelerators.contains(Accelerator.CPU)) {
           accelerators = accelerators.sortedBy { if (it == Accelerator.CPU) 0 else 1 }
         }
+        // BUG-049: en MediaTek sin bundle NPU del SoC, no ofrecer NPU (colgaría la inferencia).
+        accelerators = NpuSupport.filterAccelerators(accelerators, downloadedFileName)
       }
       if (defaultConfig.visionAccelerator != null) {
         val accelerator = defaultConfig.visionAccelerator

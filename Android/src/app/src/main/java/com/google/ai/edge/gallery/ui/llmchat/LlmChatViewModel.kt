@@ -1047,7 +1047,11 @@ open class LlmChatViewModelBase(protected val context: Context) : ChatViewModel(
       )
     // Se recuerda el turno para que regenerar/swipe mantenga el mismo hablante (BUG-004).
     lastTurnRestriction = sceneRestriction
-    val accelerator = model.getStringConfigValue(key = ConfigKeys.ACCELERATOR, defaultValue = "")
+    val accelerator =
+      com.google.ai.edge.gallery.data.NpuSupport.effectiveAccelerator(
+        model.getStringConfigValue(key = ConfigKeys.ACCELERATOR, defaultValue = ""),
+        model.downloadFileName,
+      )
     lastAllowThinking = allowThinking
     // Si la voz sigue leyendo la respuesta anterior, se corta al enviar o regenerar.
     com.google.ai.edge.gallery.tts.TtsManager.stop()
@@ -1112,17 +1116,45 @@ open class LlmChatViewModelBase(protected val context: Context) : ChatViewModel(
           }.getOrDefault(engineInput)
         } else ""
 
+      // Texto realmente entregado por el motor en este turno (para el diagnóstico), también si el
+      // turno se cancela a mitad y el listener ya no es el activo.
+      val deliveredText = StringBuilder()
+      fun recordDiag(stopReason: String) {
+        if (diagIsGguf) return
+        val now = System.currentTimeMillis()
+        val ttft = if (perfFirstAt > 0) perfFirstAt - start else -1L
+        com.google.ai.edge.gallery.data.characters.DiagLog.record(
+          com.google.ai.edge.gallery.data.characters.DiagRecord(
+            engine = "LiteRT", model = model.name, params = "acelerador=$accelerator",
+            promptLabel = "SOLO PIEZAS: historial + mensaje; LiteRT arma la plantilla por dentro",
+            prompt = diagPrompt, response = deliveredText.toString(),
+            stopReason = stopReason,
+            generatedTokens = perfChunks, generationSeconds = if (perfFirstAt > 0) (now - perfFirstAt) / 1000f else -1f,
+            firstTokenMs = ttft, totalMs = now - start,
+            extra = "los tokens son trozos de texto del streaming, no tokens exactos",
+          ),
+        )
+      }
+
       try {
         val resultListener: (String, Boolean, String?) -> Unit =
           listener@{ partialResult, done, partialThinkingResult ->
             // Los tokens/el done de un turno interrumpido no deben tocar el turno nuevo.
-            if (!callTurns.isCurrent(model.name, turnId)) return@listener
+            if (!callTurns.isCurrent(model.name, turnId)) {
+              // BUG-050: una cancelación manual de LiteRT llega aquí con done=true y el turno ya
+              // no es el activo; el diagnóstico debe guardarse igual como CANCELADA.
+              if (done && !diagIsGguf && cancelledByUser.remove(model.name)) {
+                recordDiag("CANCELADA (el usuario o la app la cortó)")
+              }
+              return@listener
+            }
             if (partialResult.startsWith("<ctrl")) {
               // Do nothing. Ignore control tokens.
             } else {
               if (partialResult.isNotEmpty()) {
                 if (perfFirstAt == 0L) perfFirstAt = System.currentTimeMillis()
                 perfChunks++
+                deliveredText.append(partialResult)
               }
               if (callMode) {
                 callLastActivity.set(System.currentTimeMillis())
@@ -1190,20 +1222,10 @@ open class LlmChatViewModelBase(protected val context: Context) : ChatViewModel(
               if (done) {
                 val now = System.currentTimeMillis()
                 if (!diagIsGguf) {
-                  val ttft = if (perfFirstAt > 0) perfFirstAt - start else -1L
                   val stoppedByUser = cancelledByUser.remove(model.name)
-                  com.google.ai.edge.gallery.data.characters.DiagLog.record(
-                    com.google.ai.edge.gallery.data.characters.DiagRecord(
-                      engine = "LiteRT", model = model.name, params = "acelerador=$accelerator",
-                      promptLabel = "SOLO PIEZAS: historial + mensaje; LiteRT arma la plantilla por dentro",
-                      prompt = diagPrompt, response = rawAssistant.toString() + partialResult,
-                      stopReason =
-                        if (stoppedByUser) "CANCELADA (el usuario o la app la cortó)"
-                        else "terminó la respuesta (LiteRT no informa el motivo)",
-                      generatedTokens = perfChunks, generationSeconds = if (perfFirstAt > 0) (now - perfFirstAt) / 1000f else -1f,
-                      firstTokenMs = ttft, totalMs = now - start,
-                      extra = "los tokens son trozos de texto del streaming, no tokens exactos",
-                    ),
+                  recordDiag(
+                    if (stoppedByUser) "CANCELADA (el usuario o la app la cortó)"
+                    else "terminó la respuesta (LiteRT no informa el motivo)"
                   )
                 }
                 _perfLine.value =
