@@ -1,0 +1,2572 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Copyright 2025 Google LLC
+
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+
+     http://www.apache.org/licenses/LICENSE-2.0
+
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+-->
+
+<resources>
+  <string name="all" translatable="true">すべて</string>
+  <string name="add" translatable="true">追加</string>
+  <string name="added" translatable="true">追加済み</string>
+  <string name="add_audio" translatable="true">+音声</string>
+  <string name="aicore_access_panel_title" translatable="true">このモデルにはまだアクセスできません。手順に従って完了してから再度お試しください。</string>
+  <string name="aicore_access_panel_button" translatable="true">ガイドを開く</string>
+  <string name="aicore_image_limit_message" translatable="true">現在のモデルは1チャットにつき1枚の画像のみ対応しています。別の画像について質問するには、新しいチャットを作成してください。</string>
+  <string name="aichat_initializing_title" translatable="true">モデルを初期化中</string>
+  <string name="aichat_initializing_content" translatable="true">しばらくお待ちください。最大1分ほどかかる場合があります</string>
+  <string name="app_intro" translatable="true">次の端末で驚くべきモデルの世界を探索しましょう</string>
+  <string name="app_name" translatable="false">Nexo</string>
+  <string name="app_name_first_part" translatable="false">Nexo</string>
+  <string name="app_name_second_part" translatable="false">IA</string>
+  <string name="askimage_emptystate_title" translatable="true">画像に質問する</string>
+  <string name="askimage_emptystate_content" translatable="true">開始するには、下の + をタップして画像を追加し（1チャットにつき最大10枚）、画像について質問する指示を入力してください。</string>
+  <string name="askimage_emptystate_content_aicore" translatable="true">開始するには、下の + をタップして画像を追加し（1チャットにつき最大1枚）、画像について質問する指示を入力してください。</string>
+  <string name="askaudio_emptystate_title" translatable="true">音声に質問する</string>
+  <string name="askaudio_emptystate_content" translatable="true">開始するには、下の + をタップして音声クリップを追加し（最大30秒のクリップ1つまで）、文字起こしや翻訳の指示を入力してください。</string>
+  <string name="gallery_news_notification_title" translatable="true">ギャラリーのニュース</string>
+  <string name="baseline" translatable="true">基準</string>
+  <string name="basic_info" translatable="true">基本情報</string>
+  <string name="benchmark" translatable="true">ベンチマーク</string>
+  <string name="benchmark_comparison_help_title" translatable="true">ベンチマーク実行結果の比較方法</string>
+  <string name="benchmark_comparison_help_content" translatable="true">比較の基準にするには、任意の実行結果カードにある **基準** チップをタップします。**その他すべて** の結果カードに差分のパーセンテージが自動的に計算・表示されます。</string>
+  <string name="benchmark_model" translatable="true">テストモデル</string>
+  <string name="benchmark_results" translatable="true">ベンチマーク結果</string>
+  <string name="benchmark_no_results" translatable="true">ベンチマーク結果はありません</string>
+  <string name="benchmark_tokens_limit_message" translatable="true">プリフィルとデコードのトークン数の合計が、モデルの最大トークン制限を下回るようにしてください（%d と %d）</string>
+  <string name="best_overall" translatable="true">総合ベスト</string>
+  <string name="model_list_experimental_label" translatable="true">実験的</string>
+  <string name="cancel" translatable="true">キャンセル</string>
+  <string name="category_unlabeled" translatable="true">ラベルなし</string>
+  <string name="category_llm" translatable="true">ローカルチャット</string>
+  <string name="category_agents" translatable="true">エージェント</string>
+  <string name="category_classical_ml" translatable="true">従来型 ML</string>
+  <string name="category_experimental" translatable="true">実験的</string>
+  <string name="category_image_gen" translatable="true">ローカル拡散</string>
+  <string name="category_voice" translatable="true">音声</string>
+  <string name="chat_textinput_placeholder" translatable="true">メッセージを入力…</string>
+  <string name="chat_you" translatable="true">あなた</string>
+  <string name="chat_llm_agent_name" translatable="true">LLM</string>
+  <string name="show_thinking" translatable="true">推論を表示</string>
+  <string name="checking_access" translatable="true">アクセスを確認中...</string>
+  <string name="close" translatable="true">閉じる</string>
+  <string name="collapse_all" translatable="true">すべて折りたたむ</string>
+  <string name="discard" translatable="true">破棄</string>
+  <string name="discard_changes_dialog_title" translatable="true">変更を破棄しますか？</string>
+  <string name="discard_changes_dialog_content" translatable="true">保存されていない変更があります。本当に破棄しますか？</string>
+  <string name="delete_benchmark_result_dialog_title" translatable="true">ベンチマーク結果を削除</string>
+  <string name="delete_benchmark_result_dialog_content" translatable="true">ベンチマーク結果を本当に削除しますか？</string>
+  <string name="error" translatable="true">エラー</string>
+  <string name="confirm_delete_model_dialog_title" translatable="true">ダウンロードを削除</string>
+  <string name="confirm_delete_model_dialog_content" translatable="true">ダウンロード済みのモデル \"%s\" を本当に削除しますか？</string>
+  <string name="conversation_reset_message" translatable="true">会話をリセットしました</string>
+  <string name="engin_reset_message" translatable="true">エンジンをリセットしました</string>
+  <string name="chat_agent_agent_name" translatable="true">エージェント</string>
+  <string name="chat_generic_agent_name" translatable="true">モデル</string>
+  <string name="chat_generic_result_name" translatable="true">結果</string>
+  <string name="clear" translatable="true">消去</string>
+  <string name="collect" translatable="true">収集</string>
+  <string name="color" translatable="true">色</string>
+  <string name="config_dialog_tab_model_configs" translatable="true">モデル設定</string>
+  <string name="config_dialog_tab_system_prompt" translatable="true">システムプロンプト</string>
+  <string name="continue_button_label" translatable="true">続ける</string>
+  <string name="conversation_history" translatable="true">会話履歴</string>
+  <string name="copy" translatable="true">コピー</string>
+  <string name="create" translatable="true">作成</string>
+  <string name="delete" translatable="true">削除</string>
+  <string name="description_required" translatable="true">説明*</string>
+  <string name="disabled" translatable="true">無効</string>
+  <string name="dismiss" translatable="true">閉じる</string>
+  <string name="done" translatable="true">完了</string>
+  <string name="download" translatable="true">ダウンロード</string>
+  <string name="downloaded_size" translatable="true">%1$s ダウンロード済み</string>
+  <string name="drawer_settings_label" translatable="true">設定</string>
+  <string name="drawer_settings_description" translatable="true">アプリの設定を管理</string>
+  <string name="drawer_models_label" translatable="true">モデル</string>
+  <string name="drawer_models_description" translatable="true">モデルの探索、テスト、評価</string>
+  <string name="edit" translatable="true">編集</string>
+  <string name="edit_secret" translatable="true">シークレットを編集</string>
+  <string name="enter_instruction" translatable="true">指示を入力</string>
+  <string name="expand_all" translatable="true">すべて展開</string>
+  <string name="failed_to_save" translatable="true">保存できませんでした</string>
+  <string name="flashlight_off_message" translatable="true">ライトを消灯しました。</string>
+  <string name="flashlight_on_message" translatable="true">ライトを点灯しました。</string>
+  <string name="function_name" translatable="true">関数名</string>
+  <string name="generate_and_copy" translatable="true">生成してコピー</string>
+  <string name="grant_permissions" translatable="true">権限を付与</string>
+  <string name="grant_record_audio_permission" translatable="true">音声録音の権限を付与</string>
+  <string name="hold_down_to_talk" translatable="true">長押しして話す</string>
+  <string name="input_history" translatable="true">入力履歴</string>
+  <string name="instructions" translatable="true">指示</string>
+  <string name="introducing" translatable="true">紹介</string>
+  <string name="invalid_response" translatable="true">無効な応答</string>
+  <string name="learn_more" translatable="true">詳細とモデルのライセンス</string>
+  <string name="listening" translatable="true">聞き取り中...</string>
+  <string name="litert_community_label" translatable="true">LiteRT コミュニティ</string>
+  <string name="loading_model_list" translatable="true">モデルリストを読み込み中...</string>
+  <string name="logs_viewer_filter_text_input_placeholder" translatable="true">ログをフィルター</string>
+  <string name="logs_viewer_title" translatable="true">ログビューアー</string>
+  <string name="logs_viewer_no_matching_logs" translatable="true">フィルターに一致するログはありません</string>
+  <string name="memory_warning_content" translatable="true">選択したモデルは端末のメモリを超え、アプリが終了する可能性があります。快適に利用するには、より小さいモデルをお試しください。</string>
+  <string name="memory_warning_proceed_anyway" translatable="true">このまま続ける</string>
+  <string name="memory_warning_title" translatable="true">メモリに関する注意</string>
+  <string name="max_tokens_warning_message" translatable="true">最大トークン数を10000より大きく設定すると、アプリが不安定になる可能性があります。</string>
+  <string name="model_is_initializing_msg" translatable="true">モデルを初期化中…</string>
+  <string name="model_list_imported_models_title" translatable="true">インポート済みモデル</string>
+  <plurals name="model_list_number_of_models_available" translatable="true">
+    <item quantity="one">%d モデルが利用可能</item>
+    <item quantity="other">%d モデルが利用可能</item>
+  </plurals>
+  <string name="model_list_recommended_models_title" translatable="true">おすすめのモデル</string>
+  <string name="model_manager" translatable="true">モデル管理</string>
+  <string name="model_manager_select_task_title" translatable="true">試すユースケースを選択</string>
+  <string name="model_not_downloaded_msg" translatable="true">モデルはまだダウンロードされていません</string>
+  <string name="name" translatable="true">名前</string>
+  <string name="no_cutouts_collected" translatable="true">切り抜きは収集されていません</string>
+  <string name="notification_content_fail" translatable="true">モデル \"%s\" をダウンロードできませんでした</string>
+  <string name="notification_content_success" translatable="true">モデル \"%s\" をダウンロードしました</string>
+  <string name="notification_title_fail" translatable="true">モデルのダウンロードに失敗しました</string>
+  <string name="notification_title_success" translatable="true">モデルのダウンロードが完了しました</string>
+  <string name="ok" translatable="true">OK</string>
+  <string name="paste_from_clipboard" translatable="true">クリップボードから貼り付け</string>
+  <string name="pick_from_album" translatable="true">アルバムから選択</string>
+  <string name="preview" translatable="true">プレビュー</string>
+  <string name="release_to_send" translatable="true">離して送信</string>
+  <string name="replace" translatable="true">置換</string>
+  <string name="results" translatable="true">結果</string>
+  <string name="reset" translatable="true">リセット</string>
+  <string name="reset_note" translatable="true">\"リセット\" をタップすると LiteRT-LM エンジンのみがリセットされます。ゲームの進行状況には影響しません。</string>
+  <string name="resetting_engine" translatable="true">エンジンをリセット中...</string>
+  <string name="restore_default" translatable="true">デフォルトに戻す</string>
+  <string name="reinitializing_description" translatable="true">ゲームの進行状況には影響しません</string>
+  <string name="run" translatable="true">実行</string>
+  <string name="running" translatable="true">実行中...</string>
+  <plurals name="runs" translatable="true">
+    <item quantity="one">%d 回実行</item>
+    <item quantity="other">%d 回実行</item>
+  </plurals>
+  <string name="run_again" translatable="true">もう一度実行</string>
+  <string name="run_benchmark" translatable="true">ベンチマークを実行</string>
+  <string name="run_benchmark_confirmation_msg" translatable="true">この処理は通常数分かかり、開始後は中断できません。続けますか？</string>
+  <string name="running_benchmark_msg" translatable="true">モデルのベンチマークを実行中...</string>
+  <string name="save" translatable="true">保存</string>
+  <string name="secret" translatable="true">シークレット</string>
+  <string name="select_downloaded_model" translatable="true">ダウンロード済みのモデルを選択</string>
+  <string name="select_model" translatable="true">モデルを選択</string>
+  <string name="selected_count" translatable="true">%d 件選択中</string>
+    <string name="settings_dialog_gemma_prohibited_use_policy" translatable="true">Gemma の禁止使用ポリシー</string>
+  <string name="share" translatable="true">共有</string>
+  <string name="slide_up_to_cancel" translatable="true">上にスライドしてキャンセル</string>
+  <string name="system_prompt_updated" translatable="true">システムプロンプトを更新しました</string>
+  <string name="take_a_picture" translatable="true">写真を撮る</string>
+  <string name="tap_to_change_color" translatable="true">タップして色を変更</string>
+  <string name="tap_to_see_value" translatable="true">グラフをタップして値を表示</string>
+  <string name="test" translatable="true">テスト</string>
+  <string name="text_image_generation_text_field_placeholder" translatable="true">指示を入力…</string>
+  <string name="text_input_placeholder_llm_chat" translatable="true">指示を入力…</string>
+  <string name="tos_dialog_title_app" translatable="true">Nexo へようこそ</string>
+  <string name="tos_dialog_title_gemma" translatable="true">Gemma 利用規約</string>
+  <string name="tos_dialog_accept_and_continue_button_label" translatable="true">同意して続ける</string>
+  <string name="tos_dialog_agree_and_continue_button_label" translatable="true">同意して続ける</string>
+  <string name="try_it" translatable="true">開く</string>
+  <string name="turn_on_all" translatable="true">すべて有効化</string>
+  <string name="turn_off_all" translatable="true">すべて無効化</string>
+  <string name="undo" translatable="true">元に戻す</string>
+  <string name="unsupported_action" translatable="true">サポートされていない操作</string>
+  <string name="set_screen_brightness_message" translatable="true">画面の明るさを %1$d%% に調整しました。</string>
+  <string name="set_timer_message" translatable="true">タイマーを %1$d 秒に設定しています。</string>
+  <string name="add_calendar_event_message" translatable="true">カレンダーに \"チームミーティング（10:00-11:00）\" を追加しています。</string>
+  <string name="take_picture_message" translatable="true">カメラアプリを開いています。</string>
+  <string name="mobile_actions_title" translatable="true">モバイルアクション</string>
+  <string name="mobile_actions_description" translatable="true">シンプルなコマンドで端末を操作</string>
+  <string name="mobile_actions_supported_actions" translatable="true">対応する操作の例：</string>
+  <string name="mobile_actions_tab_model_response" translatable="true">モデルの応答</string>
+  <string name="mobile_actions_tab_function_called" translatable="true">呼び出された関数</string>
+  <string name="view_results" translatable="true">結果を表示</string>
+  <string name="view_console_logs" translatable="true">コンソールログを表示</string>
+  <string name="warming_up" translatable="true">ウォームアップ中…</string>
+  <string name="warning_no_function_call" translatable="true">関数は認識されませんでした</string>
+  <string name="snackbar_no_function_call" translatable="true">関数は認識されませんでした</string>
+  <string name="unknown_error" translatable="true">不明なエラー</string>
+  <string name="view" translatable="true">表示</string>
+  <string name="view_in_full_screen" translatable="true">全画面で表示</string>
+  <plurals name="parameter" translatable="true">
+    <item quantity="one">パラメーター</item>
+    <item quantity="other">パラメーター</item>
+  </plurals>
+  <string name="prompt_template_label_flash_on_off" translatable="true">ライトの点灯/消灯</string>
+  <string name="prompt_template_label_flash_on" translatable="true">ライトを点灯</string>
+  <string name="prompt_template_label_flash_off" translatable="true">ライトを消灯</string>
+  <string name="prompt_template_label_create_contact" translatable="true">連絡先を作成</string>
+  <string name="prompt_template_label_send_email" translatable="true">メールを送信</string>
+  <string name="prompt_template_label_create_calendar_event" translatable="true">カレンダーに予定を作成</string>
+  <string name="prompt_template_label_show_location_on_map" translatable="true">地図で現在地を表示</string>
+  <string name="prompt_template_label_open_wifi_settings" translatable="true">Wi-Fi 設定を開く</string>
+  <string name="prompt_template_label_set_alarm" translatable="true">アラームを設定</string>
+  <string name="prompt_template_label_set_timer" translatable="true">タイマーを設定</string>
+  <string name="prompt_template_label_dial_number" translatable="true">番号を発信</string>
+  <string name="prompt_template_label_send_sms" translatable="true">SMS を送信</string>
+  <string name="prompt_template_label_open_url" translatable="true">URL を開く</string>
+  <string name="prompt_template_label_open_bluetooth_settings" translatable="true">Bluetooth 設定を開く</string>
+  <string name="prompt_template_label_open_sound_settings" translatable="true">サウンド設定を開く</string>
+  <string name="mobile_actions_challenge_title" translatable="true">モバイルアクションのファインチューニングチャレンジ</string>
+  <string name="mobile_actions_challenge_subtitle" translatable="true">作って遊ぼう！</string>
+  <string name="mobile_actions_challenge_description" translatable="true">このデモはロックされています。モバイルアクションエージェントのロックを解除するには、オープンソースのレシピを使って自分でモデルをビルドする必要があります。</string>
+  <string name="mobile_actions_challenge_instructions_title" translatable="true">手順：</string>
+  <string name="mobile_actions_challenge_instruction_1" translatable="true">1. <![CDATA[<b>パソコンで</b>]]>、<![CDATA[<a href="https://ai.google.dev/gemma/docs/mobile-actions">このガイド</a>]]>を開いてください</string>
+  <string name="mobile_actions_challenge_instruction_2" translatable="true">2. 手順に従ってモデルをファインチューニングし、.litertlm 形式に変換します。</string>
+  <string name="mobile_actions_challenge_instruction_3" translatable="true">3. ファイルをこのスマートフォンに転送します。</string>
+  <string name="mobile_actions_challenge_instruction_4" translatable="true">4. 下の<![CDATA[<b>モデルを読み込む</b>]]>をタップしてデモのロックを解除します。</string>
+  <string name="mobile_actions_challenge_email_colab" translatable="true">ガイドをメールで送る</string>
+  <string name="mobile_actions_challenge_load_model" translatable="true">モデルを読み込む</string>
+  <string name="aichat_emptystate_title" translatable="true">AI チャット</string>
+  <string name="aichat_emptystate_content" translatable="true">端末上で大規模言語モデルとチャットできます。</string>
+  <string name="add_script" translatable="true">スクリプトを追加</string>
+  <string name="add_default_script" translatable="true">デフォルトのスクリプトを追加</string>
+  <string name="add_skill" translatable="true">スキルを追加</string>
+  <string name="add_skill_option_featured_list_title" translatable="true">注目のリストからスキルを追加</string>
+  <string name="add_skill_option_featured_list_description" translatable="true">コミュニティ提供の厳選スキルリストからスキルを追加します</string>
+  <string name="add_skill_option_url_title" translatable="true">URL からスキルを読み込む</string>
+  <string name="add_skill_option_url_description" translatable="true">ウェブ上にホストされているスキルディレクトリの URL を入力します</string>
+  <string name="add_skill_option_local_title" translatable="true">ローカルスキルをインポート</string>
+  <string name="add_skill_option_local_description" translatable="true">ローカルのスキルディレクトリをインポートします</string>
+  <string name="add_skill_option_skill_creator_title" translatable="true">スキルクリエイター</string>
+  <string name="add_skill_option_skill_creator_description" translatable="true">アプリ内でスキルを一から作成します</string>
+  <string name="add_skill_from_url_dialog_title" translatable="true">URL からスキルを追加</string>
+  <string name="add_skill_dialog_title_from_local_import" translatable="true">ローカルスキルをインポート</string>
+  <string name="add_skill_dialog_subtitle_from_local_import" translatable="true">まず \"adb push\" を実行して、スキルディレクトリ全体を /sdcard/Download にコピーしてください</string>
+  <string name="add_skill_manual_input_sheet_title" translatable="true">スキルを作成</string>
+  <string name="agent_skills" translatable="true">エージェントスキル</string>
+  <string name="agent_skills_description" translatable="true">さまざまなスキルを読み込んだり独自のスキルを作成したりして、高度で専門的な推論を活用できます。\n\n下のサンプル指示をタップして、エージェントスキルの動作を確認してみてください！</string>
+  <string name="disclaimer_dialog_content" translatable="true">サードパーティのスキルは Google によって作成または承認されたものではありません。Google はその内容、安全性、データ管理方法について責任を負いません。
+
+個人情報、トークン、API キーなどの機密情報を提供する前にご注意ください。
+
+エージェントスキルの使用には、そのスキルに適用される利用規約が適用されます。</string>
+  <string name="disclaimer_dialog_title" translatable="true">サードパーティのスキルを追加</string>
+  <string name="disclaimer_dialog_agree" translatable="true">同意します</string>
+  <string name="delete_script_dialog_title" translatable="true">スクリプトを削除</string>
+  <string name="delete_skill_dialog_title" translatable="true">スキルを削除</string>
+  <string name="delete_skill_dialog_content" translatable="true">スキルを本当に削除しますか？</string>
+  <string name="delete_selected_skills_title" translatable="true">選択したスキルを削除</string>
+  <plurals name="delete_selected_skills_content" translatable="true">
+    <item quantity="one">%d 件のスキルを本当に削除しますか？</item>
+    <item quantity="other">%d 件のスキルを本当に削除しますか？</item>
+  </plurals>
+  <plurals name="selected_custom_skills_count" translatable="true">
+    <item quantity="one">%d 件選択中</item>
+    <item quantity="other">%d 件選択中</item>
+  </plurals>
+  <string name="built_in_skills_title" translatable="true">組み込みスキル</string>
+  <string name="custom_skills_title" translatable="true">カスタムスキル</string>
+  <string name="describe_requirements" translatable="true">要件を説明してください</string>
+  <string name="describe_input_data" translatable="true">入力データを説明してください</string>
+  <string name="describe_input_data_support_text" translatable="true">フィールド名は指示のものと一致している必要があります。</string>
+  <string name="describe_output_data" translatable="true">出力データを説明してください</string>
+  <string name="duplicated_script_name" translatable="true">スクリプト名が重複しています</string>
+  <string name="enable_skill_dialog_content" translatable="true">下のスキルボタンをタップしてスキルを有効にしてください。</string>
+  <string name="edit_skill" translatable="true">スキルを編集</string>
+  <string name="enter_skill_url" translatable="true">スキルのルートディレクトリの URL を入力してください</string>
+  <string name="featured_skills_title" translatable="true">注目のスキル</string>
+  <string name="featured_skills_description" translatable="true">コミュニティ提供の厳選スキルリスト</string>
+  <string name="generate_llm_prompt_title" translatable="true">LLM 用の指示を生成</string>
+  <string name="generate_llm_prompt_button_label" translatable="true">LLM 用の指示</string>
+  <string name="learn_how_to_write_skills" translatable="true">スキルの作成方法を学ぶ</string>
+  <string name="loading_skills_allowlist" translatable="true">注目のスキルを読み込み中...</string>
+  <string name="manage_skills" translatable="true">スキルを管理</string>
+  <string name="manage_skills_description" translatable="true">スキルの表示、作成、管理</string>
+  <string name="skill_limit_warning" translatable="true">%s 件より多く有効にすると、パフォーマンスに影響する可能性があります。</string>
+  <string name="no_directory_selected" translatable="true">ディレクトリが選択されていません</string>
+  <string name="pick_skill_dir" translatable="true">スキルのルートディレクトリを選択</string>
+  <string name="prompt_copied_message" translatable="true">指示をクリップボードにコピーしました。お好みの LLM アプリに貼り付けてコードを生成し、そのコードをここにコピー＆ペーストしてください。</string>
+  <string name="prompt_chip_kitchen_adventure" translatable="true">キッチンの冒険</string>
+  <string name="prompt_chip_calculate_hash" translatable="true">ハッシュを計算</string>
+  <string name="prompt_chip_query_wikipedia" translatable="true">Wikipedia を検索</string>
+  <string name="prompt_chip_plot_chart" translatable="true">グラフを描画</string>
+  <string name="prompt_chip_interactive_map" translatable="true">インタラクティブマップ</string>
+  <string name="prompt_chip_text_spinner" translatable="true">頭の上で文字を回転させる</string>
+  <string name="prompt_chip_send_email" translatable="true">メールを送信</string>
+  <string name="replace_skill_dialog_title" translatable="true">既存のスキルを置換</string>
+  <string name="replace_skill_dialog_content" translatable="true">同じ名前のスキルが既に存在します。置換しますか？</string>
+  <string name="search_skill" translatable="true">スキルを検索</string>
+  <string name="select_script" translatable="true">スクリプトを選択</string>
+  <string name="script_name" translatable="true">スクリプト名</string>
+  <string name="script_content" translatable="true">スクリプトの内容</string>
+  <string name="skills" translatable="true">スキル</string>
+  <plurals name="skills_count" translatable="true">
+    <item quantity="one">%d 件のスキル</item>
+    <item quantity="other">%d 件のスキル</item>
+  </plurals>
+  <string name="skill_name_input_description" translatable="true">必須。my-skill-name の形式で入力してください</string>
+  <string name="skill_description_input_description" translatable="true">必須。スキルの機能と、スキルを有効にする条件やキーワードの簡単な説明。</string>
+  <string name="skill_instructions_input_description" translatable="true">LLM がタスクを完了するために従う詳細な指示を Markdown 形式で記述してください。</string>
+  <string name="use_call_js_template" translatable="true">JS 呼び出しテンプレートを使用</string>
+  <string name="cd_add_icon">追加</string>
+  <string name="cd_import_model_button">モデルをインポート</string>
+  <string name="cd_task_card">タスク %1$s（%2$d モデル）</string>
+  <string name="cd_error">エラー</string>
+  <string name="cd_import_model_from_local_file_button">ローカルファイルからモデルをインポート</string>
+  <string name="cd_navigate_back_icon">戻る</string>
+  <string name="cd_app_settings_icon">設定</string>
+  <string name="cd_done_icon">完了</string>
+  <string name="cd_collapse_icon">折りたたむ</string>
+  <string name="cd_expand_icon">展開</string>
+  <string name="cd_stop_icon">停止</string>
+  <string name="cd_delete_icon">削除</string>
+  <string name="cd_close_icon">閉じる</string>
+  <string name="cd_selected_icon">選択済み</string>
+  <string name="cd_model_settings_icon">モデル設定</string>
+  <string name="cd_reset_session_icon">セッションをリセット</string>
+  <string name="cd_change_model">現在のモデルは %1$s です。タップしてモデルを変更します。</string>
+  <string name="cd_close_image_viewer_icon">画像ビューアーを閉じる</string>
+  <string name="cd_copy_to_clipboard_icon">クリップボードにコピー</string>
+  <string name="cd_prompt_input_text_field">指示の入力フィールド</string>
+  <string name="cd_send_prompt_icon">指示を送信</string>
+  <string name="cd_model_response_text">モデルの応答テキスト</string>
+  <string name="cd_clear_input_history_icon">入力履歴を消去</string>
+  <string name="cd_delete_input_history_entry_icon">入力履歴の項目を削除</string>
+  <string name="cd_content_input_field">コンテンツの入力フィールド</string>
+  <string name="cd_add_example_prompt_icon">サンプル指示を追加</string>
+  <string name="cd_image_thumbnail">画像のサムネイル</string>
+  <string name="cd_user_image">ユーザー画像 %1$d</string>
+  <string name="cd_user_image_in_group">ユーザー画像 %1$d / %2$d</string>
+  <string name="cd_add_content_icon">コンテンツを追加</string>
+  <string name="cd_camera_shutter_icon">カメラのシャッター</string>
+  <string name="cd_toggle_front_back_camera_icon">フロントカメラと背面カメラを切り替え</string>
+  <string name="cd_pick_file">ファイルを選択</string>
+  <string name="cd_play_audio_icon">音声を再生</string>
+  <string name="cd_stop_playback_icon">再生を停止</string>
+  <string name="cd_send_audio_clip_icon">音声クリップを送信</string>
+  <string name="cd_start_recording">録音を開始</string>
+  <string name="cd_downloaded_icon">ダウンロード済み</string>
+  <string name="cd_not_downloaded_icon">未ダウンロード</string>
+  <string name="cd_downloading_icon">ダウンロード中</string>
+  <string name="cd_download_failed_icon">ダウンロードエラー</string>
+  <string name="cd_chat_panel">チャットパネル</string>
+  <string name="cd_switch_to_keyboard">キーボードに切り替え</string>
+  <string name="cd_switch_to_voice">音声に切り替え</string>
+  <string name="cd_show_history">履歴を表示</string>
+  <string name="cd_more_options">その他のオプション</string>
+  <string name="cd_help">ヘルプ</string>
+  <string name="cd_menu">メニュー</string>
+  <string name="rp_by_creator">作成者：%1$s</string>
+  <string name="rp_groups">グループ</string>
+  <string name="rp_engine_label">エンジン：%1$s</string>
+  <string name="rp_engine_config_default">設定のもの</string>
+  <string name="rp_engine_from_settings">設定のもの</string>
+  <string name="rp_stat_messages_chats">メッセージ · %1$d チャット</string>
+  <string name="rp_memories">思い出</string>
+  <string name="rp_edit">編集</string>
+  <string name="rp_share">共有</string>
+  <string name="rp_delete">削除</string>
+  <string name="rp_description">説明</string>
+  <string name="rp_personality">性格</string>
+  <string name="rp_scenario_current">現在のシナリオ</string>
+  <string name="rp_no_scenario">シナリオは設定されていません。</string>
+  <string name="rp_select_greeting">挨拶を選択</string>
+  <string name="rp_random_greeting">ランダムな挨拶</string>
+  <string name="rp_continue_chat">チャットを続ける</string>
+  <string name="rp_new_chat">新しいチャット</string>
+  <string name="rp_character_context">キャラクターのコンテキスト</string>
+  <string name="rp_context_percent">~%1$d %%</string>
+  <string name="rp_context_tokens_usage">~%1$s / %2$s トークン</string>
+  <string name="rp_context_tokens_left">会話に残り ~%1$s トークンあります。</string>
+  <string name="rp_review">確認</string>
+  <string name="rp_hide_breakdown">内訳を隠す</string>
+  <string name="rp_context_excludes_history">チャット履歴とメモリは含まれません。これらは各ターンごとに増えていきます。</string>
+  <string name="rp_part_chars_tokens">%1$s 文字 · ~%2$s トークン</string>
+  <string name="rp_part_outside_prompt"> · プロンプト外</string>
+  <string name="rp_world_entries">世界：%1$s 件 · 1ターンにつき最大 %2$s 件が挿入されます。</string>
+  <string name="rp_greetings_summary">挨拶：%1$s · 合計 %2$s 文字</string>
+  <string name="rp_measured_selected"> (選択中のものを計測)。</string>
+  <string name="rp_measured_longest"> (最長のものを計測)。</string>
+  <string name="rp_no_data">データがありません。</string>
+  <string name="rp_show_more">もっと表示</string>
+  <string name="rp_show_less">表示を減らす</string>
+  <string name="rp_memory_of">%1$s のメモリ</string>
+  <string name="rp_memory_dialog_desc">新しいチャットを開くと、最近の思い出がプロンプトに追加され、キャラクターが以前の会話を思い出せるようになります。</string>
+  <string name="rp_memory_enable">このキャラクターでメモリを使用</string>
+  <string name="rp_memory_max_injections">1チャットあたりの最大思い出数（0-20）</string>
+  <string name="rp_add_memory">＋ 記憶を追加</string>
+  <string name="rp_no_memories">まだ記憶がありません。</string>
+  <string name="rp_clear_all_memories">すべての記憶を削除</string>
+  <string name="rp_done">完了</string>
+  <string name="rp_new_memory">新しい記憶</string>
+  <string name="rp_edit_memory">記憶を編集</string>
+  <string name="rp_save">保存</string>
+  <string name="rp_cancel">キャンセル</string>
+  <string name="rp_confirm_clear_memories_title">すべての記憶を削除しますか？</string>
+  <string name="rp_confirm_clear_memories_body">%1$sの記憶が削除されます。この操作は元に戻せません。</string>
+  <string name="rp_tts_pocket_mediapipe_label">Pocket MediaPipe · %1$s</string>
+  <string name="rp_tts_repo_hint_error">ユーザー名/リポジトリ名の形式で入力するか、huggingface.coのリンクを貼り付けてください</string>
+  <string name="rp_tts_reading_repo">%1$sを読み込んでいます…</string>
+  <string name="rp_tts_no_compatible">そのリポジトリに互換性のある音声モデル（Pocket、Kokoro、Supertonic、Pocket MediaPipe）が見つかりませんでした。</string>
+  <string name="rp_tts_compatible_found">互換性のあるモデルが%1$d件見つかりました。1つ選択してください：</string>
+  <string name="rp_tts_read_failed">リポジトリを読み込めませんでした：%1$s</string>
+  <string name="rp_tts_downloading_progress">%1$sをダウンロード中… (%2$d/%3$d)</string>
+  <string name="rp_tts_downloading_file">%1$sをダウンロード中…</string>
+  <string name="rp_tts_inserting_bos">エンコーダーにBOSを挿入中…</string>
+  <string name="rp_tts_preparing_tokenizer">トークナイザーを準備中…</string>
+  <string name="rp_tts_model_downloaded">モデルをダウンロードしました。</string>
+  <string name="rp_tts_download_failed">失敗：%1$s。再試行して再開してください。</string>
+  <string name="rp_tts_download_title">音声モデルをダウンロード</string>
+  <string name="rp_tts_repo_label">リポジトリまたはリンク</string>
+  <string name="rp_tts_repo_placeholder">Hugging Faceのリポジトリまたはリンクをここに貼り付けてください</string>
+  <string name="rp_tts_download_explanation">「PocketTTS」は24層のスペイン語モデルをダウンロードし、BOSを自動で挿入します。「Pocket MediaPipe」はスペイン語の.litertlm（約126 MB、内蔵音声のlolaとPKTVのサイドボイス）をダウンロードします。「Kokoro」：既成の音声が数十種類（約330 MB）。「Supertonic」：voice.bin付きで10種類の音声と31言語に対応。その他のリポジトリは、名前かリンクを貼り付けて「検索」を押してください。</string>
+  <string name="rp_search">検索</string>
+  <string name="rp_tts_installed">%1$sはインストール済みです%2$s</string>
+  <string name="rp_tts_check_license">使用する前にモデルのページでライセンスを確認してください。</string>
+  <string name="rp_download">ダウンロード</string>
+  <string name="rp_close">閉じる</string>
+  <string name="rp_mmproj_pick_error">.gguf形式のmmprojファイルを選択してください。</string>
+  <string name="rp_engine_perf_title">エンジンのパフォーマンス</string>
+  <string name="rp_engine_perf_subtitle">スレッド、バッチ、Flash Attention、KVキャッシュ、ビジョン · GGUFモデルのみ</string>
+  <string name="rp_engine_perf_intro">モデルを再読み込みすると適用されます。GGUFモデルにのみ影響します。</string>
+  <string name="rp_using_preset">「%1$s」を使用中</string>
+  <string name="rp_custom_values_unsaved">カスタム値（未保存）。保存するには「新規」をタップしてください。</string>
+  <string name="rp_threads_label">スレッド数（0 = 自動）</string>
+  <string name="rp_threads_batch_label">読み込みスレッド数（0 = 生成と同じ）</string>
+  <string name="rp_batch_size_label">バッチサイズ（n_batch）</string>
+  <string name="rp_ubatch_size_label">物理バッチ（n_ubatch）</string>
+  <string name="rp_no_mmap_title">mmapなし</string>
+  <string name="rp_no_mmap_desc">ファイルからマッピングせず、モデル全体をRAMに読み込みます。</string>
+  <string name="rp_repack_title">CPU再パック</string>
+  <string name="rp_repack_desc">読み込み時に重みを並べ替えてトークンごとの速度を上げますが、読み込みに時間がかかります。</string>
+  <string name="rp_section_kv_cache">KVキャッシュ</string>
+  <string name="rp_kv_quant_desc">キャッシュを量子化するとRAMを節約でき（q8_0は半分）、Flash Attentionが必要です。</string>
+  <string name="rp_section_response">応答</string>
+  <string name="rp_context_per_model_hint">コンテキストは「マイモデル → 編集」でモデルごとに設定します。</string>
+  <string name="rp_max_response_label">最大応答長（-1 = 無制限）</string>
+  <string name="rp_section_vision">ビジョン（mmproj）</string>
+  <string name="rp_vision_desc">GGUFモデルに画像を送るには、そのモデルに対応するmmprojファイルが必要です。モデルをインポートするときに「画像対応」をチェックし、「画像付きAIチャット」で使用します。</string>
+  <string name="rp_vision_none">なし（テキストのみ）</string>
+  <string name="rp_copying">コピー中…</string>
+  <string name="rp_import_mmproj">mmprojをインポート（.gguf）</string>
+  <string name="rp_image_max_side_label">送信画像の縮小（px、最大辺）</string>
+  <string name="rp_section_disk_cache">ディスクキャッシュ</string>
+  <string name="rp_system_cache_title">システムキャッシュ</string>
+  <string name="rp_system_cache_desc">処理済みのキャラクターカードを保存します：モデル読み込み後の最初のメッセージが大幅に速くなります。会話は保存しません。</string>
+  <string name="rp_chat_cache_title">チャット全体のキャッシュ</string>
+  <string name="rp_chat_cache_desc">会話も保存します（約1000トークン以上の場合のみ。最大2チャット、合計400 MB）ので、長いチャットを再処理せずに再開できます。チャットを削除すると消去されます。注意：チャット内容はアプリのストレージに暗号化されずに保存されます。</string>
+  <string name="rp_caches_cleared">キャッシュを削除しました（%1$d）</string>
+  <string name="rp_clear_caches">キャッシュを削除（%1$d MB使用中）</string>
+  <string name="rp_changes_on_reload">変更はモデルを再読み込みすると適用されます。</string>
+  <string name="rp_section_last_turn">前回のターン</string>
+  <string name="rp_no_last_turn_data">まだデータがありません：GGUFモデルでメッセージを送信してください。</string>
+  <string name="rp_last_turn_stats">モデル読み込み：%1$s秒\nプロンプト：%2$dトークン、%3$sトークン/秒\n生成：%4$dトークン、%5$sトークン/秒</string>
+  <string name="rp_reset">リセット</string>
+  <string name="rp_personas_title">ペルソナ</string>
+  <string name="rp_personas_desc">チャットでのあなたのプロフィールです。名前は{{user}}を置き換え、説明はモデルに渡されます。</string>
+  <string name="rp_personas_empty">まだありません。「新しいペルソナ」をタップしてください。</string>
+  <string name="rp_new_persona">新しいペルソナ</string>
+  <string name="rp_edit_persona">ペルソナを編集</string>
+  <string name="rp_name">名前</string>
+  <string name="rp_persona_desc_label">説明（物語でのあなたは何者か）</string>
+  <string name="rp_presets_header">プリセット</string>
+  <string name="rp_finish_editing">編集を終了</string>
+  <string name="rp_edit_presets_delete">プリセットを編集（削除）</string>
+  <string name="rp_new">新規</string>
+  <string name="rp_delete_item">%1$sを削除</string>
+  <string name="rp_new_preset">新しいプリセット</string>
+  <string name="rp_confirm_delete_preset">「%1$s」を削除しますか？</string>
+  <string name="rp_action_undo_warning">この操作は元に戻せません。</string>
+  <string name="rp_search_characters">キャラクターを検索</string>
+  <string name="rp_all">すべて</string>
+  <string name="rp_no_characters_match">一致するキャラクターがありません</string>
+  <string name="rp_more_actions">その他の操作</string>
+  <string name="rp_memory">記憶</string>
+  <string name="rp_duplicate">複製</string>
+  <string name="rp_no_description">説明なし</string>
+  <string name="rp_restore_title">何を復元しますか？</string>
+  <string name="rp_restore_desc">現在の内容と統合されます：キャラクターが同一の場合は重複しません。変更されている場合はあなたのバージョンを保持し、バックアップのバージョンを新しいキャラクターとして追加します。何も削除されません。</string>
+  <string name="rp_restore">復元</string>
+  <string name="rp_groups_of">%1$sのグループ</string>
+  <string name="rp_no_groups">まだグループがありません。下で作成してください（例：「アシスタント」）。</string>
+  <string name="rp_delete_group">グループを削除</string>
+  <string name="rp_new_group">新しいグループ</string>
+  <string name="rp_create_group">グループを作成</string>
+  <string name="rp_sampler_title">サンプリング</string>
+  <string name="rp_sampler_subtitle">Temperature、Top-P、Top-K、Min-P、XTC、DRYとプリセット</string>
+  <string name="rp_sampler_intro">GGUFモデルでの応答の創造性や反復度を制御します。変更は次のメッセージから適用されます。</string>
+  <string name="rp_sampler_subtitle_litert">Temperature、Top-P、Top-Kとプリセット · LiteRT-LM</string>
+  <string name="rp_sampler_intro_litert">このLiteRT-LMモデル（CPUまたはGPU）のサンプリング設定です。名前付きプリセットを保存するか、Default、Creative、Preciseを選択してください。変更は次のメッセージから適用されます。</string>
+  <string name="rp_temperature">Temperature</string>
+  <string name="rp_dyn_temp_range">動的Temperature範囲（0 = 固定）</string>
+  <string name="rp_top_k">Top-K（0 = 無効）</string>
+  <string name="rp_top_p">Top-P（1 = 無効）</string>
+  <string name="rp_min_p">Min-P（0 = 無効）</string>
+  <string name="rp_xtc_probability">XTC確率（0 = 無効）</string>
+  <string name="rp_xtc_threshold">XTCしきい値</string>
+  <string name="rp_repeat_penalty">繰り返しペナルティ（1 = 無効）</string>
+  <string name="rp_repeat_last_n">繰り返し：直近Nトークン</string>
+  <string name="rp_dry_multiplier">DRY乗数（0 = 無効）</string>
+  <string name="rp_dry_base">DRYベース</string>
+  <string name="rp_dry_allowed_length">DRY許容長</string>
+  <string name="home_action_back">戻る</string>
+  <string name="home_action_cancel">キャンセル</string>
+  <string name="home_action_close">閉じる</string>
+  <string name="home_action_delete">削除</string>
+  <string name="home_action_rename">名前を変更</string>
+  <string name="home_action_retry">再試行</string>
+  <string name="home_action_save">保存</string>
+  <string name="home_action_search">検索</string>
+  <string name="home_appearance_auto_subtitle_material">Material Youが有効な場合はそれを使用し、それ以外はNexoパレット</string>
+  <string name="home_appearance_auto_subtitle_no_material">Nexoパレットを使用（Material Youはここでは利用できません）</string>
+  <string name="home_appearance_color_container">コンテナ</string>
+  <string name="home_appearance_color_primary">プライマリ</string>
+  <string name="home_appearance_color_secondary">セカンダリ</string>
+  <string name="home_appearance_color_tertiary">ターシャリ</string>
+  <string name="home_appearance_current_color">現在の色</string>
+  <string name="home_appearance_custom_color_subtitle">色相と彩度をスライドして、任意のパレットを作成します</string>
+  <string name="home_appearance_custom_color_title">カスタムカラー</string>
+  <string name="home_appearance_hue">色相：%1$d°</string>
+  <string name="home_appearance_material_unavailable_subtitle">この端末にはダイナミックカラーがありません（Material You対応のAndroid 12以降が必要）</string>
+  <string name="home_appearance_material_unavailable_title">Material Youは利用不可</string>
+  <string name="home_appearance_material_you_subtitle">Android 12以降のダイナミックカラー</string>
+  <string name="home_appearance_material_you_title">Material You（壁紙）</string>
+  <string name="home_appearance_palette_description">アプリ全体に適用されます。Material Youでは壁紙の色を使用します。端末が対応していない場合は、Nexoパレットを選択するか独自の色を作成してください。</string>
+  <string name="home_appearance_palette_preview">パレットのプレビュー</string>
+  <string name="home_appearance_palette_section">カラーパレット</string>
+  <string name="home_appearance_preview">プレビュー</string>
+  <string name="home_appearance_random_color">ランダムカラー</string>
+  <string name="home_appearance_saturation">彩度：%1$d%%</string>
+  <string name="home_appearance_subtitle">ライト/ダークテーマとカラーパレット</string>
+  <string name="home_appearance_title">外観</string>
+  <string name="home_card_apps_subtitle">音声、ビジョン、画像、パフォーマンステスト…それぞれ個別に</string>
+  <string name="home_card_apps_title">アプリ</string>
+  <string name="home_card_characters_subtitle">音声・ビジョン・記憶付きの1対1チャット</string>
+  <string name="home_card_characters_title">キャラクターと話す</string>
+  <string name="home_card_history_subtitle">過去の会話</string>
+  <string name="home_card_settings_subtitle">モデル、ビジョン、音声、パフォーマンス、バックアップ</string>
+  <string name="home_challenge_on_computer">パソコンで</string>
+  <string name="home_challenge_step2">\n2. 指示に従ってモデルを調整し、.litertlm形式に変換します。</string>
+  <string name="home_challenge_step3">\n3. ファイルをこのスマートフォンに移します。</string>
+  <string name="home_challenge_step4_load">モデルを読み込む</string>
+  <string name="home_challenge_step4_tail">下のことをしてデモを解除します。</string>
+  <string name="home_challenge_this_guide">このガイド</string>
+  <string name="home_drawer_apps">アプリ</string>
+  <string name="home_drawer_characters">キャラクター</string>
+  <string name="home_drawer_chats">チャット</string>
+  <string name="home_drawer_delete_chat">チャットを削除</string>
+  <string name="home_drawer_free_chat">フリーチャット</string>
+  <string name="home_drawer_memory">長期記憶</string>
+  <string name="home_drawer_no_character">キャラクターなし</string>
+  <string name="home_drawer_persona">ペルソナ</string>
+  <string name="home_drawer_scenes">シーン</string>
+  <string name="home_drawer_search_chats">チャットを検索</string>
+  <string name="home_drawer_time_now">たった今</string>
+  <string name="home_drawer_user">ユーザー</string>
+  <string name="home_error_network_hint">インターネット接続を確認し、後でもう一度お試しください。</string>
+  <string name="home_history_clear_search">検索をクリア</string>
+  <string name="home_history_continue_chat">チャットを続ける</string>
+  <string name="home_history_delete_all_cd">すべての会話を削除</string>
+  <string name="home_history_delete_all_confirm">すべて削除</string>
+  <string name="home_history_delete_all_text">保存されたすべての履歴が完全に削除されます。この操作は元に戻せません。</string>
+  <string name="home_history_delete_all_title">すべての会話を削除しますか？</string>
+  <string name="home_history_empty_subtitle">キャラクターかモデルとチャットを始めると、ここに表示されます</string>
+  <string name="home_history_empty_title">まだ会話がありません</string>
+  <string name="home_history_export_all">すべてのチャットをエクスポート</string>
+  <string name="home_history_export_conversation">会話をエクスポート</string>
+  <string name="home_history_loading_messages">メッセージを読み込み中…</string>
+  <string name="home_history_messages_count">%1$d件のメッセージ</string>
+  <string name="home_history_no_messages">メッセージなし</string>
+  <string name="home_history_no_results">「%1$s」に一致する会話はありません</string>
+  <string name="home_history_one_message">1件のメッセージ</string>
+  <string name="home_history_rename_title">会話の名前を変更</string>
+  <string name="home_history_role_assistant">アシスタント</string>
+  <string name="home_history_role_user">あなた</string>
+  <string name="home_history_search_placeholder">会話を検索…</string>
+  <string name="home_history_title">履歴</string>
+  <string name="home_inference_add_custom_subtitle">スマートフォンから.ggufまたは.litertlmファイルをインポート</string>
+  <string name="home_inference_add_custom_title">カスタムモデルを追加</string>
+  <string name="home_inference_add_mmproj_subtitle">「モデル → マイモデル」を開いて、プロジェクターをインポート、選択、削除します</string>
+  <string name="home_inference_add_mmproj_title">ビジョンプロジェクター（mmproj）を追加</string>
+  <string name="home_inference_add_persona">ペルソナを追加</string>
+  <string name="home_inference_delete_engine">エンジンを削除</string>
+  <string name="home_inference_download_models">モデルをダウンロード</string>
+  <string name="home_inference_download_models_subtitle">モデルカタログを開く：おすすめ、RAMに合わせた調整、Hugging Face</string>
+  <string name="home_inference_empty">空</string>
+  <string name="home_inference_filter_all">すべて</string>
+  <string name="home_inference_missing_model">モデル</string>
+  <string name="home_inference_missing_persona">ペルソナ</string>
+  <string name="home_inference_mmproj_hint">モデルと同じファミリー・サイズのものを指定してください</string>
+  <string name="home_inference_model_in_use">%1$s · 使用中</string>
+  <string name="home_inference_my_models">マイモデル</string>
+  <string name="home_inference_my_personas">マイペルソナ</string>
+  <string name="home_inference_no_models">このフィルターに一致するダウンロード済みまたはインポート済みモデルはありません。</string>
+  <string name="home_inference_no_vision_subtitle">モデルはテキストのみを読み取ります</string>
+  <string name="home_inference_no_vision_title">ビジョンなし</string>
+  <string name="home_inference_persona_subtitle">チャットでのあなたのプロフィール：ペルソナを追加・編集・切り替え</string>
+  <string name="home_inference_preset_applied">エンジン「%1$s」を適用しました</string>
+  <string name="home_inference_preset_applied_missing">エンジン「%1$s」を適用しました（見つからなかったもの：%2$s）</string>
+  <string name="home_inference_save_current_subtitle">モデル、ビジョン、ペルソナ、サンプリング、パフォーマンスを1つのプロファイルに</string>
+  <string name="home_inference_save_current_title">現在の組み合わせを保存</string>
+  <string name="home_inference_saved_engines">保存済みエンジン</string>
+  <string name="home_inference_save_engine_desc">現在のモデル、ビジョン、ペルソナ、サンプリング、パフォーマンスを保存して、ワンタップで呼び出せます。</string>
+  <string name="home_inference_save_engine_placeholder">例：モバイル向け高速設定</string>
+  <string name="home_inference_save_engine_title">エンジンを保存</string>
+  <string name="home_inference_speculative_supported">このモデルは対応しています。モデルを再読み込みすると適用されます。</string>
+  <string name="home_inference_speculative_title">投機的デコーディング</string>
+  <string name="home_inference_speculative_unknown">モデルが対応していれば応答が速くなります。モデルの読み込み時に確認されます。</string>
+  <string name="home_inference_speculative_unsupported">選択したモデルは対応していないため、スイッチは効果がありません。</string>
+  <string name="home_inference_subtitle">すべてのチャットで使うモデル、ビジョン、ペルソナを選択</string>
+  <string name="home_inference_title">推論設定</string>
+  <string name="home_inference_vision">ビジョン</string>
+  <string name="home_inference_vision_section">ビジョンLLM（GGUFのみ）</string>
+  <string name="home_inference_vision_selected">ビジョンを選択しました。適用するにはモデルを再読み込みしてください。</string>
+  <string name="home_menu">メニュー</string>
+  <string name="home_model_label">モデル：%1$s</string>
+  <string name="home_no_model">まだモデルがありません：設定で選択してください</string>
+  <string name="home_pinned_apps">ピン留めアプリ</string>
+  <string name="home_promo_dismiss">閉じる</string>
+  <string name="home_promo_gemma4_description">世界で最も高性能なオープンモデルを体験。最先端の知能を端末上で直接実行するために設計されています。</string>
+  <string name="home_promo_presenting">ご紹介</string>
+  <string name="home_quick_import">インポート</string>
+  <string name="home_quick_new_chat">新しいチャット</string>
+  <string name="home_quick_roleplay">ロールプレイ · キャラクター</string>
+  <string name="home_release_new_version">新しいバージョン%1$sが利用可能です</string>
+  <string name="home_release_view">表示</string>
+  <string name="home_settings_about_title">このアプリについて</string>
+  <string name="home_settings_app_version">アプリバージョン：%1$s</string>
+  <string name="home_settings_auth_failed">認証に失敗しました</string>
+  <string name="home_settings_biometric_lock_covered">データベース暗号化で覆われています：使用するには先に無効にしてください。</string>
+  <string name="home_settings_biometric_lock_desc">アプリにアクセスする際に生体認証を要求します。</string>
+  <string name="home_settings_biometric_lock_title">生体認証ロック</string>
+  <string name="home_settings_db_enc_active">有効：チャットとキャラクターのキーは指紋または顔で保護されています。</string>
+  <string name="home_settings_db_enc_disable_text">確認のため認証してください。データベースのキーは生体認証の保護なしで保存されます。</string>
+  <string name="home_settings_db_enc_disable_title">生体認証による暗号化を無効にしますか？</string>
+  <string name="home_settings_db_enc_enable_text">データベースのキーは生体認証で暗号化されます。生体認証を変更または削除すると、チャット履歴にアクセスできなくなります。\n\nアプリの生体認証ロックは自動的に無効になります（データベースの暗号化がすでにアクセスを保護するため）。\n\n有効にする前に、重要なチャットをエクスポートしてください。</string>
+  <string name="home_settings_db_enc_enable_title">生体認証による暗号化を有効にしますか？</string>
+  <string name="home_settings_db_enc_inactive">チャットとキャラクターのキーを指紋または顔で保護します。生体認証を変更すると、履歴にアクセスできなくなる可能性があります。</string>
+  <string name="home_settings_db_enc_level">キーの保護：%1$s</string>
+  <string name="home_settings_db_enc_title">生体認証によるデータベース暗号化</string>
+  <string name="home_settings_developer">開発：Jegly</string>
+  <string name="home_settings_dialog_title">設定</string>
+  <string name="home_settings_disable">無効にする</string>
+  <string name="home_settings_disabled">無効</string>
+  <string name="home_settings_disable_failed">無効にできませんでした：%1$s</string>
+  <string name="home_settings_enable">有効にする</string>
+  <string name="home_settings_enabled">有効</string>
+  <string name="home_settings_enable_failed">有効にできませんでした：%1$s</string>
+  <string name="home_settings_hf_token_auto_hint">制限付きモデルのダウンロード時にトークンが自動で取得されます</string>
+  <string name="home_settings_hf_token_expires">有効期限：%1$s</string>
+  <string name="home_settings_hf_token_placeholder">トークンを手動で入力</string>
+  <string name="home_settings_hf_token_title">HuggingFaceアクセストークン</string>
+  <string name="home_settings_legal_title">プライバシーと法的事項</string>
+  <string name="home_settings_licenses_title">サードパーティライブラリ</string>
+  <string name="home_settings_nexo_version">Nexoバージョン：v%1$s</string>
+  <string name="home_settings_offline_desc">すべてのネットワークリクエストをブロックします。モデルは事前にダウンロードしておく必要があります。</string>
+  <string name="home_settings_offline_title">オフラインモード</string>
+  <string name="home_settings_privacy_desc">NexoはGoogle AI Edge Galleryのプライバシー重視のフォークです。チャット履歴はSQLCipherで暗号化されています。生体認証がアプリへのアクセスを保護します。Googleとは無関係です。</string>
+  <string name="home_settings_privacy_title">プライバシー</string>
+  <string name="home_settings_screenshots_desc">アプリをスクリーンショットや画面録画に含めることを許可します。プライバシーのため既定では無効です。</string>
+  <string name="home_settings_screenshots_title">スクリーンショットを許可</string>
+  <string name="home_settings_title">設定</string>
+  <string name="home_settings_unavailable">利用不可</string>
+  <string name="home_settings_view_licenses">ライセンスを表示</string>
+  <string name="home_tap_to_chat">タップしてチャット</string>
+  <string name="home_theme_auto">自動</string>
+  <string name="home_theme_dark">ダーク</string>
+  <string name="home_theme_light">ライト</string>
+  <string name="home_theme_title">テーマ</string>
+  <string name="home_theme_unknown">不明</string>
+  <string name="vs_note_ref_dpdfnet">DPDFNetの参照：RNNoiseよりも高音域をよく保持します。</string>
+  <string name="vs_note_ref_rnnoise">RNNoiseの参照と元の録音から復元した高音域（音声がある箇所のみ）。</string>
+  <string name="vs_note_ref_clean_snr">録音はすでに非常にクリーンです（SNR ≈ %1$.0f dB）：ディテールを損なわないよう、参照はデノイザーなしで保存されます。</string>
+  <string name="vs_variant_reference">参照</string>
+  <string name="vs_variant_clean">クリーン</string>
+  <string name="vs_variant_with_rnnoise">RNNoiseあり</string>
+  <string name="vs_variant_with_dpdfnet">DPDFNetあり</string>
+  <string name="vs_note_natural_pauses">自然なポーズ：最大%1$.1f秒保持します。</string>
+  <string name="vs_note_dpdfnet">CPU上のDPDFNet 48 kHz。明るさを重複させないよう高音域は強調されません。</string>
+  <string name="vs_toast_analysis_failed">サンプルを分析できませんでした。</string>
+  <string name="vs_toast_wav_unreadable">そのWAVは読み取れません（8/16/24/32ビットPCMまたは浮動小数点に対応）。</string>
+  <string name="vs_default_voice_name">スタジオボイス</string>
+  <string name="vs_default_sample_filename">サンプル.wav</string>
+  <string name="vs_toast_audio_read_failed">その音声を読み込めませんでした。WAV、MP3、M4A、OGG、FLACをお試しください。</string>
+  <string name="vs_toast_trim_applied">トリムを適用しました：%1$.1f秒</string>
+  <string name="vs_toast_record_failed">録音できませんでした（マイクが使用中ではありませんか？）。</string>
+  <string name="vs_take_name">テイク%1$d</string>
+  <string name="vs_toast_mic_permission">マイクの権限がないと録音できません。</string>
+  <string name="vs_status_supertonic_model_required">スタイルをインポートする前に、完全なSupertonic 3モデルを有効にしてください。</string>
+  <string name="vs_toast_style_convert_failed">スタイルを変換できませんでした。Supertonic 3のJSONか、音声のvoice.binを使用してください。</string>
+  <string name="vs_default_supertonic_name">Supertonicスタイル</string>
+  <string name="vs_toast_invalid_supertonic_bin">そのファイルは有効なSupertonic 3のvoice.binではありません（51,760バイト、次元1×50×256 + 1×8×16）。</string>
+  <string name="vs_status_supertonic_saved">Supertonicスタイルを保存しました：%1$s</string>
+  <string name="vs_toast_supertonic_imported">Supertonicの音声をライブラリにインポートしました。</string>
+  <string name="vs_toast_file_read_failed">ファイルを読み込めませんでした。</string>
+  <string name="vs_default_pktv_voice_name">PKTVボイス</string>
+  <string name="vs_status_pktv_import_failed">PKTVサイドボイスをインポートできませんでした。</string>
+  <string name="vs_status_pktv_saved">PKTVサイドボイスを保存しました：%1$s · %2$s</string>
+  <string name="vs_toast_mediapipe_imported">MediaPipeの音声を有効なモデルにインポートしました。</string>
+  <string name="vs_status_kokoro_model_required">ミックスをインポートする前に、完全なKokoroモデルを有効にしてください。</string>
+  <string name="vs_status_kokoro_incomplete">Kokoroモデルが不完全です。</string>
+  <string name="vs_status_kokoro_json_failed">KokoroミックスのJSONを読み込めませんでした。</string>
+  <string name="vs_default_kokoro_mix_name">Kokoroミックス</string>
+  <string name="vs_kokoro_mix_notes">Kokoroミックス：%1$s</string>
+  <string name="vs_status_kokoro_save_failed">Kokoroミックスを保存できませんでした。</string>
+  <string name="vs_status_kokoro_saved">Kokoroミックスを保存しました：%1$s · %2$s</string>
+  <string name="vs_toast_kokoro_imported">Kokoroミックスをライブラリにインポートしました。</string>
+  <string name="vs_toast_save_voice_failed">音声を保存できませんでした。</string>
+  <string name="vs_toast_voice_saved">音声をライブラリに保存しました。</string>
+  <string name="vs_title">ボイススタジオ</string>
+  <string name="vs_subtitle" formatted="false">ポケットボイススタジオ · 音声のみ、100%ローカル</string>
+  <string name="vs_tab_studio">スタジオ</string>
+  <string name="vs_tab_takes">テイク</string>
+  <string name="vs_tab_library">ライブラリ</string>
+  <string name="vs_tab_import">インポート</string>
+  <string name="vs_tab_guide">ガイド</string>
+  <string name="vs_section_capture">1 · 録音</string>
+  <string name="vs_capture_hint">5〜12秒、静かな場所で、マイクから20〜30 cmの距離から、クローンしたい声質で録音してください。メーターが飽和を通知します。音声はスマートフォンの外に出ません。</string>
+  <string name="vs_choose_audio">音声を選択</string>
+  <string name="vs_stop_with_seconds">停止（%1$d秒）</string>
+  <string name="vs_record">録音</string>
+  <string name="vs_input_level">入力：%1$d dBFS</string>
+  <string name="vs_input_clipping">入力：%1$d dBFS · 音量を下げてください（飽和中）</string>
+  <string name="vs_section_edit">2 · 編集</string>
+  <string name="vs_sample_info">サンプル：%1$s · %2$.1f秒</string>
+  <string name="vs_edit_hint">波形をタップしてカーソルを置き、「開始/終了をマーク」を押します。ハンドルをドラッグしてトリムするか、中央をドラッグして範囲を移動します。</string>
+  <string name="vs_selection_info">選択範囲：%1$.2f → %2$.2f秒（%3$.2f秒）</string>
+  <string name="vs_cursor_position">カーソル %1$.2f秒</string>
+  <string name="vs_cursor_unset">カーソル：未設定</string>
+  <string name="vs_range_all">全体</string>
+  <string name="vs_mark_start">開始をマーク</string>
+  <string name="vs_mark_end">終了をマーク</string>
+  <string name="vs_apply_trim">トリムを適用</string>
+  <string name="vs_undo">元に戻す</string>
+  <string name="vs_na">N/A</string>
+  <string name="vs_stats_before_fx">エフェクト前 · ピーク %1$.0f dBFS · RMS %2$.0f dBFS · 声調 %3$s · 飽和 %4$.1f %%</string>
+  <string name="vs_stats_after_fx">エフェクト後 · ピーク %1$.0f dBFS · RMS %2$.0f dBFS · ゲート閉 %3$.0f %%</string>
+  <string name="vs_show_fx">エフェクトと設定パネル</string>
+  <string name="vs_hide_fx">エフェクトパネルを隠す</string>
+  <string name="vs_fx_preset">プリセット</string>
+  <string name="vs_fx_gate">ノイズゲート</string>
+  <string name="vs_fx_compressor">コンプレッサー</string>
+  <string name="vs_fx_deesser">ディエッサー</string>
+  <string name="vs_fx_presence">プレゼンス</string>
+  <string name="vs_fx_fades">フェード</string>
+  <string name="vs_trim_silence_title">端の無音を除去</string>
+  <string name="vs_trim_silence_detail">エフェクト適用前の自動トリミング。</string>
+  <string name="vs_rnnoise_title">RNNoiseでノイズを軽減</string>
+  <string name="vs_rnnoise_detail">保存される参照と比較用バリアントに適用されます。</string>
+  <string name="vs_dpdfnet_ref_title">参照にDPDFNetを使用</string>
+  <string name="vs_dpdfnet_ref_detail">デフォルトははい：RNNoiseより高音域をよく保ちます。下では常に両方を比較します。すでに録音が非常にクリーンな場合は、参照をデノイザーなしで保存します。</string>
+  <string name="vs_dpdfnet_unavailable">このAPKにはsherpa-onnxのDPDFNetエンジンが含まれていません：RNNoiseが使用されます。</string>
+  <string name="vs_normalize_title">保存時に正規化</string>
+  <string name="vs_normalize_detail">ピークを強調します。クリーナーがすでにレベルを調整するため、必要ありません。</string>
+  <string name="vs_auto_analyze_title">録音時に分析</string>
+  <string name="vs_auto_analyze_detail">各テイクの終了直後に採点します。</string>
+  <string name="vs_keep_original_title">元のテイクを保持</string>
+  <string name="vs_keep_original_detail">各録音を「テイク」タブに保存します。</string>
+  <string name="vs_target_peak">目標ピーク</string>
+  <string name="vs_max_seconds">参照の最大長：%1$d秒（エンジンは12秒を使用）</string>
+  <string name="vs_max_pause">参照のポーズ：最大%1$.1f秒（より長いものは切り詰めます）</string>
+  <string name="vs_processing">処理中…</string>
+  <string name="vs_apply_chain">チェーンを適用して分析</string>
+  <string name="vs_section_compare">3 · 比較</string>
+  <string name="vs_quality">品質：%1$s (%2$d/100)</string>
+  <string name="vs_stats_duration">長さ：%1$.1f秒 → %2$.1f秒 · 声/ノイズ：%3$s → %4$s · 歪み：%5$.1f %%</string>
+  <string name="vs_stats_voice">検出された声：%1$.0f %% (%3$.1f秒中%2$.1f秒) · 最長ポーズ：%4$.2f秒</string>
+  <string name="vs_stop">停止</string>
+  <string name="vs_play_original">A · オリジナル</string>
+  <string name="vs_play_fx">B · エフェクト付き</string>
+  <string name="vs_play_reference">C · 参照</string>
+  <string name="vs_play_clean">D · クリーン</string>
+  <string name="vs_play_rnnoise">E · RNNoise</string>
+  <string name="vs_play_dpdfnet">F · DPDFNet</string>
+  <string name="vs_technical_report">技術レポート</string>
+  <string name="vs_toast_variant_wav_failed">バリアントのWAVを読み込めませんでした。</string>
+  <string name="vs_checking">確認中…</string>
+  <string name="vs_check_audio">音声を確認</string>
+  <string name="vs_voice_filename">こえ</string>
+  <string name="vs_export_wav">WAVを書き出す</string>
+  <string name="vs_export_fx">エフェクト付きで書き出す</string>
+  <string name="vs_audio_check_title">「%1$s」の確認</string>
+  <string name="vs_audio_check_clean">警告なし：長い無音、歪み、音量の急変はありません。</string>
+  <string name="vs_audio_check_tap_warning">警告をタップするとその区間を聞けます。</string>
+  <string name="vs_warning_item">%1$s · %2$.1f–%3$.1f秒</string>
+  <string name="vs_section_save">4 · 保存</string>
+  <string name="vs_save_note_dpdfnet">「参照」バリアントが保存されます：DPDFNetと自然なポーズ付きで、別のものを再生していても関係ありません。Pocket TTSがクローンするのはこれです。</string>
+  <string name="vs_save_note_rnnoise">「参照」バリアントが保存されます：RNNoiseと自然なポーズ付きで、別のものを再生していても関係ありません。Pocket TTSがクローンするのはこれです。</string>
+  <string name="vs_save_note_clean_snr">「参照」バリアント（自然なポーズ）がデノイザーなしで保存されます：録音はすでに非常にクリーンです（SNR ≈ %1$.0f dB）。Pocket TTSがクローンするのはこれです。</string>
+  <string name="vs_save_note_default">「参照」バリアント（自然なポーズ）が保存され、別のものを再生していても関係ありません。クリーンに出力するにはRNNoiseまたはDPDFNetを有効にしてください。</string>
+  <string name="vs_field_voice_name">声の名前</string>
+  <string name="vs_field_tags">タグ（カンマ区切り）</string>
+  <string name="vs_field_notes">メモ</string>
+  <string name="vs_use_default_title">デフォルトの声として使用</string>
+  <string name="vs_use_default_detail">独自の声を持たないキャラクターに適用されます。</string>
+  <string name="vs_save_to_library">ライブラリに保存</string>
+  <string name="vs_view_library">ライブラリを見る</string>
+  <string name="vs_takes_hint">同じテキストで何度か録音します。「試す」はエフェクトや切り詰めなしで録音そのものを再生し、「クリーンで試す」はクリーナーの結果を再生します（長いポーズを短くするため、より途切れなく聞こえます）。「オリジナルを書き出す」は未処理のテイクを保存します。各テイクは品質メモと1〜5つ星の評価を保持します。</string>
+  <string name="vs_script_title">朗読用スクリプト（任意）</string>
+  <string name="vs_script_detail">声に出して読むための参照用のみ：この欄は音声を生成せず、自動的に保存されます。</string>
+  <string name="vs_field_script">スクリプト</string>
+  <string name="vs_delete">削除</string>
+  <string name="vs_script_estimate_hint">語数とポーズからの概算です。クリーナーとクローナーは5〜12秒を活用します。</string>
+  <string name="vs_record_take">テイクを録音</string>
+  <string name="vs_import_action">インポート</string>
+  <string name="vs_analyzing">分析中…</string>
+  <string name="vs_analyze_all_takes">すべてのテイクを分析</string>
+  <string name="vs_no_takes_hint">まだテイクがありません。録音するか音声（WAV、MP3、M4A…）をインポートしてください。</string>
+  <string name="vs_take_summary">テイク %1$d · %2$.1f秒 · %3$s</string>
+  <string name="vs_unanalyzed">未分析</string>
+  <string name="vs_preview">試す</string>
+  <string name="vs_preview_clean">クリーンで試す</string>
+  <string name="vs_analyze">分析</string>
+  <string name="vs_use_in_studio">スタジオで使用</string>
+  <string name="vs_export_original">オリジナルを書き出す</string>
+  <string name="vs_toast_analyze_takes_first">まずテイクを分析してください。</string>
+  <string name="vs_choose_best_take">最良のテイクを選ぶ</string>
+  <string name="vs_library_title">声のライブラリ</string>
+  <string name="vs_search_placeholder">名前またはタグで検索</string>
+  <string name="vs_cd_import_wav">WAVをインポート</string>
+  <string name="vs_no_matching_voices">一致する声はありません。</string>
+  <string name="vs_blocked_voice">ブロック中：この声は%1$sのもので、有効なモデルは%2$sです。テストやデフォルト設定には%3$sを有効にしてください。</string>
+  <string name="vs_other_engine">別のエンジン</string>
+  <string name="vs_none_engine">なし</string>
+  <string name="vs_its_engine">そのエンジン</string>
+  <string name="vs_preview_voice">声を試す</string>
+  <string name="vs_default_badge">デフォルト</string>
+  <string name="vs_set_default">デフォルトに設定</string>
+  <string name="vs_cd_edit">編集</string>
+  <string name="vs_cd_export">書き出す</string>
+  <string name="vs_import_title">他のエンジン用の声をインポート</string>
+  <string name="vs_import_intro">Pocket Sherpaは「スタジオ」で5〜12秒録音して作成します。WAVをクローンしないエンジン用には、用意済みの声をここでインポートします（声の検索は同意がある場合のみで、有料リソースを抽出することはありません）。</string>
+  <string name="vs_import_common_data">共通データ</string>
+  <string name="vs_field_import_name">声の名前（任意、デフォルトはファイル名）</string>
+  <string name="vs_field_import_notes">メモ / 出典 / 同意</string>
+  <string name="vs_use_default_import_title">インポート時にデフォルトの声として使用</string>
+  <string name="vs_supertonic_section">Supertonic 3 · 独自スタイル</string>
+  <string name="vs_supertonic_ready_hint">Supertonic 3のスタイルJSON（style_ttl + style_dp）または単一の声のvoice.binを受け付けます。JSONはスマホ上でvoice.bin（51,760バイト）に変換され、files/tts/voices/supertonic/に保存されます。ONNXを複製しません。テストや割り当てにはSupertonicモデルを有効にしてください。</string>
+  <string name="vs_supertonic_not_ready_hint">独自スタイルをインポートするには、まず完全なSupertonic 3モデルを有効にしてください。これにより他のエンジン（Kokoro、Pocket MediaPipe、Pocket Sherpa）の声が混ざりません。</string>
+  <string name="vs_choose_supertonic_file">SupertonicのJSONまたはvoice.binを選択</string>
+  <string name="vs_kokoro_section">Kokoro · 声のミックス（クローンなし）</string>
+  <string name="vs_kokoro_ready_hint" formatted="false">KokoroはWAVをクローンしません：有効なモデルに既存の声のスタイルベクトルを混ぜて新しい声を作ります（例：70 % Dora + 30 % Alex）。JSON形式：{\"voices\": {\"ef_dora\": 0.7, \"em_alex\": 0.3}}。声は同じ言語のものである必要があります。</string>
+  <string name="vs_kokoro_not_ready_hint">Kokoroは声をクローンしません：モデルの既存の声を混ぜます。ミックスJSONをインポートするには、まず完全なKokoroモデルを有効にしてください。</string>
+  <string name="vs_choose_kokoro_file">KokoroのミックスJSONを選択</string>
+  <string name="vs_mediapipe_section">Pocket MediaPipe · PKTVサイドボイス</string>
+  <string name="vs_mediapipe_ready_hint">有効なモデル「%1$s」のvoices/フォルダに&lt;id&gt;.binとしてコピーされ、.litertlmには触れません。何もインポートせずにモデル内蔵の声も使えます（例：スペイン語パッケージのlola。英語/多言語パッケージのalbaなど）。</string>
+  <string name="vs_mediapipe_not_ready_hint">サイドボイス（.bin PKTV）をインポートするには、まず完全なPocket MediaPipeモデルを有効にしてください。</string>
+  <string name="vs_choose_pktv_file">サイドボイス（.bin PKTV）を選択</string>
+  <string name="vs_pktv_format_hint">PKTV形式：ヘッダー「PKTV」+ uint32 T + Tフレーム×24,576バイト（bfloat16）。コピー前に検証されます。</string>
+  <string name="vs_guide_title">スタジオクイックガイド</string>
+  <string name="vs_guide_intro">ここは音声スタジオであり、テキスト生成器ではありません。声が話すのを聞くには「テキスト読み上げ」を開き、ここに保存したサンプルを選んでください。</string>
+  <string name="vs_guide_step1">1. 「テイク」を開いてデフォルトのスクリプトを読みます（または編集します）。カウンターが5〜12秒に収まるか教えてくれます。静かな環境で歪ませずに録音してください。</string>
+  <string name="vs_guide_step2">2. 波形をタップしてカーソルを置き、「開始/終了をマーク」を使います。ハンドルをドラッグしても構いません。その後「トリミングを適用」。</string>
+  <string name="vs_guide_step3">3. プリセット（自然、ナレーション、近接、ささやき、電話）を選び、ゲート、コンプレッサー、歯擦音リデューサー、プレゼンスを調整します。</string>
+  <string name="vs_guide_step4">4. 「チェーンを適用して分析」を押し、ヘッドホンでAオリジナル / Bエフェクト付き / C参照 / Dクリーン / E RNNoise / F DPDFNetを比較します。「音声を確認」は無音、歪み、音量の急変を区間とともに示します。</string>
+  <string name="vs_guide_step5">5. 3〜5テイク繰り返し、それぞれに星で評価し、「最良を選ぶ」で勝者をスタジオに取り込みます。</string>
+  <string name="vs_guide_step6">6. 名前、タグ、メモを付けて保存し、デフォルトに設定するかWAVに書き出します。</string>
+  <string name="vs_guide_step7">7. 「テキスト読み上げ」でその保存した声を使い、そこにテキストを入力します（ローカル補強も併用）。</string>
+  <string name="vs_limits_title">正直な制限</string>
+  <string name="vs_limit1">WAV、MP3、M4A、OGG、FLACをインポートできます：圧縮形式はシステムのコーデックでWAV PCM16モノラル24 kHzに変換されます（新しいライブラリなし）。</string>
+  <string name="vs_limit2">録音は最大30秒。Pocket TTSが活用する参照は12秒のみです。</string>
+  <string name="vs_limit3">「参照」バリアントは話し方のリズムを保ち、デフォルトで保存されます。「クリーン」は比較用にのみポーズを短くします。</string>
+  <string name="vs_limit4">一般的なDSP、オプションのRNNoiseまたはDPDFNetによるローカル処理です：F5-TTS/OpenVoiceのようなクローンや声質変換はありません。</string>
+  <string name="vs_limit5">DPDFNet（10.5 MB）はAPKに含まれ、ネットなしで動作します。RNNoiseとDPDFNetは同じサンプルをクリーンにして比較できます。</string>
+  <string name="vs_limit6">0〜100のスコアはヒューリスティックな目安（長さ、ノイズ、歪み）であり、実験室での測定値ではありません。</string>
+  <string name="vs_limit7">「音声を確認」は信号の監査（無音、歪み、音量）です：区間を警告しますが、自然さや声の類似度は測りません。</string>
+  <string name="vs_limit8">「テイク」のスクリプトは朗読用の参照のみで、音声を生成しません。音声スタジオはクローンや声質変換を行いません。</string>
+  <string name="vs_limit9">永続的なセッション履歴はありません：テイクと元に戻すは画面が開いている間だけ有効です（スクリプトは保存されます）。</string>
+  <string name="vs_dialog_delete_title">声を削除</string>
+  <string name="vs_dialog_delete_message">「%1$s」がライブラリから削除されます。</string>
+  <string name="vs_cancel">キャンセル</string>
+  <string name="vs_dialog_edit_title">声を編集</string>
+  <string name="vs_field_name">名前</string>
+  <string name="vs_field_tags_short">タグ</string>
+  <string name="vs_save">保存</string>
+  <string name="vs_report_file">ファイル：%1$s</string>
+  <string name="vs_report_format">形式：%1$s · %2$d Hz · %3$dチャンネル · %4$dビット</string>
+  <string name="vs_unknown">不明</string>
+  <string name="vs_report_duration">長さ：%1$.2f秒 · サイズ：%2$.0f KB</string>
+  <string name="vs_report_peak">エフェクト前後のピーク：%1$.0f / %2$.0f dBFS</string>
+  <string name="vs_report_rms">エフェクト前後のRMS：%1$.0f / %2$.0f dBFS</string>
+  <string name="vs_report_pitch">推定音程：%1$s · ゲート：%2$.0f %%</string>
+  <string name="vs_report_duration_clean">オリジナル → クリーン：%1$.1f秒 → %2$.1f秒</string>
+  <string name="vs_report_snr">前/後のSNR：%1$s → %2$s</string>
+  <string name="vs_close">閉じる</string>
+  <string name="ct_catalog_mmproj_label">視覚（mmproj F16）</string>
+  <string name="ct_catalog_mmproj_note">画像をモデルに送るために必要なファイルです。モデルと一緒にダウンロードしてください。</string>
+  <string name="ct_catalog_gemma4_e4b_litert_label">Gemma 4 E4B · LiteRT-LM</string>
+  <string name="ct_catalog_gemma4_e4b_litert_note">Google公式。チャット、視覚、音声を1ファイルに：12 GBのスマホで最高のバランス。</string>
+  <string name="ct_catalog_gemma4_e2b_litert_label">Gemma 4 E2B · LiteRT-LM</string>
+  <string name="ct_catalog_gemma4_e2b_litert_note">E4Bの軽量版で、視覚と音声も搭載。8 GBで安心の選択肢。</string>
+  <string name="ct_catalog_gemma4_e4b_gguf_label">Gemma 4 E4B · GGUF</string>
+  <string name="ct_catalog_gemma4_e4b_gguf_note">Unsloth。F16プロジェクターを追加すると視覚対応。RAMに収まる量子化を選んでください。</string>
+  <string name="ct_catalog_gemma4_e2b_gguf_label">Gemma 4 E2B · GGUF</string>
+  <string name="ct_catalog_gemma4_e2b_gguf_note">Unsloth。プロジェクターで視覚対応。8 GBのスマホでE4Bより収まりやすい。</string>
+  <string name="ct_catalog_qwen3_vl_label">Qwen3 VL 4B · GGUF</string>
+  <string name="ct_catalog_qwen3_vl_note">Alibabaのマルチモーダル。別の声が欲しいときのGemmaの代替。</string>
+  <string name="ct_catalog_gemma3_1b_label">Gemma 3 1B · LiteRT-LM</string>
+  <string name="ct_catalog_gemma3_1b_note">最小クラス：ほぼどのスマホでも起動し、素早く応答します。</string>
+  <string name="ct_catalog_qwen_1p5b_label">Qwen2.5 1.5B · LiteRT-LM</string>
+  <string name="ct_catalog_qwen_1p5b_note">短い会話向けのコンパクトで高速なモデル。</string>
+  <string name="ct_catalog_deepseek_r1_label">DeepSeek R1 1.5B · LiteRT-LM</string>
+  <string name="ct_catalog_deepseek_r1_note">ステップごとに推論します。Gemmaより遅く冗長です。</string>
+  <string name="ct_catalog_llama_label">Llama 3.2 3B · GGUF</string>
+  <string name="ct_catalog_llama_note">高速でコンパクトなテキスト用、視覚なし。</string>
+  <string name="ct_catalog_abliterado_e4b_litert_label">Abliterado · Gemma 4 E4B · LiteRT-LM</string>
+  <string name="ct_catalog_abliterado_e4b_litert_note">公式E4Bの拒否を除去したコミュニティ変換版。視覚と音声はそのまま。12 GBでフィルターなしのE4Bを最速で手に入れる方法。</string>
+  <string name="ct_catalog_abliterado_e2b_litert_label">Abliterado · Gemma 4 E2B · LiteRT-LM</string>
+  <string name="ct_catalog_abliterado_e2b_litert_note">E2Bサイズで適度なアブリテレーション。視覚と音声はそのまま。8 GBでも余裕で収まります。</string>
+  <string name="ct_catalog_darkidol_e2b_label">DarkIdol · Gemma 4 E2B</string>
+  <string name="ct_catalog_darkidol_e2b_note">キャラクター向けのフィルターなしロールプレイ。Gemma 4 E2Bの元のF16プロジェクターを使用。</string>
+  <string name="ct_catalog_darkidol_e4b_label">DarkIdol · Gemma 4 E4B</string>
+  <string name="ct_catalog_darkidol_e4b_note">より繊細なロールプレイ。Gemma 4 E4Bの元のF16プロジェクターを使用。12 GBではぎりぎりです。</string>
+  <string name="ct_catalog_abliterix_label">Abliterix · Gemma 4 E4B</string>
+  <string name="ct_catalog_abliterix_note">完全アブリテレーション：拒否なし。Gemma 4 E4Bの元のF16プロジェクターで視覚対応。</string>
+  <string name="ct_catalog_warning_tight">%1$sは%2$d GBのRAMではぎりぎり：動作が遅くなる可能性があります。</string>
+  <string name="ct_catalog_warning_too_big">%1$sは%2$s (%3$d GB)に余裕をもって収まりません：より小さい量子化を選んでください。</string>
+  <string name="ct_agent_task_label">エージェントのスキル</string>
+  <string name="ct_agent_task_description">スキルとツールを使ってローカル言語モデルと会話</string>
+  <string name="ct_agent_task_short_description">スキルとツールでタスクを解決</string>
+  <string name="ct_disabled_skill_title">スキル「%1$s」は現在無効です</string>
+  <string name="ct_skill_loading_prefix">読み込み中</string>
+  <string name="ct_skill_loaded_prefix">読み込み済み</string>
+  <string name="ct_skill_executing_prefix">実行中</string>
+  <string name="ct_skill_executed_prefix">実行済み</string>
+  <string name="ct_skill_loading_label">スキル「%1$s」を読み込み中</string>
+  <string name="ct_skill_load_title">「%1$s」を読み込む</string>
+  <string name="ct_skill_load_desc">説明：%1$s</string>
+  <string name="ct_skill_load_failed">スキル「%1$s」を読み込めませんでした</string>
+  <string name="ct_skill_execute_failed">スキル「%1$s」を実行できませんでした</string>
+  <string name="ct_js_script_executing">JSスクリプト「%1$s/%2$s」を実行中</string>
+  <string name="ct_js_script_execute_title">JSスクリプトを実行：「%1$s/%2$s」</string>
+  <string name="ct_js_script_details">- URL：%1$s\n- データ：%2$s</string>
+  <string name="ct_intent_executing">インテント「%1$s」を実行中</string>
+  <string name="ct_intent_execute_title">インテントを実行：「%1$s」</string>
+  <string name="ct_intent_parameters">パラメーター：%1$s</string>
+  <string name="ct_delete_script_confirm">\'%1$s\'を削除してもよろしいですか？</string>
+  <string name="ct_show_password">パスワードを表示</string>
+  <string name="ct_hide_password">パスワードを隠す</string>
+  <string name="ct_skill_tester_input_data">入力データ</string>
+  <string name="ct_skill_tester_custom_data">カスタムデータ</string>
+  <string name="ct_example_task_label">モデルビューアー</string>
+  <string name="ct_example_category_label">例</string>
+  <string name="ct_example_task_description">このサンプルタスクは、モデルファイルの内容を読み込んで表示するカスタムタスクを示します（デモテキスト付き）。下の「モデル」は、ファイルの渡し方（手動でスマホにコピーしたか、インターネットからダウンロードしたか）に応じて異なる方法で設定されています。</string>
+  <string name="ct_example_model_local_name">ローカルモデル</string>
+  <string name="ct_example_model_local_info">手動で`{ext_files_dir}/example_task/`にコピーしたモデルファイル`model.txt`を読み込みます。</string>
+  <string name="ct_example_model_remote_name">リモートモデル</string>
+  <string name="ct_example_model_remote_info">インターネットからモデルファイル（デモ用のREADME.md）をダウンロードします。</string>
+  <string name="ct_text_color_label">文字の色：</string>
+  <string name="ct_tryout_map_label">インタラクティブマップ</string>
+  <string name="ct_tryout_password_label">パスワード生成器</string>
+  <string name="ct_tryout_hash_label">ハッシュを計算</string>
+  <string name="ct_tryout_budget_label">家計管理</string>
+  <string name="ct_tryout_translator_label">翻訳者</string>
+  <string name="ct_tryout_email_label">メールを送信</string>
+  <string name="ct_tryout_mood_label">気分を記録</string>
+  <string name="ct_tryout_wikipedia_label">Wikipediaを調べる</string>
+  <string name="ct_tryout_qr_label">QRコードを生成</string>
+  <string name="common_accept_user_agreement">利用規約に同意する</string>
+  <string name="common_also_delete_projector">視覚プロジェクターも削除（%1$s）</string>
+  <string name="common_ask_audio_description">端末上の大規模言語モデルで音声クリップを即座に文字起こしまたは翻訳</string>
+  <string name="common_ask_audio_label">音声を文字起こし</string>
+  <string name="common_ask_audio_short_description">音声を文字起こしして翻訳</string>
+  <string name="common_ask_image_description">端末上の大規模言語モデルで画像に関する質問をする</string>
+  <string name="common_ask_image_label">画像に質問する</string>
+  <string name="common_ask_image_short_description">画像について質問する</string>
+  <string name="common_attach_document">ドキュメントを添付</string>
+  <string name="common_attached_document_block">\n\n---\n📄 **添付ドキュメント：%1$s**\n```\n%2$s\n```\n---\n</string>
+  <string name="common_benchmark_config_title">パフォーマンステストの設定</string>
+  <string name="common_call">通話</string>
+  <string name="common_cd_back_to_minimal">Minimalに戻る</string>
+  <string name="common_cd_clear_filter">フィルターをクリア</string>
+  <string name="common_cd_close_conversation_mode">会話モードを閉じる</string>
+  <string name="common_cd_close_viewer">ビューアーを閉じる</string>
+  <string name="common_cd_conversation_mode">会話モード</string>
+  <string name="common_cd_dictate_in_message">メッセージを音声入力</string>
+  <string name="common_cd_enable_voice">声を有効にする</string>
+  <string name="common_cd_hands_free_conversation">ハンズフリー会話</string>
+  <string name="common_cd_hide_thinking">推論を隠す</string>
+  <string name="common_cd_mute_voice">声をミュート</string>
+  <string name="common_cd_open_text_conversation">テキスト会話を開く</string>
+  <string name="common_cd_send_message">メッセージを送信</string>
+  <string name="common_cd_show_thinking">推論を表示</string>
+  <string name="common_cd_stop_dictation">音声入力を停止</string>
+  <string name="common_character_instruction_header">\nキャラクターへの指示：</string>
+  <string name="common_chat_info_title">チャット情報</string>
+  <string name="common_chat_memory_summary_header">\nメモリ（忘れられた内容の要約）：</string>
+  <string name="common_check_internet_connection">インターネット接続を確認してください。</string>
+  <string name="common_choose_wav_file">WAVファイルを選択</string>
+  <string name="common_clear_history_confirm">履歴を消去してもよろしいですか？この操作は元に戻せません。</string>
+  <string name="common_clear_history_title">履歴を消去しますか？</string>
+  <string name="common_content_truncated">\n\n[長さのため内容を切り詰めました]</string>
+  <string name="common_context_usage">コンテキスト：~%1$d / %2$d トークン (%3$d%%)</string>
+  <string name="common_context_window_active">コンテキスト：%1$d トークン · スライディングメモリ有効</string>
+  <string name="common_context_window_usage">コンテキスト：%1$d トークン (%2$d%%)</string>
+  <string name="common_conversation_corrupt_restart">モデルの会話が使用不能になりました。再起動します。メッセージを再送してください。</string>
+  <string name="common_copied">コピーしました</string>
+  <string name="common_delete_message_desc">このメッセージとそれ以降のすべてが削除されます。最後のメッセージを編集して応答を再生成できます。</string>
+  <string name="common_delete_message_failed">メッセージを削除できませんでした：%1$s</string>
+  <string name="common_delete_message_title">メッセージを削除しますか？</string>
+  <string name="common_delete_model_files">「%1$s」のファイルがスマホから削除されます。</string>
+  <string name="common_document_fallback">ドキュメント</string>
+  <string name="common_download_and_try">ダウンロードして試す</string>
+  <string name="common_download_background_info">アプリを切り替えたり画面をロックしても構いません。\nダウンロードはバックグラウンドで続行されます。\n完了時に通知します。</string>
+  <string name="common_edit_message">メッセージを編集</string>
+  <string name="common_empty_parentheses">(空)</string>
+  <string name="common_empty_response_restart">モデルが空の応答を返しました。会話を再起動します。メッセージを再送してください。</string>
+  <string name="common_engine_create_failed">エンジンを作成できませんでした</string>
+  <string name="common_error_message">エラー：%1$s</string>
+  <string name="common_experimental_npu_required">試験的：この端末でNPU搭載ハードウェアが必要です</string>
+  <string name="common_gemma_tos_link">Gemmaの利用規約</string>
+  <string name="common_gemma_tos_prefix">\"Google AI Edge GalleryアプリのGemmaモデルは、\"</string>
+  <string name="common_gemma_tos_suffix">\"に従います。続行する前にこの規約を確認し、同意してください。\"</string>
+  <string name="common_llm_chat_description">端末上の大規模言語モデルと会話</string>
+  <string name="common_llm_chat_label">AIチャット</string>
+  <string name="common_llm_chat_short_description">端末上のLLMと会話</string>
+  <string name="common_local_dictation_unavailable">ローカル音声入力は利用できません：「音声からテキスト」でモデルをダウンロードしてください。</string>
+  <string name="common_log_level_info">情報</string>
+  <string name="common_log_level_warning">警告</string>
+  <string name="common_memory_retrieval_header">\nメモリ検索（今回のターン）：</string>
+  <string name="common_mic_enable_failed">マイクを有効にできませんでした：%1$s</string>
+  <string name="common_mode_minimal">Minimal</string>
+  <string name="common_mode_text">テキスト</string>
+  <string name="common_model_delete_keeps_data">チャット、キャラクター、設定は保持されます。いつでもカタログから再ダウンロードできます。</string>
+  <string name="common_model_not_initialized">モデルのインスタンスが初期化されていません。</string>
+  <string name="common_model_picker_hint">ダウンロードまたはインポート済みのモデルのみ表示されます。追加するにはアプリ → モデルを開いてください。</string>
+  <string name="common_model_still_loading">モデルはまだ読み込み中です</string>
+  <string name="common_model_still_loading_detail">%1$s (%2$s)。数秒後にメッセージを再送してください。</string>
+  <string name="common_models_of">%1$sのモデル</string>
+  <string name="common_more_actions">その他の操作</string>
+  <string name="common_narrator">ナレーター</string>
+  <string name="common_narrator_prefix">\"ナレーター：\"</string>
+  <string name="common_next_page">次へ</string>
+  <string name="common_no_limit">無制限</string>
+  <string name="common_no_memory_retrieval">このチャットではメモリ検索はありません。</string>
+  <string name="common_no_messages_call">まだメッセージがありません。下で話すか入力して始めてください。</string>
+  <string name="common_no_one_can_reply_scene">誰も応答できません：ミュートまたはおしゃべり度0です。キャラクターを選んで空で送信してください。</string>
+  <string name="common_no_one_can_talk_random_scene">誰もランダムに話せません：ミュートまたはおしゃべり度0です。キャラクターを選んで空で送信してください。</string>
+  <string name="common_nothing_to_summarize">まだ要約する内容はありません。</string>
+  <string name="common_open_user_agreement">利用規約を開く</string>
+  <string name="common_or_create_your_own">または自分で作成</string>
+  <string name="common_perf_frag">⚡ ~%1$.1f frag/s · 初回トークン %2$.1f秒 · %3$.1f秒</string>
+  <string name="common_perf_gguf">⚡ 生成 %1$.1f t/s · プロンプト %2$.0f t/s (%3$d tok) · %4$d tok · %5$.1f秒</string>
+  <string name="common_perf_litert">⚡ LiteRT · プリロード %1$d tok · KV %2$d tok · 初回トークン %3$.2f秒</string>
+  <string name="common_previous_page">前へ</string>
+  <string name="common_projector_delete_hint">これがないと、モデルだけ再インストールした場合に画像を読めません。カタログから再ダウンロードできます。</string>
+  <string name="common_projector_kept">視覚プロジェクター（%1$s）は保持されます：%2$s</string>
+  <string name="common_projector_reason_active">現在エンジンが使用中</string>
+  <string name="common_projector_reason_in_use">引き続き使用中です。</string>
+  <string name="common_projector_reason_preset">保存済みエンジンが使用中</string>
+  <string name="common_projector_reason_shared">同じファミリーの他のインストール済みモデルが使用中</string>
+  <string name="common_record_audio_note">音声メモを録音</string>
+  <string name="common_regenerate">再生成</string>
+  <string name="common_response_too_short_to_continue">応答が短すぎて続行できません</string>
+  <string name="common_scene_me">自分</string>
+  <string name="common_scene_muted">ミュート</string>
+  <string name="common_scene_narrator_desc">シーンを語る（ナレーター）</string>
+  <string name="common_scene_random">ランダム</string>
+  <string name="common_scene_random_desc">誰かがランダムに応答する</string>
+  <string name="common_scene_suggest">提案</string>
+  <string name="common_scene_suggest_desc">ナレーターが行動を提案する</string>
+  <string name="common_session_restarted">セッションを再起動しました</string>
+  <string name="common_silence">無音</string>
+  <string name="common_sliding_window_active">スライディングウィンドウ：有効。古いメッセージは要約されます。</string>
+  <string name="common_sliding_window_inactive">スライディングウィンドウ：まだ不要です。</string>
+  <string name="common_space_freed_approx">約%1$sが解放されます。</string>
+  <string name="common_speak">話す</string>
+  <string name="common_speech_recognition_error">音声認識：エラー %1$d</string>
+  <string name="common_start">開始</string>
+  <string name="common_state_listening">聞き取り中…</string>
+  <string name="common_state_listening_muted">聞き取り中…（音声オフ）</string>
+  <string name="common_state_speaking">話しています…</string>
+  <string name="common_state_thinking">考え中…</string>
+  <string name="common_status_loading_model">⏳ モデルを読み込み中…</string>
+  <string name="common_status_processing">⏳ 処理中…</string>
+  <string name="common_stop">停止</string>
+  <string name="common_swipe_down_for_text">下にスワイプしてテキストを表示</string>
+  <string name="common_hold_mic_to_speak">タップでマイク、長押しで話す</string>
+  <string name="common_tap_mic_to_speak">マイクをタップして話す</string>
+  <string name="common_tap_record_to_start">録音ボタンをタップして開始</string>
+  <string name="common_tos_app_body">このアプリを使用すると、[Googleの利用規約](https://policies.google.com/terms?hl=en-US)に同意したことになります。\n\n収集する情報とその理由、使用方法、確認・更新方法については、[Googleプライバシーポリシー](https://policies.google.com/privacy?hl=en-US)をご覧ください。\n\n各モデルの使用は、対応するモデルのライセンス条件に従います。</string>
+  <string name="common_try_example">例で試す</string>
+  <string name="common_try_model">試す</string>
+  <string name="common_uninstall">アンインストール</string>
+  <string name="common_uninstall_model">モデルをアンインストール</string>
+  <string name="common_uninstall_with_size">アンインストール (%1$s)</string>
+  <string name="common_unknown_network_error">不明なネットワークエラー</string>
+  <string name="common_user_agreement_required_desc">このモデルはライセンスへの同意が必要です。下のボタンを押して利用規約を確認し同意してください。同意後、そのタブを閉じてモデルのダウンロードを続けます。</string>
+  <string name="common_vision_disabled_image_not_sent">このモデルは視覚が有効になっていません：画像は送信されません。</string>
+  <string name="common_vision_settings_with_limit">視覚設定 · %1$s</string>
+  <string name="common_voice">声</string>
+  <string name="common_voice_off">音声オフ</string>
+  <string name="common_voice_off_tap_speaker">音声オフ · スピーカーを押して有効化</string>
+  <string name="tts_settings_title">テキスト読み上げ</string>
+  <string name="tts_settings_subtitle">音声モデル、声、自動読み上げ</string>
+  <string name="tts_imported_model_default">インポート済み</string>
+  <string name="tts_import_extra_formats">%1$s Supertonicも可能：%2$s またはMediaPipeモデル（%3$s）。</string>
+  <string name="tts_import_partial">%1$d個のファイルをコピーしましたが、不足しています：%2$s</string>
+  <string name="tts_import_success">モデルをインポートしました（%1$d個のファイル）。</string>
+  <string name="tts_delete_model_title">モデルを削除</string>
+  <string name="tts_delete_model_body">「%1$s」(%2$d MB)を削除しますか？再ダウンロードできます。</string>
+  <string name="tts_formats_help_title">各モデルが受け付けられる形式</string>
+  <string name="tts_formats_help_body">インポートはPocket TTS（lm_flow、lm_main、encoder、decoder、text_conditioner、vocab.json、token_scores.json）、Supertonic（4つの.onnx、tts.json、unicode_indexer.bin、voice.bin）、Pocket MediaPipe（*.litertlm）に対応します。Kokoroは検索ボタンでダウンロードし、声はvoices.binに含まれています。</string>
+  <string name="tts_understood">了解</string>
+  <string name="tts_sherpa_ok">sherpa-onnx ライブラリ：準備完了。</string>
+  <string name="tts_sherpa_missing">sherpa-onnx ライブラリ：アプリにありません。sherpa-onnx の .aar を Android/src/app/libs/sherpa-onnx.aar にコピーして再ビルドしてください。</string>
+  <string name="tts_voice_model">音声モデル</string>
+  <string name="tts_no_models">インストール済みのモデルがありません。</string>
+  <string name="tts_model_line">%1$s · %2$d MB</string>
+  <string name="tts_model_incomplete">%1$s · 不完全、不足：%2$s</string>
+  <string name="tts_search_models">モデルを検索 / Hugging Face のリンクを貼り付け</string>
+  <string name="tts_import_folder">モデルのフォルダーをインポート</string>
+  <string name="tts_see_format">必要な形式を見る</string>
+  <string name="tts_desc_pocket">Pocket TTS：音声サンプルをクローンします。ステップ数と独自音声を使用。</string>
+  <string name="tts_desc_mediapipe">Pocket MediaPipe：内蔵音声と PKTV サイド音声。音声は完全でステップ不要。</string>
+  <string name="tts_desc_kokoro">Kokoro：54 種類の音声を内蔵。ステップ不要。音声のクローンはできませんが、既存音声のミックスに対応。</string>
+  <string name="tts_desc_supertonic">Supertonic：音声内蔵、31 言語、独自スタイルをインポート可能（JSON/voice.bin）。</string>
+  <string name="tts_desc_install">モデルをインストールすると機能が表示されます。</string>
+  <string name="tts_voice">音声</string>
+  <string name="tts_kokoro_mixes_title">独自ミックス（クローンではなく Kokoro 音声をミックス）</string>
+  <string name="tts_voice_kokoro_mix">%1$s · Kokoro（ミックス）</string>
+  <string name="tts_imported_styles">インポートしたスタイル</string>
+  <string name="tts_mediapipe_side_voices">サイド音声：PKTV ファイル（.bin）を音声スタジオ &gt; インポートで読み込みます。.litertlm には触れずにモデルへコピーします。モデルとベース音声のライセンス：CC-BY-4.0（Kyutai）。</string>
+  <string name="tts_default_voice">デフォルト音声</string>
+  <string name="tts_what_is_read">読み上げる範囲</string>
+  <string name="tts_scope_all">すべて</string>
+  <string name="tts_scope_dialogue">セリフのみ</string>
+  <string name="tts_scope_narration_dialogue">ナレーションとセリフ</string>
+  <string name="tts_hold_to_listen_title">長押しで聞く</string>
+  <string name="tts_hold_to_listen_desc">通話モードでは、マイクをタップしてハンズフリーを切り替えるか、長押しして話します。離すとマイクはオフになります。通常のタップのみ使いたい場合は無効にしてください。</string>
+  <string name="tts_call_visualizer">通話ビジュアライザー</string>
+  <string name="tts_visualizer_desc">%1$s マイクと TTS の音声に反応します。</string>
+  <string name="tts_speed_label">速度（0.5 - 2.0）</string>
+  <string name="tts_pocket_steps">Pocket のステップ数：%1$d</string>
+  <string name="tts_pocket_steps_help">アプリは標準で 5 ステップ（会話用の標準）を使います。1 ステップだと小さなモデルは繰り返しが増え、5 で安定してリアルタイムを維持し、10 で最高品質です。</string>
+  <string name="tts_supertonic_steps">Supertonic のステップ数：%1$d</string>
+  <string name="tts_supertonic_steps_help">Supertone は 5〜12 ステップを推奨しています。アプリは標準で 5 ステップ（Pocket と同じ一般的な標準）を使います。6〜10 で時間を多少要する代わりに細部が向上します。</string>
+  <string name="tts_threads_auto">TTS スレッド：自動（%1$d）</string>
+  <string name="tts_threads_count">TTS スレッド：%1$d</string>
+  <string name="tts_threads_help">0 = 自動：性能コアの半分（1〜3）。この端末では %1$d です。Kokoro はあと数コア、またはテキストモデルと同じコア数で改善します。極限まで使いたい場合はスライダーを上げてください。</string>
+  <string name="tts_live_speak_title">入力しながら話す</string>
+  <string name="tts_live_speak_desc">最初の文が完成した時点で話し始めます。音声とモデルはプロセッサを共有するため、入力がやや遅くなることがあります。</string>
+  <string name="tts_auto_read_title">各回答を自動で読み上げる</string>
+  <string name="tts_auto_read_desc">各メッセージのスピーカーボタンを押すこともできます。</string>
+  <string name="tts_playback_other_apps">「入力しながら話す」と「各回答を自動で読み上げる」はキャラクターと自由チャットの設定です。このアプリでは「読み上げ」を押すと読み上げが始まります。</string>
+  <string name="tts_test_voice">音声をテスト</string>
+  <string name="tts_search_voice">名前またはタグで音声を検索</string>
+  <string name="tts_no_saved_voices_studio">保存された音声がありません。音声スタジオで作成してください。</string>
+  <string name="tts_no_voice_match">一致する音声がありません。</string>
+  <string name="tts_in_use">使用中</string>
+  <string name="tts_cd_listen">%1$s を聞く</string>
+  <string name="tts_cd_delete_voice_named">%1$s を削除</string>
+  <string name="tts_delete_voice_title">「%1$s」を削除しますか？</string>
+  <string name="tts_delete_voice_body">この音声を使うキャラクターはデフォルト音声に戻ります。</string>
+  <string name="tts_delete">削除</string>
+  <string name="tts_cancel">キャンセル</string>
+  <string name="tts_all_voices_count">すべて（%1$d）</string>
+  <string name="tts_search_voice_name">名前で音声を検索</string>
+  <string name="tts_voice_number">音声 %1$d</string>
+  <string name="tts_cd_listen_voice">音声 %1$d を聞く</string>
+  <string name="tts_voice_number_lang">音声 %1$d · %2$s</string>
+  <string name="tts_own_voice_supertonic_file">独自音声：Supertonic · %1$s</string>
+  <string name="tts_own_voice_supertonic_builtin">独自音声：Supertonic #%1$d</string>
+  <string name="tts_own_voice_supertonic_builtin_lang">独自音声：Supertonic #%1$d · %2$s</string>
+  <string name="tts_own_voice_mediapipe">独自音声：Pocket MediaPipe · %1$s</string>
+  <string name="tts_own_voice_kokoro_mix">独自音声：Kokoro（ミックス） · %1$s</string>
+  <string name="tts_own_voice">独自音声：%1$s</string>
+  <string name="tts_default_voice_from_settings">テキスト読み上げ設定のデフォルト音声を使用します。</string>
+  <string name="tts_all_languages">すべての言語</string>
+  <string name="tts_model_from_settings_label">テキスト読み上げ設定のもの（%1$s）</string>
+  <string name="tts_model_from_settings_no_model">テキスト読み上げ設定のもの（モデルなし）</string>
+  <string name="tts_character_voice_title">キャラクターの音声</string>
+  <string name="tts_voice_language">音声の言語</string>
+  <string name="tts_no_models_language">この言語の音声を持つモデルがありません。「すべての言語」を試すか、テキスト読み上げ設定で別のモデルをダウンロードしてください。</string>
+  <string name="tts_voices">音声</string>
+  <string name="tts_no_active_model">有効な音声モデルがありません。テキスト読み上げ設定で選ぶか、モデルをダウンロードしてください。</string>
+  <string name="tts_no_pocket_voices_language">この言語タグの付いた音声がありません。音声ライブラリでタグを付けるか、「すべての言語」を選んでください。</string>
+  <string name="tts_model_no_voices_language">このモデルにはこの言語の音声がありません。「すべての言語」を試してください。</string>
+  <string name="tts_done">完了</string>
+  <string name="tts_character_this_voice">このキャラクターの音声</string>
+  <string name="tts_voice_model_line_saved">%1$s · モデル：%2$s</string>
+  <string name="tts_voice_model_line_global">%1$s · グローバルモデル</string>
+  <string name="tts_bound_model_missing">割り当てられた音声モデルはもうインストールされていません。テキスト読み上げ設定のモデルが使われます。</string>
+  <string name="tts_voice_model_mismatch">この音声は %1$s のもので、割り当てられたモデルは %2$s です。対応する音声を選ぶまでデフォルト音声が使われます。</string>
+  <string name="tts_choose_voice">音声を選択</string>
+  <string name="tts_remove">削除</string>
+  <string name="tts_test_phrase_default">こんにちは、これが私の声です。どう聞こえますか？</string>
+  <string name="tts_invalid_wav">そのファイルは読み取り可能な WAV ではありません（16/24/32 ビット PCM）。</string>
+  <string name="tts_record_failed">録音できませんでした（マイクが使用中？）。</string>
+  <string name="tts_recorded_voice_name">録音した音声</string>
+  <string name="tts_mic_permission_needed">マイクの権限がないと録音できません。</string>
+  <string name="tts_voices_dialog_hint">.wav をアップロードするか、1 人の声を約 5〜12 秒、背景雑音なしで録音してください。</string>
+  <string name="tts_upload_wav">.wav をアップロード</string>
+  <string name="tts_record_stop_timer">停止（%1$s）</string>
+  <string name="tts_record">録音</string>
+  <string name="tts_new_voice_line">新しい音声 · %1$s</string>
+  <string name="tts_stop">停止</string>
+  <string name="tts_listen_sample">サンプルを聞く</string>
+  <string name="tts_name">名前</string>
+  <string name="tts_voice_language_single">音声の言語</string>
+  <string name="tts_no_language">言語なし</string>
+  <string name="tts_custom_tag">独自タグ</string>
+  <string name="tts_add">追加</string>
+  <string name="tts_clean_voice_title">保存時に音声をクリーニング</string>
+  <string name="tts_clean_voice_desc">DC・低域・ヒスを取り除き、ノイズを減らし、最大 12 秒の最良区間を選び、音量を揃えて 24 kHz モノラル WAV に変換します。サンプルをそのままクローンする Pocket TTS に推奨です。</string>
+  <string name="tts_save_voice_failed">音声を保存できませんでした。</string>
+  <string name="tts_save_voice">音声を保存</string>
+  <string name="tts_discard">破棄</string>
+  <string name="tts_my_voices_count">マイ音声（%1$d）</string>
+  <string name="tts_test_text_label">テストテキスト（話すマイクボタン）</string>
+  <string name="tts_search_voice_tag">名前またはタグで検索</string>
+  <string name="tts_no_saved_voices_yet">まだ保存された音声がありません。</string>
+  <string name="tts_model_or_library_missing">モデルまたは音声ライブラリがありません（ロールプレイ &gt; 音声）。</string>
+  <string name="tts_cd_test_voice">テストテキストで試す</string>
+  <string name="tts_cd_delete_voice">音声を削除</string>
+  <string name="tts_use_voice">「%1$s」を使用</string>
+  <string name="rpmain_characters_title">キャラクター</string>
+  <string name="rpmain_menu">メニュー</string>
+  <string name="rpmain_back">戻る</string>
+  <string name="rpmain_create">作成</string>
+  <string name="rpmain_import">インポート</string>
+  <string name="rpmain_no_characters_title">まだキャラクターがいません</string>
+  <string name="rpmain_no_characters_body">インポートボタンで SillyTavern または Layla のカード（.json または .png）をインポートするか、「作成」をタップして作成してください。</string>
+  <string name="rpmain_delete_character_title">%1$s を削除しますか？</string>
+  <string name="rpmain_delete_character_body">このキャラクターとの既存のチャットは保持されます。</string>
+  <string name="rpmain_delete">削除</string>
+  <string name="rpmain_cancel">キャンセル</string>
+  <string name="rpmain_chat_as">チャットするキャラクター</string>
+  <string name="rpmain_no_persona">ペルソナなし（「ユーザー」を使用）</string>
+  <string name="rpmain_change">変更</string>
+  <string name="rpmain_no_description">説明なし</string>
+  <string name="rpmain_need_model">まずチャット用のモデルを追加してください</string>
+  <string name="rpmain_memory">メモリ</string>
+  <string name="rpmain_edit">編集</string>
+  <string name="rpmain_share">共有</string>
+  <string name="rpmain_cannot_read_image">その画像を読み込めませんでした。</string>
+  <string name="rpmain_create_character">キャラクターを作成</string>
+  <string name="rpmain_edit_character">キャラクターを編集</string>
+  <string name="rpmain_tab_main">基本情報</string>
+  <string name="rpmain_tab_appearance">外見</string>
+  <string name="rpmain_tab_world">世界</string>
+  <string name="rpmain_tab_advanced">詳細設定</string>
+  <string name="rpmain_field_name">名前</string>
+  <string name="rpmain_name_required">名前は必須です</string>
+  <string name="rpmain_field_description">説明</string>
+  <string name="rpmain_field_personality">性格</string>
+  <string name="rpmain_field_scenario">シナリオ</string>
+  <string name="rpmain_field_tags">タグ（カンマ区切り）</string>
+  <string name="rpmain_greetings_hint">挨拶。チャット開始時は最初のものが使われ、追加するとランダムに選ばれます。</string>
+  <string name="rpmain_field_first_greeting">最初の挨拶</string>
+  <string name="rpmain_alt_greeting">代替挨拶 %1$d</string>
+  <string name="rpmain_remove_greeting">挨拶を削除</string>
+  <string name="rpmain_add">追加</string>
+  <string name="rpmain_macros_hint">{{char}} と {{user}} をどのフィールドでも使えます。</string>
+  <string name="rpmain_lore_hint">会話にキーワードが含まれたときだけプロンプトに追加される世界情報です。「常に有効」にすると毎ターン追加されます。</string>
+  <string name="rpmain_lore_max_label">1 メッセージあたりのロアブック項目の最大数（0-20）</string>
+  <string name="rpmain_lore_title_label">タイトル（任意）</string>
+  <string name="rpmain_remove_entry">項目を削除</string>
+  <string name="rpmain_lore_keys_label">キーワード（カンマ区切り）</string>
+  <string name="rpmain_lore_content">内容</string>
+  <string name="rpmain_lore_active">有効</string>
+  <string name="rpmain_lore_always_active">常に有効</string>
+  <string name="rpmain_add_entry">項目を追加</string>
+  <string name="rpmain_engine_saved_title">キャラクターの保存済みエンジン</string>
+  <string name="rpmain_engine_saved_hint">チャットを開くときにモデル、視覚、ペルソナ、サンプリング、性能設定を適用します。下のモデルより優先されます。</string>
+  <string name="rpmain_engine_default_option">推論設定のもの</string>
+  <string name="rpmain_character_model_title">このキャラクターのモデル</string>
+  <string name="rpmain_character_model_hint">選ばない場合は推論設定のモデルが使われます。</string>
+  <string name="rpmain_default_inference_with_model">推論設定のデフォルト（%1$s）</string>
+  <string name="rpmain_default_inference">推論設定のデフォルト</string>
+  <string name="rpmain_model_unavailable">%1$s（利用不可）</string>
+  <string name="rpmain_field_example_dialogue">会話例（区切りに &lt;START&gt; を使用）</string>
+  <string name="rpmain_field_system_prompt">システム指示（空ならデフォルト）</string>
+  <string name="rpmain_field_post_history">履歴後の指示</string>
+  <string name="rpmain_field_creator_notes">作成者のメモ</string>
+  <string name="rpmain_field_creator">作成者</string>
+  <string name="rpmain_save">保存</string>
+  <string name="rpmain_chat_background">チャット背景</string>
+  <string name="rpmain_chat_background_hint">メッセージの後ろに表示されます。色の背景はゆっくり動き、画像は固定で薄く表示されます。</string>
+  <string name="rpmain_none">なし</string>
+  <string name="rpmain_custom_image">独自画像</string>
+  <string name="rpmain_choose_image">画像を選択</string>
+  <string name="rpmain_image_ready">画像の準備完了</string>
+  <string name="rpmain_no_custom_image">独自画像なし</string>
+  <string name="rpmain_expression">表情</string>
+  <string name="rpmain_expression_hint">今後使うために保存されます。現在、キャラクターは表情を自動では受け取りません。</string>
+  <string name="rpmain_clear_logs_title">保存済みログを削除</string>
+  <string name="rpmain_clear_logs_body">保存済みのログセッション、診断モードの直近の生成、最後の異常終了が削除されます。チャット、キャラクター、モデル、設定には触れません。新しいテストがクリーンな状態で始まります。</string>
+  <string name="rpmain_logs_cleared">ログを削除しました。次のテストはクリーンな状態で始まります。</string>
+  <string name="rpmain_logs_clear_failed">削除できませんでした：%1$s</string>
+  <string name="rpmain_settings_title">設定</string>
+  <string name="rpmain_settings_subtitle">環境設定、バックアップ、サポート</string>
+  <string name="rpmain_inference_settings">推論設定</string>
+  <string name="rpmain_inference_settings_subtitle">モデル、視覚、ペルソナ、保存済みエンジン</string>
+  <string name="rpmain_tts_settings">テキスト読み上げ設定</string>
+  <string name="rpmain_tts_settings_subtitle">音声モデル（Pocket TTS、Kokoro）、音声、自動読み上げ</string>
+  <string name="rpmain_appearance">外観</string>
+  <string name="rpmain_appearance_subtitle">ライト/ダークテーマとカラーパレット（Material You または Nexo パレット）</string>
+  <string name="rpmain_sampler">サンプリング</string>
+  <string name="rpmain_sampler_subtitle">温度、Top-P、Top-K、Min-P、XTC、DRY と保存済み設定</string>
+  <string name="rpmain_engine_perf">エンジン性能</string>
+  <string name="rpmain_engine_perf_subtitle">スレッド、バッチ、フラッシュアテンション、視覚</string>
+  <string name="rpmain_support_section">サポートとデータ</string>
+  <string name="rpmain_backup_title">バックアップ</string>
+  <string name="rpmain_backup_subtitle">キャラクター、メモリ、ペルソナ、保存済み設定、シーンを .zip に（チャットなし）</string>
+  <string name="rpmain_backup_chooser_title">バックアップを保存</string>
+  <string name="rpmain_backup_failed">バックアップを作成できませんでした：%1$s</string>
+  <string name="rpmain_restore_title">バックアップを復元</string>
+  <string name="rpmain_restore_subtitle">.zip から復元するものを選ぶ（変更を失わずに統合）か、.json/.png カードをインポート</string>
+  <string name="rpmain_export_logs_title">ログをエクスポート</string>
+  <string name="rpmain_export_logs_subtitle">エラー報告用：直近のセッションのログ、端末、最後の終了、診断モード</string>
+  <string name="rpmain_clear_logs_subtitle">チャットやモデルを消さずにログセッションと前回の診断を整理（クリーンなテスト用）</string>
+  <string name="rpmain_diag_mode_title">診断モード</string>
+  <string name="rpmain_diag_mode_subtitle">正確な指示、未加工の応答、トークン/秒、各応答が止まった理由をログに保存します（直近 30 件）。チャット内容を含むため、共有前に内容を確認してください。</string>
+  <string name="rpmain_allow_screenshots">スクリーンショットを許可</string>
+  <string name="rpmain_allow_screenshots_subtitle">スクリーンショットや録画にアプリを表示させます。プライバシーのため既定では無効です。</string>
+  <string name="misc1_add_character_hint">シーンに命を吹き込むキャラクターを少なくとも 1 人追加してください</string>
+  <string name="misc1_add_to_downloads">ダウンロードに追加</string>
+  <string name="misc1_allowlist_load_failed">モデル一覧を読み込めませんでした</string>
+  <string name="misc1_allowlist_unexpected_error">モデル一覧の読み込み中に予期しないエラーが発生しました</string>
+  <string name="misc1_api_docs">API ドキュメント</string>
+  <string name="misc1_cancel">キャンセル</string>
+  <string name="misc1_cap_audio">音声</string>
+  <string name="misc1_cap_audio_hint">ボイスメッセージや音声を聞けることがあります。</string>
+  <string name="misc1_cap_image">画像</string>
+  <string name="misc1_cap_image_hint">チャットに添付した写真を読むことができます。</string>
+  <string name="misc1_cap_thinking">思考</string>
+  <string name="misc1_cap_thinking_hint">回答する前に推論を表示します。</string>
+  <string name="misc1_change_characters">キャラクターを変更</string>
+  <string name="misc1_changes_saved">変更を保存しました</string>
+  <string name="misc1_choose_characters">ライブラリからキャラクターを選択</string>
+  <string name="misc1_choose_example">例を選択</string>
+  <string name="misc1_clean_residues_button">残留ファイルを整理（%1$s）</string>
+  <string name="misc1_clean_residues_title">残留ファイルを整理</string>
+  <string name="misc1_close">閉じる</string>
+  <string name="misc1_context_above_rec">推奨値より大きいとメモリ不足で終了することがあります。終了する場合は下げてください。</string>
+  <string name="misc1_context_clamped">%1$d で保存されます：最小 512、最大 32768。</string>
+  <string name="misc1_context_high">高い：RAM をかなり消費し、遅くなりがちです。</string>
+  <string name="misc1_context_max">最大値：小さなモデルでのみ意味があります。非常に遅くなるか終了することがあります。</string>
+  <string name="misc1_context_recommended">この端末に推奨（%1$d GB）：%2$d</string>
+  <string name="misc1_context_too_low">非常に少ない：数メッセージ前の出来事をキャラクターがすぐ忘れます。</string>
+  <string name="misc1_context_tradeoff">コンテキストが多い = RAM 消費増・低速化。少ない = 履歴減・記憶悪化。</string>
+  <string name="misc1_create_scenario">シナリオを作成</string>
+  <string name="misc1_create_scenario_sub">独自の世界、キャスト、プロットを作成</string>
+  <string name="misc1_delete">削除</string>
+  <string name="misc1_delete_projector">プロジェクターを削除</string>
+  <string name="misc1_delete_projector_confirm">「%1$s」を削除しますか？容量が解放され、有効なものだった場合は別のものを選ぶかインポートするまでエンジンに視覚がなくなります。</string>
+  <string name="misc1_delete_scene_body">このシーンで既に作成されたチャットは保持されます。</string>
+  <string name="misc1_delete_scene_title">「%1$s」を削除しますか？</string>
+  <string name="misc1_dismiss">破棄</string>
+  <string name="misc1_done">完了</string>
+  <string name="misc1_download">ダウンロード</string>
+  <string name="misc1_edit">編集</string>
+  <string name="misc1_edit_model_desc">モデルが実際にできることだけを選択してください。有効な機能はチャットやアプリにオプションを追加します。</string>
+  <string name="misc1_edit_model_title">%1$s を編集</string>
+  <string name="misc1_edit_roleplay_title">ロールプレイを編集</string>
+  <string name="misc1_editor_language">言語</string>
+  <string name="misc1_editor_style">スタイル</string>
+  <string name="misc1_editor_tone">トーン</string>
+  <string name="misc1_engine">エンジン</string>
+  <string name="misc1_engine_gguf">このモデルは GGUF なので、常に CPU 上の llama.cpp で実行されます。</string>
+  <string name="misc1_engine_npu_warning">実験的：NPU 搭載ハードウェアが必要で、この端末では失敗する可能性があります。</string>
+  <string name="misc1_engine_only">%1$s のみ対応。</string>
+  <string name="misc1_example_code">サンプルコード</string>
+  <string name="misc1_files">ファイル</string>
+  <string name="misc1_group_turns_help">「モデルが自分のメッセージに応答」が有効な場合：0 = 主人公だけが応答。1〜3 = その後、新しいメッセージで他のキャラクターが自発的に反応し、その上限まで連鎖します。</string>
+  <string name="misc1_group_turns_label">自分のメッセージ後のグループターン数</string>
+  <string name="misc1_hf_empty_repo">このリポジトリには .gguf や .litertlm ファイルがありません。</string>
+  <string name="misc1_hf_help">「ダウンロード」はリンクをダウンロードに追加してすぐ開始します。「ダウンロードに追加」は保存だけします。どちらも進行状況はこことダウンロードで表示され、画面を切り替えても続きます。</string>
+  <string name="misc1_hf_no_results">「%1$s」の結果なし。</string>
+  <string name="misc1_hf_open_failed">%1$s を開けませんでした：%2$s</string>
+  <string name="misc1_hf_ram_note">この端末の RAM は %1$s です。余裕を持って収まるモデルに印が付きます。「mmproj」は視覚用です。</string>
+  <string name="misc1_hf_search_failed">検索できませんでした：%1$s</string>
+  <string name="misc1_hf_search_placeholder">例：qwen 3b、または ユーザー/リポジトリ</string>
+  <string name="misc1_hf_split_warning">このモデルは複数ファイルに分割されており、まだこの形式ではダウンロードできません。単一ファイルのバージョンを探してください。</string>
+  <string name="misc1_hf_subtitle">.gguf モデルを検索するかリンクを貼り付け</string>
+  <string name="misc1_import">インポート</string>
+  <string name="misc1_import_error">インポートエラー</string>
+  <string name="misc1_import_mmproj">プロジェクター（mmproj）をインポート</string>
+  <string name="misc1_import_mmproj_in_progress">プロジェクターをインポート中…</string>
+  <string name="misc1_import_mmproj_subtitle">GGUF モデルに視覚を与える .gguf ファイル</string>
+  <string name="misc1_import_model">モデルをインポート</string>
+  <string name="misc1_import_model_note">エンジンは自動選択されます：GGUF は CPU 上の llama.cpp を使用し、LiteRT は CPU で起動し「編集」で GPU に変更できます。</string>
+  <string name="misc1_import_model_subtitle">端末内の .gguf、.litertlm、.task ファイル</string>
+  <string name="misc1_kind_split">複数ファイルに分割</string>
+  <string name="misc1_kind_vision">視覚</string>
+  <string name="misc1_max_context">最大コンテキスト</string>
+  <string name="misc1_mmproj_deleted">プロジェクター「%1$s」を削除しました</string>
+  <string name="misc1_mmproj_empty">まだプロジェクターがありません。+ を押して .gguf（mmproj）ファイルをインポートしてください。</string>
+  <string name="misc1_mmproj_import_failed">インポートできませんでした：.gguf（mmproj）ファイルである必要があります</string>
+  <string name="misc1_mmproj_import_warning">警告：「%1$s」の名前に「mmproj」がありません。プロジェクターか確認してください。GGUF 用に選択されました。</string>
+  <string name="misc1_mmproj_imported">プロジェクター「%1$s」をインポートして選択しました。</string>
+  <string name="misc1_mmproj_in_use_size">%1$s · 使用中</string>
+  <string name="misc1_mmproj_section">視覚プロジェクター（mmproj）</string>
+  <string name="misc1_model_imported_ok">モデルを正常にインポートしました</string>
+  <string name="misc1_model_replies_subtitle">オン：送信時に 1 人のキャラクターだけが応答します（指名したキャラクター、またはおしゃべり度に応じて 1 人）。オフ：コンテキスト提供のみで、選んだ人が話します（ランダムまたは空送信）。</string>
+  <string name="misc1_model_replies_title">モデルが自分のメッセージに応答</string>
+  <string name="misc1_models_title">モデル</string>
+  <string name="misc1_mute_character">%1$s をミュート</string>
+  <string name="misc1_narrator_subtitle">AI は環境、出来事、行動をナレーションすることもできます</string>
+  <string name="misc1_narrator_title">ナレーターを含める</string>
+  <string name="misc1_new_roleplay_title">新しいロールプレイ</string>
+  <string name="misc1_no_characters">キャラクターなし</string>
+  <string name="misc1_no_characters_yet">まだキャラクターがいません。「キャラクター」で作成またはインポートしてください。</string>
+  <string name="misc1_no_connection">オフライン</string>
+  <string name="misc1_no_description">説明なし</string>
+  <string name="misc1_ooc_help">チャットで (( … )) と書くと、シーンを続けずにモデルとキャラクター外（OOC）で話せます。</string>
+  <string name="misc1_participants_count">参加者（%1$d）</string>
+  <string name="misc1_percent">%1$d %%</string>
+  <string name="misc1_persona_inactive">ペルソナはありますが、有効なものがありません。「キャラクター → ペルソナ」で有効にしてください。</string>
+  <string name="misc1_persona_none">ペルソナがありません。自分として書くには「キャラクター → ペルソナ」で作成してください。</string>
+  <string name="misc1_persona_off">オフ：あなたのペルソナは言及されず、キャラクターまたはナレーターとして書きます</string>
+  <string name="misc1_persona_title">自分のペルソナを使う</string>
+  <string name="misc1_progress_of">%2$s 中 %1$s</string>
+  <string name="misc1_promo_desc">Gemma 4 は最先端の知性をスマートフォンとローカルデバイスに届けます。</string>
+  <string name="misc1_promo_title">Gemma 4：提供開始</string>
+  <string name="misc1_prompt_input_placeholder">内容を入力</string>
+  <string name="misc1_prompt_preview">プロンプトのプレビュー</string>
+  <string name="misc1_read_more">続きを読む</string>
+  <string name="misc1_residue_line">• %1$s：%2$d 個のファイル、%3$s</string>
+  <string name="misc1_residue_orphan_mmproj">モデルのない視覚プロジェクター</string>
+  <string name="misc1_residue_orphan_model">一覧にないモデル</string>
+  <string name="misc1_residue_partial">中断されたダウンロード</string>
+  <string name="misc1_residues_card_body">中断されたダウンロード、一覧にないモデル、モデルのない視覚プロジェクターが %1$s 残っています。整理してもインストール済みのモデル、チャット、キャラクターは削除されません。</string>
+  <string name="misc1_residues_clean_button">整理（%1$s）</string>
+  <string name="misc1_residues_dialog_intro">どのモデルも使っていない次のファイルだけが削除されます：</string>
+  <string name="misc1_residues_freed">%1$s を解放しました</string>
+  <string name="misc1_residues_kept">インストール済みのモデル、チャット、キャラクター、設定には触れません。</string>
+  <string name="misc1_residues_title">未使用ファイル</string>
+  <string name="misc1_response_placeholder">応答がここに表示されます</string>
+  <string name="misc1_roleplay_editor_subtitle">キャラクターが住むシーンを作成</string>
+  <string name="misc1_roleplay_name_label">ロールプレイ名</string>
+  <string name="misc1_roleplay_name_placeholder">例：Eldermoor の最後のランタン</string>
+  <string name="misc1_save">保存</string>
+  <string name="misc1_scenarios_all_count">すべてのシナリオ（%1$d）</string>
+  <string name="misc1_scenarios_empty">まだシナリオがありません。作成して、ライブラリのどのキャラクターが参加するか選んでください。</string>
+  <string name="misc1_scenarios_search">シナリオ、タグを検索…</string>
+  <string name="misc1_scenarios_subtitle">1 つのシーンに複数キャラクター：あなたが 1 人を操作し、AI が残りを担当</string>
+  <string name="misc1_scenarios_title">ロールプレイシナリオ</string>
+  <string name="misc1_scene_default_name">シーン</string>
+  <string name="misc1_scene_default_title">シーン</string>
+  <string name="misc1_scene_language_help">自動はあなたとシーンの言語に従います。固定すると、カードが別の言語でもナレーションとセリフをその言語で強制します。</string>
+  <string name="misc1_scene_language_label">シーンの言語</string>
+  <string name="misc1_scene_no_chars">このシーンにはキャラクターがいません。少なくとも 1 人追加してください。</string>
+  <string name="misc1_scene_open_failed">シーンを開けませんでした：%1$s</string>
+  <string name="misc1_scene_options_label">シーンオプション</string>
+  <string name="misc1_scene_prompt_help">各会話の開始時に AI に表示されます。</string>
+  <string name="misc1_scene_prompt_label">シナリオのプロンプト</string>
+  <string name="misc1_scene_prompt_placeholder">シーンを定義してください。どこにいる？何が起きたばかり？雰囲気は？</string>
+  <string name="misc1_sd_cfg_label">CFG スケール</string>
+  <string name="misc1_sd_model_info">インポート済み SD GGUF モデル</string>
+  <string name="misc1_sd_steps_label">ステップ数</string>
+  <string name="misc1_search">検索</string>
+  <string name="misc1_select_characters_title">キャラクターを選択</string>
+  <string name="misc1_select_format">%1$s：%2$s</string>
+  <string name="misc1_summary_concise">簡潔な要約（約 50 語）</string>
+  <string name="misc1_summary_headline">見出しまたはタイトル</string>
+  <string name="misc1_summary_key_points">重要ポイント（3-5）</string>
+  <string name="misc1_summary_one_sentence">一文の要約</string>
+  <string name="misc1_summary_short_paragraph">短い段落（1-2 文）</string>
+  <string name="misc1_tab_catalog">カタログ</string>
+  <string name="misc1_tab_my_models">マイモデル（%1$d）</string>
+  <string name="misc1_tags_help">タグをタップして追加または削除；新しいタグも入力できます。</string>
+  <string name="misc1_tags_label">タグ</string>
+  <string name="misc1_tags_placeholder">ファンタジー、ロマンス、SF</string>
+  <string name="misc1_talkativeness_help">「話す」は「ランダム」を押したときに誰が選ばれるかを決めます。0 % = チップで強制したときだけ話します。</string>
+  <string name="misc1_talkativeness_label">話す</string>
+  <string name="misc1_task_description">端末上の大規模言語モデルを使った単一ターンのユースケース</string>
+  <string name="misc1_task_label">プロンプトラボ</string>
+  <string name="misc1_task_short_description">単一ターンのユースケース</string>
+  <string name="misc1_template_code">コードスニペット</string>
+  <string name="misc1_template_free_form">自由記述</string>
+  <string name="misc1_template_rewrite_tone">トーンを変えて書き直す</string>
+  <string name="misc1_template_summarize">テキストを要約</string>
+  <string name="misc1_tokens_label">トークン (512–32768)</string>
+  <string name="misc1_tokens_value">%1$d トークン</string>
+  <string name="misc1_tone_casual">カジュアル</string>
+  <string name="misc1_tone_concise">簡潔</string>
+  <string name="misc1_tone_enthusiastic">熱意</string>
+  <string name="misc1_tone_formal">フォーマル</string>
+  <string name="misc1_tone_friendly">フレンドリー</string>
+  <string name="misc1_tone_polite">丁寧</string>
+  <string name="misc1_try">試す</string>
+  <string name="misc1_understood">了解</string>
+  <string name="misc1_unknown_error">不明なエラー</string>
+  <string name="misc1_unmute_character">%1$s のミュートを解除</string>
+  <string name="misc1_unnamed_scene">名前のないシーン</string>
+  <string name="misc1_unsupported_file_body">対応しているのは .task、.litertlm、.gguf ファイルのみです。</string>
+  <string name="misc1_unsupported_file_title">未対応のファイル形式</string>
+  <string name="misc1_unsupported_web_body">このモデルはウェブ専用のようで、アプリでは対応していません。</string>
+  <string name="misc1_unsupported_web_title">未対応のモデル形式</string>
+  <string name="misc1_use_vision_too">ビジョンでも使う</string>
+  <string name="misc1_vision_engine">画像エンジン（ビジョン）</string>
+  <string name="misc1_vision_engine_help">写真を「読む」エンコーダです。ビジョンが失敗したり、画像を添付するとモデルが落ちたりする場合は CPU をお試しください。チャットまたはビジョンを開き直すと反映されます。</string>
+  <string name="misc1_weight_percent"> (%1$d %%)</string>
+  <string name="app_apps_bench_desc">モデルの速度を計測</string>
+  <string name="app_apps_bench_name">ベンチマーク</string>
+  <string name="app_apps_chat_desc">モデルと直接会話</string>
+  <string name="app_apps_chat_name">フリーチャット</string>
+  <string name="app_apps_history_desc">過去の会話</string>
+  <string name="app_apps_history_name">履歴</string>
+  <string name="app_apps_imagegen_desc">スマートフォンで画像を生成</string>
+  <string name="app_apps_imagegen_name">画像生成</string>
+  <string name="app_apps_models_desc">おすすめカタログ、ダウンロード、インポート、削除</string>
+  <string name="app_apps_models_name">モデル</string>
+  <string name="app_apps_personajes_desc">音声・ビジョン・記憶で 1 対 1 の会話</string>
+  <string name="app_apps_personajes_name">キャラクター</string>
+  <string name="app_apps_promptlab_desc">1 回限りのプロンプトを試す</string>
+  <string name="app_apps_promptlab_name">プロンプトラボ</string>
+  <string name="app_apps_scenarios_desc">複数キャラクターのシーン：1 人をあなたが操作</string>
+  <string name="app_apps_scenarios_name">ロールプレイ</string>
+  <string name="app_apps_search">アプリを検索</string>
+  <string name="app_apps_store_desc">Chub やその他のソースからカードをダウンロード（NSFW は任意）</string>
+  <string name="app_apps_store_name">キャラクターストア</string>
+  <string name="app_apps_stt_desc">リアルタイム音声入力、音声ファイル、音声モデル（Whisper と Kroko）</string>
+  <string name="app_apps_stt_name">音声認識</string>
+  <string name="app_apps_subtitle">各アプリは単独で使え、ロールプレイがすべてを統合します</string>
+  <string name="app_apps_title">アプリ</string>
+  <string name="app_apps_tts_desc">Pocket TTS と Kokoro を個別に：書いて聴く</string>
+  <string name="app_apps_tts_name">テキスト読み上げ</string>
+  <string name="app_apps_vision_desc">画像を説明し、質問する</string>
+  <string name="app_apps_vision_name">ビジョン</string>
+  <string name="app_apps_voice_studio_desc">ボイススタジオ：録音、編集、エフェクト、A/B/C/D、テイク、ライブラリ（音声のみ）</string>
+  <string name="app_apps_voice_studio_name">ボイススタジオ</string>
+  <string name="app_asr_dialog_cancel">キャンセル</string>
+  <string name="app_asr_dialog_close">閉じる</string>
+  <string name="app_asr_dialog_download">ダウンロード</string>
+  <string name="app_asr_dialog_downloading_file">%1$s をダウンロード中…</string>
+  <string name="app_asr_dialog_failed">失敗しました：%1$s。再試行して再開してください。</string>
+  <string name="app_asr_dialog_installed">インストール済み</string>
+  <string name="app_asr_dialog_intro">完全ローカル認識：音声はスマートフォンから出ず、オフラインでも動作します。ダウンロードは 1 回だけです。</string>
+  <string name="app_asr_dialog_title">音声入力モデルをダウンロード</string>
+  <string name="app_asr_settings_cancel">キャンセル</string>
+  <string name="app_asr_settings_delete">削除</string>
+  <string name="app_asr_settings_delete_message">「%1$s」(%2$d MB) を削除しますか？再ダウンロードできます。</string>
+  <string name="app_asr_settings_delete_title">音声入力モデルを削除</string>
+  <string name="app_asr_settings_download_model">Kroko/Parakeet モデルをダウンロード</string>
+  <string name="app_asr_settings_incomplete">不完全、不足：%1$s</string>
+  <string name="app_asr_settings_intro_missing_lib">アプリに sherpa-onnx ライブラリがありません：.aar を Android/src/app/libs/ にコピーして再ビルドしてください。</string>
+  <string name="app_asr_settings_intro_ok">話すとテキストがチャットに表示されます。話し終えるとターンが送信されます。オフラインでも動作します。</string>
+  <string name="app_asr_settings_kind_offline">ターンごと (Parakeet)</string>
+  <string name="app_asr_settings_kind_streaming_no_vad">リアルタイム · 音声検出なし</string>
+  <string name="app_asr_settings_kind_streaming_vad">リアルタイム · 音声検出あり</string>
+  <string name="app_asr_settings_models_title">Kroko と Parakeet モデル (sherpa-onnx)</string>
+  <string name="app_asr_settings_no_models">音声入力モデルがインストールされていません。</string>
+  <string name="app_asr_settings_no_models_whisper">Kroko/Parakeet モデルがありません。Whisper が使われます。</string>
+  <string name="app_asr_settings_use_local_toggle">チャットでローカル音声入力を使う</string>
+  <string name="app_asr_settings_whisper_ready_note">Whisper がインストールされています：Kroko/Parakeet がなくてもローカル音声入力が使えます。</string>
+  <string name="app_bench_accel_auto">自動</string>
+  <string name="app_bench_accelerator_heading">アクセラレータ (LiteRT)</string>
+  <string name="app_bench_applied_note">チャットに適用しました：%1$s（コンテキストは変わりません）。</string>
+  <string name="app_bench_apply_best">最適な設定をチャットに適用</string>
+  <string name="app_bench_auto_apply_hint">使うにはモデルで「最適な設定をチャットに適用」を押してください。</string>
+  <string name="app_bench_auto_best_line">%1$s の最適：%2$s\n</string>
+  <string name="app_bench_auto_desc">自動最適化はスレッド、読み込みスレッド、nBatch、フラッシュアテンション、KV を段階的に試し（モデルあたり最大 %1$d テスト、約 15～20 分）、各段階の勝者を固定します。ウォームアップ付き 1 パス、最大 64 トークンを使用します。スマートフォンは接続したままにしてください。</string>
+  <string name="app_bench_auto_note">自動は各モデルのデフォルトを使用します。</string>
+  <string name="app_bench_auto_optimize">自動最適化</string>
+  <string name="app_bench_auto_progress">%1$s を自動最適化中 · ステージ %2$d/5 (%3$s) · テスト %4$d</string>
+  <string name="app_bench_cancel">キャンセル</string>
+  <string name="app_bench_choose_models">モデルを選択</string>
+  <string name="app_bench_choose_winner_hint">モデル → 編集 → エンジンで勝者を選んでください。</string>
+  <string name="app_bench_clear">消去</string>
+  <string name="app_bench_compare_engines">エンジンを比較</string>
+  <string name="app_bench_compare_note">各 LiteRT モデルを全エンジン (CPU、GPU…) で計測し、ここでどれが最適かを確認します。</string>
+  <string name="app_bench_config_row_detail">生成 %1$s t/s · 読み込み %2$s t/s · RAM %3$s GB</string>
+  <string name="app_bench_decode_label">デコードトークン（生成）</string>
+  <string name="app_bench_engine_note">GGUF と LiteRT の数値は各エンジンが独自に計測します：必ず同じエンジン内で比較してください。</string>
+  <string name="app_bench_engine_row_detail">%1$s · 生成 %2$s t/s · 読み込み %3$s t/s · RAM %4$s GB</string>
+  <string name="app_bench_flash_auto">自動</string>
+  <string name="app_bench_flash_heading">フラッシュアテンション</string>
+  <string name="app_bench_flash_off">オフ</string>
+  <string name="app_bench_flash_on">オン</string>
+  <string name="app_bench_gguf_accel_note">GGUF は常に CPU で動作します：アクセラレータはチェックした LiteRT のみに影響します。</string>
+  <string name="app_bench_gguf_compare_note">GGUF は常に CPU で動作します：比較はチェックした LiteRT のみに影響します。</string>
+  <string name="app_bench_gguf_settings_desc">チャットの設定とは独立しています：チャットの設定を変えずにここで試せます。</string>
+  <string name="app_bench_gguf_settings_title">GGUF エンジン設定（ベンチマークのみ）</string>
+  <string name="app_bench_hide_prompt">プロンプトを隠す</string>
+  <string name="app_bench_how_to_measure">測定方法</string>
+  <string name="app_bench_keep_awake">スマートフォンを接続し、アプリを開いたままにしてください：計測中は画面が消えません。</string>
+  <string name="app_bench_kv_type">KV タイプ</string>
+  <string name="app_bench_measured_engines">計測済みエンジン（スコア順）：</string>
+  <string name="app_bench_metric_generation">生成 t/s</string>
+  <string name="app_bench_metric_reading">読み込み t/s</string>
+  <string name="app_bench_metrics_detail">%1$s%2$s · 初回トークン %3$s s · プロンプト %4$s%5$d tok · %6$d tok 生成 · RAM %7$s GB · 読み込み %8$s s · %9$d パス · 合計 %10$s s</string>
+  <string name="app_bench_no_mmap">mmap なし</string>
+  <string name="app_bench_no_models">ダウンロード済みまたはインポート済みのモデルがありません。モデルマネージャーでインポートしてください。</string>
+  <string name="app_bench_not_measured"> · 未計測</string>
+  <string name="app_bench_prefill_label">プリフィルトークン（プロンプトの読み込み）</string>
+  <string name="app_bench_progress_tag"> (%1$s)</string>
+  <string name="app_bench_progress_test">テスト %1$d/%2$d：%3$s</string>
+  <string name="app_bench_recommend_best_desc">計測済みの中から生成 (50 %%)、読み込み (20 %%)、メモリ (30 %%) の最良バランス。スコア %1$s/100 · %2$s t/s。</string>
+  <string name="app_bench_recommended_device">あなたの端末におすすめ</string>
+  <string name="app_bench_recommend_guess_desc">RAM に余裕をもって収まる最大のモデルです (%1$d GB、上限 40 %%)。下で計測して確認してください。</string>
+  <string name="app_bench_repack">再パッケージ</string>
+  <string name="app_bench_results">結果</string>
+  <string name="app_bench_run_button">実行 (%1$d)</string>
+  <string name="app_bench_runs_label">パス数（平均を取る）</string>
+  <string name="app_bench_same_config">チェックしたすべてのモデルに同じ設定を使うので、数値を比較できます。</string>
+  <string name="app_bench_show_prompt">プロンプトを表示</string>
+  <string name="app_bench_subtitle">モデルの速度を 1 つずつ計測</string>
+  <string name="app_bench_sweep_flash">フラッシュアテンション</string>
+  <string name="app_bench_sweep_heading">自動スイープ：各値を順番に試す</string>
+  <string name="app_bench_sweep_kv">KV</string>
+  <string name="app_bench_sweep_none">なし</string>
+  <string name="app_bench_sweep_reload_note">各値でモデルを再読み込みします：GGUF モデルあたり %1$d テスト。</string>
+  <string name="app_bench_sweep_threads">スレッド</string>
+  <string name="app_bench_sweep_threads_read">読み込みスレッド</string>
+  <string name="app_bench_sweep_values_label">値（例：64、128、512）</string>
+  <string name="app_bench_sweep_values_support">フラッシュアテンション：0 自動、1 オフ、2 オン · KV：0 f32、1 f16、2 bf16、3 q8_0、6 q4_0 · スレッド：0 = 自動 · コンテキストは 2048 固定（チャット用で速度には影響しません）</string>
+  <string name="app_bench_tested_configs">テスト済み設定（スコア順）：</string>
+  <string name="app_bench_threads_batch_label">読み込みスレッド (0=同じ)</string>
+  <string name="app_bench_threads_label">スレッド (0=自動)</string>
+  <string name="app_bench_title">モデルベンチマーク</string>
+  <string name="app_bench_unmeasured_guess">未計測の推定</string>
+  <string name="app_bench_warmup_label">事前ウォームアップパス（カウント外）</string>
+  <string name="app_bench_working">処理中…</string>
+  <string name="app_store_add">追加</string>
+  <string name="app_store_adult_confirm">18 歳以上、有効にする</string>
+  <string name="app_store_adult_message">作者が NSFW (+18) とマークしたカードが表示されます。第三者のコンテンツで、Nexo による審査はありません。成年者のみ有効にしてください。</string>
+  <string name="app_store_adult_title">成人向けコンテンツ</string>
+  <string name="app_store_already_added_cd">追加済み</string>
+  <string name="app_store_cancel">キャンセル</string>
+  <string name="app_store_go">移動</string>
+  <string name="app_store_import_link_cd">リンクからインポート</string>
+  <string name="app_store_import_link_help">Chub（ユーザー/プロジェクト）、Chub コンテキストブック（キャラクターに追加）、Pygmalion、RisuRealm、AI Character Cards (AICC/作者/カード)、Perchance（実験的）、JannyAI（ボット対策で失敗することがあります）、または .png/.json への直接リンク。</string>
+  <string name="app_store_import_link_title">リンクまたは ID からインポート</string>
+  <string name="app_store_jump_no_total">ページ番号を入力してください。総数は読み込み時に判明します。</string>
+  <string name="app_store_jump_title">ページへ移動</string>
+  <string name="app_store_jump_total">%1$d ページあります。移動したいページを入力してください。</string>
+  <string name="app_store_link_or_id">リンクまたは ID</string>
+  <string name="app_store_lore_dialog_text">%1$d 件の項目。追加先のキャラクターを選んでください（既存の項目は保持されます）。</string>
+  <string name="app_store_lore_dialog_title">コンテキストブック：%1$s</string>
+  <string name="app_store_no_characters">キャラクターはまだありません。</string>
+  <string name="app_store_no_results">結果なし。</string>
+  <string name="app_store_nsfw">+18</string>
+  <string name="app_store_page">ページ</string>
+  <string name="app_store_preview_already_imported">インポート済み</string>
+  <string name="app_store_preview_by_author">@%1$s 作</string>
+  <string name="app_store_preview_creator_notes">作者のメモ</string>
+  <string name="app_store_preview_description">説明</string>
+  <string name="app_store_preview_first_greeting">最初のあいさつ</string>
+  <string name="app_store_preview_greetings_count">あいさつ (%1$d)</string>
+  <string name="app_store_preview_import">インポート</string>
+  <string name="app_store_preview_no_scenario">シナリオは設定されていません。</string>
+  <string name="app_store_preview_personality">性格</string>
+  <string name="app_store_preview_scenario">現在のシナリオ</string>
+  <string name="app_store_random_character_cd">見つからない？ランダムにキャラクターを取得</string>
+  <string name="app_store_random_page_cd">ランダムページ</string>
+  <string name="app_store_search_placeholder">Chub でキャラクターを検索</string>
+  <string name="app_store_subtitle">Chub やその他のソースのカード</string>
+  <string name="app_store_surprise_me">おまかせ</string>
+  <string name="app_store_title">キャラクターストア</string>
+  <string name="app_store_view_card_cd">キャラクターカードを表示</string>
+  <string name="app_stt_audio_chat_tip">チャットは音声セレクターで開きます：マイクから録音するかファイルを選べます。</string>
+  <string name="app_stt_audio_compatible_models">対応モデル (%1$d)</string>
+  <string name="app_stt_audio_download">ダウンロード</string>
+  <string name="app_stt_audio_download_tip">ダウンロード完了後、このタブに戻ってください：モデルが「開く」として表示されます。</string>
+  <string name="app_stt_audio_find_models">音声対応モデルを検索</string>
+  <string name="app_stt_audio_installed_suffix"> · インストール済み</string>
+  <string name="app_stt_audio_intro">音声理解は音声を受け付けられる LiteRT-LM モデル（例：Gemma 4）で音声に関する質問に答えます。一語ずつ文字起こしするのではなく、話されている内容を解釈します。</string>
+  <string name="app_stt_audio_no_model_desc">録音やファイルについて質問するには対応モデルをインストールしてください。数 GB あり、モデル → カタログからダウンロードします。</string>
+  <string name="app_stt_audio_no_model_title">音声対応モデルがインストールされていません</string>
+  <string name="app_stt_audio_open">開く</string>
+  <string name="app_stt_clear">クリア</string>
+  <string name="app_stt_copy">コピー</string>
+  <string name="app_stt_file_download_model">%1$s モデルをダウンロード</string>
+  <string name="app_stt_file_install_to_pick">音声を選ぶにはモデルをインストールしてください</string>
+  <string name="app_stt_file_intro">スマートフォンの .wav、.mp3、.m4a などの音声を選ぶと、%1$s で端末上で文字起こしされます。 </string>
+  <string name="app_stt_file_long_parakeet">長いファイルは 15～20 秒ごとの無音で区切られます。これが Parakeet に最適です。</string>
+  <string name="app_stt_file_long_windows">長いファイルは 30 秒のウィンドウで区切られます。</string>
+  <string name="app_stt_file_missing_model">%1$s モデルがインストールされていません。「モデル」でダウンロードしてください（ここからもダウンロードできます）。</string>
+  <string name="app_stt_file_missing_parakeet_exception">Parakeet がインストールされていません。</string>
+  <string name="app_stt_file_missing_whisper_exception">Whisper がインストールされていません。</string>
+  <string name="app_stt_file_model_parakeet">モデル：%1$s · 言語は自動検出</string>
+  <string name="app_stt_file_model_whisper">モデル：%1$s · 言語：%2$s</string>
+  <string name="app_stt_file_no_parakeet">Parakeet モデルがインストールされていません。</string>
+  <string name="app_stt_file_no_whisper">Whisper モデルがインストールされていません。</string>
+  <string name="app_stt_file_pick_audio">音声を選択</string>
+  <string name="app_stt_file_preparing_audio">音声を準備中…</string>
+  <string name="app_stt_file_transcribe_error">音声を文字起こしできませんでした。</string>
+  <string name="app_stt_file_transcribing">文字起こし中…</string>
+  <string name="app_stt_file_transcription_label">文字起こし（修正できます）</string>
+  <string name="app_stt_live_engine_info">エンジン：%1$s。テキストはスマートフォンに残り、いつでもクリップボードにコピーしたりクリアしたりできます。</string>
+  <string name="app_stt_live_listening">聞き取り中…話して黙ると文字起こしします。</string>
+  <string name="app_stt_live_mic_permission">マイクの許可がないと音声入力できません。</string>
+  <string name="app_stt_live_missing_parakeet">Parakeet モデルがインストールされていません。「モデル」タブでダウンロードしてください。</string>
+  <string name="app_stt_live_missing_streaming">リアルタイムモデルまたは sherpa-onnx ライブラリがありません。「モデル」タブを確認してください。</string>
+  <string name="app_stt_live_missing_whisper">Whisper モデルがインストールされていません。「モデル」タブでダウンロードしてください。</string>
+  <string name="app_stt_live_no_engine">音声入力モデルの準備ができていません。「モデル」タブでダウンロードしてください。</string>
+  <string name="app_stt_live_preparing">音声エンジンを準備中…</string>
+  <string name="app_stt_live_start_listening">聞き取りを開始</string>
+  <string name="app_stt_live_stop_listening">聞き取りを停止</string>
+  <string name="app_stt_live_text_label">音声入力テキスト（修正できます）</string>
+  <string name="app_stt_live_text_placeholder">ここに話した内容が表示されます。</string>
+  <string name="app_stt_settings_active">有効</string>
+  <string name="app_stt_settings_active_variant"> · 有効：%1$s</string>
+  <string name="app_stt_settings_auto_language_note">自動は言語を自動検出します。固定すると短い文でより速く確実になります。</string>
+  <string name="app_stt_settings_choose_language_cd">言語を選択</string>
+  <string name="app_stt_settings_download">ダウンロード</string>
+  <string name="app_stt_settings_downloading">ダウンロード中</string>
+  <string name="app_stt_settings_engine_desc">リアルタイムモードは話している間に認識し、話し終えるとターンを送信します。Whisper と Parakeet はターンを録音して最後に文字起こしします：少し遅くなりますが、騒音下ではより正確なことが多いです。</string>
+  <string name="app_stt_settings_engine_title">音声入力エンジン</string>
+  <string name="app_stt_settings_english_only">「%1$s」は英語のみ文字起こしなので、ここで選ぶ言語はありません。別の言語を話す場合は多言語モデルを選んでください。</string>
+  <string name="app_stt_settings_english_tab_note">これらのモデルは英語のみ理解します：英語ではより正確で速いですが、スペイン語には使えません。Turbo と Large v3 に英語版はありません。</string>
+  <string name="app_stt_settings_english_variant">英語 %1$s</string>
+  <string name="app_stt_settings_english_variants_note">英語のみ。q8_0 が品質/サイズの最良バランス、q5_0/q5_1 が最も軽量、f16 がリファレンスです。</string>
+  <string name="app_stt_settings_family_english">%1$s · 英語</string>
+  <string name="app_stt_settings_hide_languages_cd">言語を隠す</string>
+  <string name="app_stt_settings_intro">「ライブ」、チャットの音声入力、「ファイル」はここで選んだエンジンを使います。「音声理解」はこれらのモデルを使わず、音声対応の LiteRT-LM が必要です。</string>
+  <string name="app_stt_settings_language_chip">言語：%1$s</string>
+  <string name="app_stt_settings_missing_languages">不足している言語（フィンランド語、ハンガリー語、ベトナム語…）：検索欄に入力して有無を確認してください。</string>
+  <string name="app_stt_settings_multilingual_variants_note">q8_0 が品質/サイズの最良バランス、q5_1/q5_0 が最も軽量、f16 がリファレンスです。</string>
+  <string name="app_stt_settings_no_english_models">英語のみのモデルはありません。Turbo と Large v3 は多言語のみです。</string>
+  <string name="app_stt_settings_no_language_match">「%1$s」に一致する言語がありません。</string>
+  <string name="app_stt_settings_no_multilingual_models">利用可能な多言語モデルがありません。</string>
+  <string name="app_stt_settings_no_whisper_note">Whisper がインストールされていないと Whisper エンジンは動作しません。このタブのモデルはすべて多言語です（言語を検出するか選択した言語を受け付けます）。</string>
+  <string name="app_stt_settings_parakeet_desc">25 言語（スペイン語含む）：話し終えるとターンを文字起こし、部分結果なし。</string>
+  <string name="app_stt_settings_recommended">あなたのスマートフォンにおすすめ (%1$d GB)</string>
+  <string name="app_stt_settings_search_language">言語を検索</string>
+  <string name="app_stt_settings_search_language_placeholder">フィンランド語、ポルトガル語、pt…</string>
+  <string name="app_stt_settings_status_downloading"> · ダウンロード中…</string>
+  <string name="app_stt_settings_status_failed"> · ダウンロード失敗</string>
+  <string name="app_stt_settings_status_installed"> · インストール済み</string>
+  <string name="app_stt_settings_streaming_desc">入力欄に部分結果、即時応答。Kroko モデル。</string>
+  <string name="app_stt_settings_tab_english">英語</string>
+  <string name="app_stt_settings_tab_multilingual">多言語</string>
+  <string name="app_stt_settings_use">使用</string>
+  <string name="app_stt_settings_versions_info">%1$d–%2$d MB · %3$d バージョン</string>
+  <string name="app_stt_settings_view_versions_cd">バージョンを表示</string>
+  <string name="app_stt_settings_whisper_desc">より高精度；部分結果なし、話し終えると文字起こし。別モデル。</string>
+  <string name="app_stt_settings_whisper_language_title">Whisper の言語</string>
+  <string name="app_stt_settings_whisper_models_title">Whisper モデル</string>
+  <string name="app_stt_subtitle">音声入力と文字起こしは完全ローカル · オフライン</string>
+  <string name="app_stt_tab_audio">音声理解</string>
+  <string name="app_stt_tab_file">ファイル</string>
+  <string name="app_stt_tab_live">ライブ</string>
+  <string name="app_stt_tab_models">モデル</string>
+  <string name="app_stt_title">音声認識</string>
+  <string name="app_tts_auto_voice">自動</string>
+  <string name="app_tts_custom_style">カスタムスタイル</string>
+  <string name="app_tts_export_audio">音声をエクスポート</string>
+  <string name="app_tts_input_label">聴きたい内容を入力</string>
+  <string name="app_tts_kokoro_mix">Kokoro ミックス</string>
+  <string name="app_tts_model_button">モデル：%1$s</string>
+  <string name="app_tts_no_model">モデルなし</string>
+  <string name="app_tts_no_models_menu">モデルなし。「モデルと声」を開いてください。</string>
+  <string name="app_tts_no_voice">声なし</string>
+  <string name="app_tts_read">読み上げ</string>
+  <string name="app_tts_status_exported">音声をエクスポートしました。別の読み上げまで再度エクスポートできます。</string>
+  <string name="app_tts_status_export_hint">音声のエクスポートは最後の読み上げ全体を保存します。再度読み上げるか生成を停止すると破棄されます。</string>
+  <string name="app_tts_status_generating">生成して再生中…キャンセルするには「停止」を押してください。</string>
+  <string name="app_tts_status_ready">音声の準備ができました：もう一度聴いたりエクスポートしたりできます。</string>
+  <string name="app_tts_stop">停止</string>
+  <string name="app_tts_subtitle">PocketTTS、Kokoro、Supertonic · 言語モデル不要</string>
+  <string name="app_tts_tab_models">モデルと声</string>
+  <string name="app_tts_tab_reading">読み上げ</string>
+  <string name="app_tts_title">テキスト読み上げ</string>
+  <string name="app_tts_voice_button">声：%1$s</string>
+  <string name="app_tts_voice_number">声 %1$d</string>
+  <string name="app_tts_voice_with_lang">声 %1$d · %2$s</string>
+  <string name="app_vision_add_projector">プロジェクターを追加 (.gguf)</string>
+  <string name="app_vision_answer_heading">モデルの応答</string>
+  <string name="app_vision_budget_added_label">システムプロンプトに追加されます：</string>
+  <string name="app_vision_camera_permission_error">カメラの許可がないと写真を撮れません。</string>
+  <string name="app_vision_change_image">変更</string>
+  <string name="app_vision_choose_image">画像を選択</string>
+  <string name="app_vision_copied">コピーしました</string>
+  <string name="app_vision_copy">コピー</string>
+  <string name="app_vision_dialog_image_instruction_label">画像のみを送信するときの指示</string>
+  <string name="app_vision_dialog_max_tokens_label">説明あたりの最大トークン (-1 = 無制限)</string>
+  <string name="app_vision_dialog_reset">リセット</string>
+  <string name="app_vision_dialog_save">保存</string>
+  <string name="app_vision_dialog_scope_note">ビジョンアプリのみに適用されます。チャットとロールプレイは変わりません。</string>
+  <string name="app_vision_dialog_system_prompt_label">システムプロンプト</string>
+  <string name="app_vision_dialog_title">ビジョン設定</string>
+  <string name="app_vision_dialog_tokens_note">デフォルト 256。下げると応答が速くなり、上げると説明を長くできます。</string>
+  <string name="app_vision_edit">編集</string>
+  <string name="app_vision_error_prefix">エラー：%1$s</string>
+  <string name="app_vision_hide">非表示</string>
+  <string name="app_vision_image_instruction_label">画像の指示</string>
+  <string name="app_vision_image_open_error">その画像を開けませんでした。</string>
+  <string name="app_vision_import_error">インポートできませんでした：.gguf (mmproj) である必要があります</string>
+  <string name="app_vision_importing">インポート中…</string>
+  <string name="app_vision_litert_integrated">このモデル (LiteRT) はビジョンが統合されているため、プロジェクターは不要です。</string>
+  <string name="app_vision_loading_model">⏳ モデルを読み込み中…</string>
+  <string name="app_vision_max_tokens_label">最大トークン</string>
+  <string name="app_vision_model_label">モデル</string>
+  <string name="app_vision_model_load_error">モデルを読み込めませんでした（下のファイルを確認してください）。</string>
+  <string name="app_vision_model_ready">モデル準備完了。</string>
+  <string name="app_vision_no_image">画像はまだありません</string>
+  <string name="app_vision_no_model_hint">ビジョン対応モデルがありません。「ダウンロード」でダウンロードする（「ビジョンでも使う」をチェック）か、下でインポートしてください。以前のインストールからの場合は再インポートしてください：Android はパッケージごとにファイルを分離します。</string>
+  <string name="app_vision_no_models_files">ビジョン対応モデルがありません。「ダウンロード」（ビジョン付き）でダウンロードするか、ファイルと mmproj をここでインポートしてください。</string>
+  <string name="app_vision_no_vision">ビジョンなし</string>
+  <string name="app_vision_photo_open_error">撮影した写真を開けませんでした。</string>
+  <string name="app_vision_placeholder">画像を処理すると、ここに説明が表示されます。</string>
+  <string name="app_vision_preparing_model">モデルを準備中…</string>
+  <string name="app_vision_process_image">画像を処理</string>
+  <string name="app_vision_processing">⏳ 画像を処理中…最初の応答には数分かかることがあります。</string>
+  <string name="app_vision_projector_label">ビジョンプロジェクター (mmproj)</string>
+  <string name="app_vision_projector_selected">プロジェクター「%1$s」を選択：モデルを再読み込みします。</string>
+  <string name="app_vision_projector_speed_tip">速度のヒント：F16 または Q8_0 プロジェクターは BF16 より速いことが多く、Gemma 4 E2B は E4B より軽量です。ファイルを変えるとモデルは自動で再読み込みされます。</string>
+  <string name="app_vision_reset">リセット</string>
+  <string name="app_vision_section_files_subtitle">テキストモデルとビジョンプロジェクター (mmproj)。</string>
+  <string name="app_vision_section_files_title">モデルファイル</string>
+  <string name="app_vision_section_image_subtitle">写真を選ぶかカメラで撮影し、「画像を処理」を押してください。</string>
+  <string name="app_vision_section_image_title">テスト用画像</string>
+  <string name="app_vision_section_prompt_subtitle">モデルへの指示内容。</string>
+  <string name="app_vision_section_prompt_title">プロンプトテンプレート</string>
+  <string name="app_vision_section_tokens_subtitle">説明あたりの最大トークン (-1 = 無制限)。</string>
+  <string name="app_vision_section_tokens_title">応答の長さ</string>
+  <string name="app_vision_stop">停止</string>
+  <string name="app_vision_subtitle">ローカルモデルで画像を説明 · すべて 1 画面で</string>
+  <string name="app_vision_system_prompt_label">システムプロンプト</string>
+  <string name="app_vision_take_photo">写真を撮る</string>
+  <string name="app_vision_timing_note">詳細な時間（プロンプト、トークン/s、停止理由）は診断モードに残ります：設定 &gt; ログをエクスポート。</string>
+  <string name="app_vision_title">ビジョン</string>
+  <string name="app_vision_tokens_note">下げると書き終えるまでの時間が短くなりますが、画像を「見る」時間は変わりません。この値はシステムプロンプトに追加され、モデルが説明を途中で切らずに終えられるようにします。</string>
+  <string name="nexo_language_section">Nexo の言語</string>
+  <string name="nexo_language_system_detected">システムに従う（検出：%1$s）</string>
+  <string name="nexo_language_system_fallback">システムに従う（検出：%1$s、%2$s を使用）</string>
+  <string name="nexo_language_spanish">Español</string>
+  <string name="nexo_language_english">English</string>
+  <string name="nexo_language_french">Français</string>
+  <string name="nexo_language_german">Deutsch</string>
+  <string name="nexo_language_italian">Italiano</string>
+  <string name="nexo_language_portuguese">Português</string>
+  <string name="nexo_language_chinese">中文</string>
+  <string name="nexo_language_hindi">हिन्दी</string>
+  <string name="nexo_language_russian">Русский</string>
+  <string name="nexo_language_japanese">日本語</string>
+  <string name="nexo_language_korean">한국어</string>
+  <string name="vs_field_language">音声の言語</string>
+  <string name="vs_language_none">言語なし</string>
+  <string name="home_model_count_one">1 モデル</string>
+  <string name="home_model_count_other">モデル %1$d 件</string>
+  <string name="home_experimental">実験的</string>
+  <string name="misc2_mem_no_notes_absorb">吸収するメモがありません。</string>
+  <string name="misc2_mem_choose_model">記憶を吸収するには、推論設定でモデルを選択してください。</string>
+  <string name="misc2_mem_model_not_loaded">モデルの読み込みが完了しませんでした。</string>
+  <string name="misc2_mem_batch_stalled">バッチ %1$d/%2$d の生成が停止しました（%3$d 秒間新しいトークンがありません）。</string>
+  <string name="misc2_mem_batch_timeout">バッチ %1$d/%2$d が制限時間 %3$d 秒を超えました。</string>
+  <string name="misc2_unknown_error">不明なエラー</string>
+  <string name="misc2_graph_filter_all">すべて</string>
+  <string name="misc2_graph_filter_temporal">時系列</string>
+  <string name="misc2_memory_default_topic">記憶</string>
+  <string name="misc2_memory_edit">編集</string>
+  <string name="misc2_memory_delete">削除</string>
+  <string name="misc2_memory_importance">重要度 %1$d/10</string>
+  <string name="misc2_memory_consolidate_nothing">統合するのに十分なメモや古い記憶がありません（7日以上前の記憶が3件必要です）。</string>
+  <string name="misc2_memory_consolidating">統合中…</string>
+  <string name="misc2_memory_consolidating_batch">バッチ %1$d/%2$d を統合中…</string>
+  <string name="misc2_memory_consolidate_no_summary">モデルが有用な要約を生成しませんでした。何も削除されていません。</string>
+  <string name="misc2_memory_consolidate_done">%1$d 件の記憶を抽出し、%2$d 件を統合しました。元の %3$d 件は注入対象から外され、%4$d 件のメモが削除されました。</string>
+  <string name="misc2_memory_title">長期記憶</string>
+  <string name="misc2_memory_subtitle">各キャラクターが覚えている内容を表示・編集</string>
+  <string name="misc2_memory_no_characters">まだキャラクターがいません。</string>
+  <string name="misc2_memory_of_character">%1$s の記憶</string>
+  <string name="misc2_memory_view_graph">グラフを表示</string>
+  <string name="misc2_memory_search">記憶を検索…</string>
+  <string name="misc2_memory_empty">まだ記憶がありません。</string>
+  <string name="misc2_memory_settings_title">キャラクター別設定</string>
+  <string name="misc2_memory_use_toggle">このキャラクターで記憶を使用</string>
+  <string name="misc2_memory_auto_toggle">記憶を自動的に収集</string>
+  <string name="misc2_memory_raw_title">未処理の記憶 (%1$d)</string>
+  <string name="misc2_memory_raw_description">チャット中に即座に保存される軽量メモです。それぞれがすでに構造化された記憶として作られ、グラフにノードを追加します。「統合」でそれらを抽出し、古い記憶を再要約して、ブリッジ用の2件を含むすべてのメモを削除します。</string>
+  <string name="misc2_memory_consolidating_note">統合中…（モデルの読み込みが必要な場合は時間がかかることがあります。この画面を離れないでください）</string>
+  <string name="misc2_memory_consolidate_button">統合（吸収＋整理）</string>
+  <string name="misc2_memory_consolidate_description">「統合」は「吸収」に代わるものです。メモを抽出し、古い記憶を再要約し、そのノードをグラフから削除して、ブリッジ用のメモをすべて削除します。</string>
+  <string name="misc2_memory_edit_note">メモを編集</string>
+  <string name="misc2_memory_delete_note">メモを削除</string>
+  <string name="misc2_memory_total">記憶の合計数: %1$d</string>
+  <string name="misc2_memory_delete_all">すべて削除</string>
+  <string name="misc2_memory_edit_title">記憶を編集</string>
+  <string name="misc2_memory_save">保存</string>
+  <string name="misc2_memory_cancel">キャンセル</string>
+  <string name="misc2_memory_delete_all_confirm">%1$s の記憶をすべて削除しますか？</string>
+  <string name="misc2_memory_close">閉じる</string>
+  <string name="misc2_memory_graph_title">%1$s のグラフ</string>
+  <string name="misc2_memory_graph_loading">グラフを読み込み中…</string>
+  <string name="misc2_memory_graph_counts">%1$d ノード · %2$d リレーション</string>
+  <string name="misc2_downloads_section_recommended">おすすめ</string>
+  <string name="misc2_downloads_section_assistants">アシスタント</string>
+  <string name="misc2_downloads_section_roleplay">ロールプレイ</string>
+  <string name="misc2_downloads_section_links">あなたのリンク</string>
+  <string name="misc2_downloads_device_info">デバイス: %1$s · RAM %2$s。各モデルは %3$s 未満に収めるべきです。</string>
+  <string name="misc2_downloads_fit_legend">緑: 十分収まる · 黄: ぎりぎり · 赤: 大きすぎる。</string>
+  <string name="misc2_downloads_search_hf">  Hugging Face から検索してリンク</string>
+  <string name="misc2_downloads_quant_help">RAM に応じて量子化を選択してください。計算にはビジョンプロジェクターも含まれます。一時停止と再開でダウンロード済みのデータは保持されます。</string>
+  <string name="misc2_downloads_first_model">初めてのモデルならここから始めましょう。</string>
+  <string name="misc2_downloads_projector_size"> + %1$s のプロジェクター</string>
+  <string name="misc2_downloads_vision">ビジョン</string>
+  <string name="misc2_downloads_no_variant_fits">このデバイスに余裕をもって収まる量子化がありません。</string>
+  <string name="misc2_downloads_recommended">おすすめ: %1$s（%2$s）</string>
+  <string name="misc2_downloads_variant_installed_cd">ダウンロード済みの量子化</string>
+  <string name="misc2_downloads_partial_bytes">%1$s の部分データが残っています</string>
+  <string name="misc2_downloads_remove_link">リンクを削除</string>
+  <string name="misc2_downloads_state_idle">未ダウンロード</string>
+  <string name="misc2_downloads_state_downloading">ダウンロード中</string>
+  <string name="misc2_downloads_state_paused">一時停止中</string>
+  <string name="misc2_downloads_state_failed">失敗</string>
+  <string name="misc2_downloads_state_completed">完了</string>
+  <string name="misc2_downloads_error">エラー: %1$s</string>
+  <string name="misc2_downloads_download">ダウンロード</string>
+  <string name="misc2_downloads_pause">一時停止</string>
+  <string name="misc2_downloads_cancel">キャンセル</string>
+  <string name="misc2_downloads_resume">再開</string>
+  <string name="misc2_downloads_discard_partial">部分データを破棄（%1$s）</string>
+  <string name="misc2_downloads_retry">再試行</string>
+  <string name="misc2_downloads_open_installed">マイモデルで開く</string>
+  <string name="misc2_downloads_installed">インストール済み</string>
+  <string name="misc2_imagegen_saved_snackbar">画像/LocalDiffusion に保存しました</string>
+  <string name="misc2_imagegen_import_model">  GGUF モデルをインポート</string>
+  <string name="misc2_imagegen_save_gallery">  ギャラリーに保存</string>
+  <string name="misc2_imagegen_prompt_label">プロンプト</string>
+  <string name="misc2_imagegen_prompt_placeholder">ソファに座るフォトリアルな猫...</string>
+  <string name="misc2_imagegen_negative_prompt_label">ネガティブプロンプト</string>
+  <string name="misc2_imagegen_steps">ステップ</string>
+  <string name="misc2_imagegen_cfg_scale">CFG スケール</string>
+  <string name="misc2_imagegen_generate">  生成</string>
+  <string name="misc2_imagegen_generated_image_cd">生成された画像</string>
+  <string name="misc2_imagegen_empty_hint">プロンプトを入力して生成を押してください</string>
+  <string name="misc2_imagegen_step_progress">ステップ %1$d / %2$d</string>
+  <string name="misc2_imagegen_starting">開始中...</string>
+  <string name="misc2_imagegen_loading_model">モデルを読み込み中...</string>
+  <string name="misc2_imagegen_download_model_hint">開始するにはモデルをダウンロードしてください</string>
+  <string name="misc2_imagegen_size">サイズ</string>
+  <string name="misc2_imagegen_importing">モデルをインポート中… %1$d%%</string>
+  <string name="misc2_imagegen_task_label">画像を生成</string>
+  <string name="misc2_imagegen_task_description">オンデバイスの Stable Diffusion でテキストプロンプトから画像を生成します</string>
+  <string name="misc2_imagegen_task_short_description">ローカル画像生成</string>
+  <string name="misc2_imagegen_model_q4_description">Stable Diffusion 1.5 の Q4_0 量子化（~2.1 GB）。オンデバイスで生成するための品質とサイズの良いバランスです。</string>
+  <string name="misc2_imagegen_model_q8_description">Stable Diffusion 1.5 の Q8_0 量子化（~4.0 GB）。十分な RAM のあるデバイスでより高品質です。</string>
+  <string name="misc2_imagegen_load_error">%1$s から Stable Diffusion モデルを読み込めませんでした</string>
+  <string name="misc2_imagegen_file_info_error">ファイル情報を読み込めませんでした</string>
+  <string name="misc2_imagegen_import_error">インポートエラー: %1$s</string>
+  <string name="misc2_imagegen_model_not_loaded_error">モデル未読み込み</string>
+  <string name="misc2_imagegen_prompt_required">先にプロンプトを入力してください</string>
+  <string name="misc2_imagegen_generate_error">生成エラー</string>
+  <string name="misc2_whisper_not_ready">開始するには Whisper モデルをダウンロードして初期化してください</string>
+  <string name="misc2_whisper_transcribing">文字起こし中…</string>
+  <string name="misc2_whisper_stop_cd">停止</string>
+  <string name="misc2_whisper_recording">録音中… タップして停止</string>
+  <string name="misc2_whisper_record_cd">録音</string>
+  <string name="misc2_whisper_request_permission">タップしてマイクの許可を与える</string>
+  <string name="misc2_whisper_tap_to_record">タップして録音を開始</string>
+  <string name="misc2_whisper_transcript_title">文字起こし</string>
+  <string name="misc2_whisper_copy_cd">コピー</string>
+  <string name="misc2_whisper_clear_cd">消去</string>
+  <string name="misc2_whisper_task_label">音声入力</string>
+  <string name="misc2_whisper_task_description">Whisper によるオンデバイス音声文字起こし。完全オフラインで、音声がスマートフォンの外に出ることはありません。</string>
+  <string name="misc2_whisper_task_short_description">ローカル音声文字起こし</string>
+  <string name="misc2_whisper_load_error">%1$s から Whisper モデルを読み込めませんでした</string>
+  <string name="misc2_whisper_max_duration">最大 %1$d 秒に達しました。</string>
+  <string name="misc2_whisper_no_audio">音声が録音されませんでした</string>
+  <string name="misc2_whisper_model_not_loaded">モデルが読み込まれていません</string>
+  <string name="misc2_whisper_transcribe_error">音声を文字起こしできませんでした</string>
+  <string name="misc2_benchmark_value">値: %1$s</string>
+  <string name="misc2_benchmark_avg">平均</string>
+  <string name="misc2_benchmark_median">中央値</string>
+  <string name="misc2_benchmark_min">最小</string>
+  <string name="misc2_benchmark_max">最大</string>
+  <string name="misc2_benchmark_model">モデル</string>
+  <string name="misc2_benchmark_accelerator">アクセラレーター</string>
+  <string name="misc2_benchmark_prefill_tokens">プリフィルトークン</string>
+  <string name="misc2_benchmark_decode_tokens">デコードトークン</string>
+  <string name="misc2_benchmark_runs">実行回数</string>
+  <string name="misc2_benchmark_app_version">アプリのバージョン</string>
+  <string name="misc2_benchmark_prefill_speed">プリフィル速度</string>
+  <string name="misc2_benchmark_decode_speed">デコード速度</string>
+  <string name="misc2_benchmark_ttft">最初のトークンまでの時間</string>
+  <string name="misc2_benchmark_first_init">初回初期化時間</string>
+  <string name="misc2_benchmark_stable_init">安定初期化時間</string>
+  <string name="misc2_benchmark_unit_tokens_per_sec">トークン/秒</string>
+  <string name="misc2_benchmark_clip_label">%1$s のベンチマーク結果</string>
+  <string name="misc2_benchmark_csv_start_ms">開始時刻 (ms)</string>
+  <string name="misc2_benchmark_csv_end_ms">終了時刻 (ms)</string>
+  <string name="misc2_benchmark_csv_model_name">モデル名</string>
+  <string name="misc2_benchmark_csv_accelerator">アクセラレーター</string>
+  <string name="misc2_benchmark_csv_prefill_tokens">プリフィルトークン数</string>
+  <string name="misc2_benchmark_csv_decode_tokens">デコードトークン数</string>
+  <string name="misc2_benchmark_csv_runs">実行回数</string>
+  <string name="misc2_benchmark_csv_app_version">アプリのバージョン</string>
+  <string name="misc2_benchmark_csv_prefill_speed">プリフィル速度 (トークン/秒)</string>
+  <string name="misc2_benchmark_csv_decode_speed">デコード速度 (トークン/秒)</string>
+  <string name="misc2_benchmark_csv_ttft">最初のトークンまでの時間 (s)</string>
+  <string name="misc2_benchmark_csv_first_init_ms">初回初期化時間 (ms)</string>
+  <string name="misc2_benchmark_csv_stable_init_ms">安定初期化時間 (ms)</string>
+  <string name="sys_auth_failed">認証に失敗しました</string>
+  <string name="sys_auth_chats">チャットにアクセスするには認証してください</string>
+  <string name="sys_auth_encrypt">データベースの暗号化を有効にするには認証してください</string>
+  <string name="sys_auth_decrypt">チャットを復号するには認証してください</string>
+  <string name="sys_encrypt_prepare_failed">暗号化の準備に失敗しました: %1$s</string>
+  <string name="sys_decrypt_prepare_failed">復号の準備に失敗しました: %1$s</string>
+  <string name="sys_cancel">キャンセル</string>
+  <string name="sys_incomplete_link">不完全なリンク</string>
+  <string name="sys_offline_active">オフラインモードが有効</string>
+  <string name="sys_download_failed">ダウンロードに失敗しました</string>
+  <string name="sys_download_channel">モデルのダウンロード</string>
+  <string name="sys_downloading_model">モデルをダウンロード中</string>
+  <string name="sys_store_all_added">このページのキャラクターはすべて持っています。もう一度お試しください</string>
+  <string name="sys_store_search_failed">検索できませんでした: %1$s</string>
+  <string name="sys_no_connection">オフライン</string>
+  <string name="sys_backup_nothing">選択した内容に復元するものがありませんでした。</string>
+  <string name="sys_backup_restored">復元しました: %1$s。バックアップにない既存のデータは保持されます。</string>
+  <plurals name="sys_backup_new_char">
+    <item quantity="one">新しいキャラクター %d 人</item>
+    <item quantity="other">新しいキャラクター %d 人</item>
+  </plurals>
+  <plurals name="sys_backup_edited_char">
+    <item quantity="one">編集されたキャラクターのコピー %d 件</item>
+    <item quantity="other">編集されたキャラクターのコピー %d 件</item>
+  </plurals>
+  <plurals name="sys_backup_unchanged_char">
+    <item quantity="one">変更のないキャラクター %d 人</item>
+    <item quantity="other">変更のないキャラクター %d 人</item>
+  </plurals>
+  <plurals name="sys_backup_memories">
+    <item quantity="one">記憶 %d 件</item>
+    <item quantity="other">記憶 %d 件</item>
+  </plurals>
+  <plurals name="sys_backup_personas">
+    <item quantity="one">ペルソナ %d 件</item>
+    <item quantity="other">ペルソナ %d 件</item>
+  </plurals>
+  <plurals name="sys_backup_presets">
+    <item quantity="one">プリセット %d 件</item>
+    <item quantity="other">プリセット %d 件</item>
+  </plurals>
+  <plurals name="sys_backup_scenes">
+    <item quantity="one">シーン %d 件</item>
+    <item quantity="other">シーン %d 件</item>
+  </plurals>
+  <string name="data_config_dialog_title">設定</string>
+  <string name="data_config_max_tokens">最大トークン数</string>
+  <string name="data_config_topk">TopK</string>
+  <string name="data_config_topp">TopP</string>
+  <string name="data_config_temperature">温度</string>
+  <string name="data_config_default_max_tokens">デフォルトの最大トークン数</string>
+  <string name="data_config_default_topk">デフォルトの TopK</string>
+  <string name="data_config_default_topp">デフォルトの TopP</string>
+  <string name="data_config_default_temperature">デフォルトの温度</string>
+  <string name="data_config_support_image">画像対応</string>
+  <string name="data_config_support_audio">音声対応</string>
+  <string name="data_config_support_tiny_garden">Tiny Garden 対応</string>
+  <string name="data_config_support_mobile_actions">Mobile Actions 対応</string>
+  <string name="data_config_support_thinking">推論対応</string>
+  <string name="data_config_enable_thinking">推論を有効化</string>
+  <string name="data_config_max_result_count">最大結果数</string>
+  <string name="data_config_use_gpu">GPU を使用</string>
+  <string name="data_config_accelerator">アクセラレーター</string>
+  <string name="data_config_vision_accelerator">ビジョンアクセラレーター</string>
+  <string name="data_config_compatible_accelerators">互換アクセラレーター</string>
+  <string name="data_config_warm_up_iterations">ウォームアップ回数</string>
+  <string name="data_config_benchmark_iterations">ベンチマーク回数</string>
+  <string name="data_config_iterations">反復回数</string>
+  <string name="data_config_theme">テーマ</string>
+  <string name="data_config_name">名前</string>
+  <string name="data_config_model_type">モデルタイプ</string>
+  <string name="data_config_model">モデル</string>
+  <string name="data_config_reset_conversation_turn_count">会話をリセットするまでのターン数</string>
+  <string name="data_config_prefill_tokens">プリフィルトークン</string>
+  <string name="data_config_decode_tokens">デコードトークン</string>
+  <string name="data_config_number_of_runs">実行回数</string>
+  <string name="data_scene_language_auto">自動</string>
+  <string name="data_scene_language_es">スペイン語</string>
+  <string name="data_scene_language_en">英語</string>
+  <string name="data_scene_language_pt">ポルトガル語</string>
+  <string name="data_scene_language_fr">フランス語</string>
+  <string name="data_budget_part_description">説明</string>
+  <string name="data_budget_part_personality">性格</string>
+  <string name="data_budget_part_scenario">シナリオ</string>
+  <string name="data_budget_part_example_dialogue">サンプル会話</string>
+  <string name="data_budget_part_system_prompt">独自プロンプト</string>
+  <string name="data_budget_part_author_instructions">作者の指示</string>
+  <string name="data_budget_part_greeting_chosen">選択されたあいさつ</string>
+  <string name="data_budget_part_alternate_greetings">代替あいさつ</string>
+  <string name="data_budget_part_lorebook">ロアブック</string>
+  <string name="data_budget_part_creator_notes">作者のメモ</string>
+  <string name="data_budget_warning_no_model">このキャラクターのコンテキストを測定するにはモデルを選択してください。</string>
+  <string name="data_budget_warning_overflow">固定プロンプトがすでに収まりません: ~%1$s / %2$s トークン (%3$d %%)。チャットはあいさつを切り詰めて開始されます。重いフィールドを減らすか、コンテキストを増やしてください。</string>
+  <string name="data_budget_warning_high_usage">固定プロンプトがコンテキストの約 %1$d %% を占めています（%2$s / %3$s トークン）。会話には約 %4$s トークンしか残りません。</string>
+  <string name="data_budget_warning_heaviest">「%1$s」が最も重く、%2$s 文字（~%3$s トークン、コンテキストの %4$d %%）です。</string>
+  <string name="data_budget_warning_huge_greeting">使用されるあいさつは約 %1$s トークン（コンテキストの %2$d %%）あります。</string>
+  <string name="data_budget_warning_many_alternates">カードには %1$s 件の代替あいさつが保存されています（合計 %2$s 文字）。チャットを開いたときに選択したものだけが入りますが、少なく短く保つのがおすすめです。</string>
+  <string name="data_budget_warning_example_blocks">サンプル会話には %1$s ブロック (&lt;START&gt;) があり、最も長いものは %2$s 文字です。</string>
+  <string name="data_budget_warning_lore_too_big">ロアブックには %1$s 件のエントリ（合計 %2$s トークン）があり、コンテキスト全体より多くなっています。1 ターンに入るのは最大 %3$s 件です。</string>
+  <string name="data_budget_warning_lore_big">ロアブックには %1$s 件のエントリ（%2$s トークン）があり、1 ターンに入るのは最大 %3$s 件で、最も長いものは %4$s 文字です。</string>
+  <string name="stt2_language_auto">自動</string>
+  <string name="stt2_engine_streaming">リアルタイム (Kroko)</string>
+  <string name="stt2_engine_whisper">Whisper ターン制</string>
+  <string name="stt2_engine_parakeet">Parakeet TDT 0.6B v3 (25 言語)</string>
+  <string name="stt2_quality_fast">高速</string>
+  <string name="stt2_quality_quality">品質</string>
+  <string name="stt2_quality_max">最高</string>
+  <string name="stt2_asr_kroko_label">Kroko スペイン語 (ストリーミング)</string>
+  <string name="stt2_asr_kroko_note">~149 MB · 話しながら認識し、話し終えるとターンを区切ります。CPU。</string>
+  <string name="stt2_asr_kroko_license">ライセンス: Kroko コミュニティモデル (CC-BY-SA)。アプリを配布する前に仕様を確認してください。</string>
+  <string name="stt2_asr_parakeet_label">Parakeet TDT 0.6B v3 (25 言語)</string>
+  <string name="stt2_asr_parakeet_note">~670 MB · 話し終えるとターンを文字起こし。25 言語のうちスペイン語を含みます。CPU。</string>
+  <string name="stt2_asr_parakeet_license">ライセンス CC-BY-4.0: NVIDIA の parakeet-tdt-0.6b-v3 の重みを sherpa-onnx プロジェクトが ONNX にエクスポートしたものです。アプリを配布する場合は表示義務があります。</string>
+  <string name="stt2_whisper_tiny_en_name">Whisper Tiny（英語）</string>
+  <string name="stt2_whisper_tiny_en_info">最速、英語のみ（~74 MB）。</string>
+  <string name="stt2_whisper_tiny_en_q8_0_name">Whisper Tiny（英語 · q8_0）</string>
+  <string name="stt2_whisper_tiny_en_q8_0_info">ほぼ無劣化の英語 Tiny（~42 MB）: とても高速。</string>
+  <string name="stt2_whisper_tiny_en_q5_1_name">Whisper Tiny（英語 · q5_1）</string>
+  <string name="stt2_whisper_tiny_en_q5_1_info">圧縮された英語 Tiny（~31 MB）: カタログ中で最軽量。</string>
+  <string name="stt2_whisper_tiny_name">Whisper Tiny</string>
+  <string name="stt2_whisper_tiny_info">高速で多言語対応（~74 MB）。</string>
+  <string name="stt2_whisper_tiny_q8_0_name">Whisper Tiny（q8_0）</string>
+  <string name="stt2_whisper_tiny_q8_0_info">ほぼ無劣化の Tiny（~42 MB）: 非常に高速で正確。</string>
+  <string name="stt2_whisper_tiny_q5_1_name">Whisper Tiny（q5_1）</string>
+  <string name="stt2_whisper_tiny_q5_1_info">圧縮された Tiny（~31 MB）: ほぼ即座に読み込め、精度はやや低め。</string>
+  <string name="stt2_whisper_base_en_name">Whisper Base（英語）</string>
+  <string name="stt2_whisper_base_en_info">より高い精度、英語のみ（~141 MB）。</string>
+  <string name="stt2_whisper_base_en_q8_0_name">Whisper Base（英語 · q8_0）</string>
+  <string name="stt2_whisper_base_en_q8_0_info">ほぼ無劣化の英語 Base（~78 MB）。</string>
+  <string name="stt2_whisper_base_en_q5_1_name">Whisper Base（英語 · q5_1）</string>
+  <string name="stt2_whisper_base_en_q5_1_info">圧縮された英語 Base（~57 MB）。</string>
+  <string name="stt2_whisper_base_name">Whisper Base</string>
+  <string name="stt2_whisper_base_info">より高い精度、多言語対応（~141 MB）。</string>
+  <string name="stt2_whisper_base_q8_0_name">Whisper Base（q8_0）</string>
+  <string name="stt2_whisper_base_q8_0_info">ほぼ無劣化の Base（~78 MB）: 良いバランス。</string>
+  <string name="stt2_whisper_base_q5_1_name">Whisper Base（q5_1）</string>
+  <string name="stt2_whisper_base_q5_1_info">圧縮された Base（~57 MB）: 素早く読み込め、容量も小さい。</string>
+  <string name="stt2_whisper_small_en_name">Whisper Small（英語）</string>
+  <string name="stt2_whisper_small_en_info">高精度、英語のみ（~465 MB）。</string>
+  <string name="stt2_whisper_small_en_q8_0_name">Whisper Small（英語 · q8_0）</string>
+  <string name="stt2_whisper_small_en_q8_0_info">ほぼ無劣化の英語 Small（~252 MB）: 英語で高い精度。</string>
+  <string name="stt2_whisper_small_en_q5_1_name">Whisper Small（英語 · q5_1）</string>
+  <string name="stt2_whisper_small_en_q5_1_info">圧縮された英語 Small（~181 MB）。</string>
+  <string name="stt2_whisper_small_name">Whisper Small</string>
+  <string name="stt2_whisper_small_info">高精度、多言語対応（~465 MB）。</string>
+  <string name="stt2_whisper_small_q8_0_name">Whisper Small（q8_0）</string>
+  <string name="stt2_whisper_small_q8_0_info">ほぼ無劣化の Small（~252 MB）: 高品質で f16 より軽量。</string>
+  <string name="stt2_whisper_small_q5_1_name">Whisper Small（q5_1）</string>
+  <string name="stt2_whisper_small_q5_1_info">圧縮された Small（~181 MB）: 精度はやや低めだが、どんなスマホにも収まる。</string>
+  <string name="stt2_whisper_medium_name">Whisper Medium</string>
+  <string name="stt2_whisper_medium_info">とても高い精度、多言語対応（~1.43 GB）。CPU では時間がかかります。</string>
+  <string name="stt2_whisper_medium_en_name">Whisper Medium（英語）</string>
+  <string name="stt2_whisper_medium_en_info">とても高い精度、英語のみ（~1.43 GB）。CPU では時間がかかります。</string>
+  <string name="stt2_whisper_medium_en_q8_0_name">Whisper Medium（英語 · q8_0）</string>
+  <string name="stt2_whisper_medium_en_q8_0_info">ほぼ無劣化の英語 Medium（~785 MB）。</string>
+  <string name="stt2_whisper_medium_en_q5_0_name">Whisper Medium（英語 · q5_0）</string>
+  <string name="stt2_whisper_medium_en_q5_0_info">圧縮された英語 Medium（~514 MB）。</string>
+  <string name="stt2_whisper_medium_q8_0_name">Whisper Medium（q8_0）</string>
+  <string name="stt2_whisper_medium_q8_0_info">ほぼ無劣化の Medium（~785 MB）: RAM に余裕のあるスマホ向けの高品質。</string>
+  <string name="stt2_whisper_medium_q5_0_name">Whisper Medium（q5_0）</string>
+  <string name="stt2_whisper_medium_q5_0_info">圧縮された Medium（~514 MB）: 6～8 GB のスマホで良いバランス。</string>
+  <string name="stt2_whisper_large_v3_turbo_name">Whisper Large v3 Turbo</string>
+  <string name="stt2_whisper_large_v3_turbo_info">large ファミリーで最高の精度と速度のバランス（~1.51 GB）。</string>
+  <string name="stt2_whisper_large_v3_turbo_q8_0_name">Whisper Large v3 Turbo（q8_0）</string>
+  <string name="stt2_whisper_large_v3_turbo_q8_0_info">ほぼ無劣化の Turbo（~833 MB）: 大規模モデルで実用的な最高品質。</string>
+  <string name="stt2_whisper_large_v3_turbo_q5_0_name">Whisper Large v3 Turbo（q5_0）</string>
+  <string name="stt2_whisper_large_v3_turbo_q5_0_info">圧縮された Turbo（~547 MB）: より軽量だが、精度はやや低め。</string>
+  <string name="stt2_whisper_large_v3_name">Whisper Large v3</string>
+  <string name="stt2_whisper_large_v3_info">最高精度の多言語対応（~2.88 GB）。f16 のみで圧縮版はありません。軽くしたい場合は Turbo を使ってください。</string>
+  <string name="ttsx_lang_es">スペイン語</string>
+  <string name="ttsx_lang_en">英語</string>
+  <string name="ttsx_lang_en_us">英語（アメリカ）</string>
+  <string name="ttsx_lang_en_gb">英語（イギリス）</string>
+  <string name="ttsx_lang_fr">フランス語</string>
+  <string name="ttsx_lang_pt">ポルトガル語</string>
+  <string name="ttsx_lang_pt_br">ポルトガル語（ブラジル）</string>
+  <string name="ttsx_lang_de">ドイツ語</string>
+  <string name="ttsx_lang_it">イタリア語</string>
+  <string name="ttsx_lang_nl">オランダ語</string>
+  <string name="ttsx_lang_ja">日本語</string>
+  <string name="ttsx_lang_zh">中国語</string>
+  <string name="ttsx_lang_ko">韓国語</string>
+  <string name="ttsx_lang_hi">ヒンディー語</string>
+  <string name="ttsx_lang_ru">ロシア語</string>
+  <string name="ttsx_voice_subtitle">%1$s · %2$s</string>
+  <string name="ttsx_gender_female">女性</string>
+  <string name="ttsx_gender_male">男性</string>
+  <string name="ttsx_voice_label_locale">%1$s · %2$s · %3$s</string>
+  <string name="ttsx_mediapipe_lateral">%1$s · サイド</string>
+  <string name="ttsx_variant_with_rest">%1$s (%2$s)</string>
+  <string name="ttsx_pocket_variant_root">メイン（リポジトリルート）</string>
+  <string name="ttsx_engine_other">その他のエンジン</string>
+  <string name="ttsx_engine_compatible">互換</string>
+  <string name="ttsx_toast_model_unavailable">選択した音声モデルは利用できなくなりました。</string>
+  <string name="ttsx_toast_no_model">音声モデルがありません:「音声設定」でダウンロードまたはインポートしてください。</string>
+  <string name="ttsx_toast_voice_engine_mismatch">その音声は %1$s のものですが、有効なモデルは %2$s です。使用するには %3$s モデルを選択してください。</string>
+  <string name="ttsx_toast_supertonic_incomplete">Supertonic モデルが不完全です。</string>
+  <string name="ttsx_toast_kokoro_incomplete">Kokoro モデルが不完全です。</string>
+  <string name="ttsx_toast_mediapipe_incomplete">Pocket MediaPipe モデルが不完全です（.litertlm がありません）。</string>
+  <string name="ttsx_toast_pocket_no_sample">「音声設定」またはキャラクターで音声サンプル（.wav）を選択してください。</string>
+  <string name="ttsx_toast_pocket_incomplete">Pocket TTS モデルが不完全です。</string>
+  <string name="ttsx_toast_no_text">この範囲で読み上げるテキストがありません（セリフのみで引用符がない？）。</string>
+  <string name="ttsx_toast_voice_error">音声: %1$s</string>
+  <string name="ttsx_visualizer_orb_label">オーブ</string>
+  <string name="ttsx_visualizer_orb_desc">音声に合わせて呼吸するコアとハロー。</string>
+  <string name="ttsx_visualizer_bars_label">バー</string>
+  <string name="ttsx_visualizer_bars_desc">音声に合わせて上下する中央のイコライザー。</string>
+  <string name="ttsx_visualizer_wave_label">波</string>
+  <string name="ttsx_visualizer_wave_desc">中央の有機的なピークと波。</string>
+  <string name="ttsx_visualizer_ring_label">リング</string>
+  <string name="ttsx_visualizer_ring_desc">オーブの周囲のバーとピーク。</string>
+  <string name="ttsx_visualizer_orb_touch">オーブをタップするかスワイプして会話を表示</string>
+  <string name="ttsx_visualizer_bars_touch">バーをタップするかスワイプして会話を表示</string>
+  <string name="ttsx_visualizer_wave_touch">波をタップするかスワイプして会話を表示</string>
+  <string name="ttsx_visualizer_ring_touch">リングをタップするかスワイプして会話を表示</string>
+  <string name="ttsx_fx_preset_natural">ナチュラル</string>
+  <string name="ttsx_fx_preset_narration">ナレーション</string>
+  <string name="ttsx_fx_preset_close">近接</string>
+  <string name="ttsx_fx_preset_whisper">ささやき</string>
+  <string name="ttsx_fx_preset_phone">電話</string>
+  <string name="ttsx_fx_note_empty">空のサンプルです。エフェクトは適用されませんでした。</string>
+  <string name="ttsx_fx_note_trimmed">端の無音を %1$.1f 秒切り詰めました。</string>
+  <string name="ttsx_fx_note_presence_added">声にプレゼンスを加えました。</string>
+  <string name="ttsx_fx_note_highs_softened">高音を柔らかくしました（ウォームプロファイル）。</string>
+  <string name="ttsx_fx_note_gate">ノイズゲートが %1$.0f %% の時間で作動しています。</string>
+  <string name="ttsx_fx_note_deesser">歯擦音を抑えるためデエッサーを %1$d %% に設定しました。</string>
+  <string name="ttsx_script_describe_short">≈ %1$.1f 秒 · 短すぎます（最低 5 秒）</string>
+  <string name="ttsx_script_describe_ideal">≈ %1$.1f 秒 · 理想的な範囲（5～12 秒）</string>
+  <string name="ttsx_script_describe_long">≈ %1$.1f 秒 · 長すぎます（エンジンは 12 秒を使用）</string>
+  <string name="ttsx_quality_level_good">良好</string>
+  <string name="ttsx_quality_level_improve">改善の余地あり</string>
+  <string name="ttsx_quality_level_bad">不良</string>
+  <string name="ttsx_quality_tip_too_short">残っている声は %1$.1f 秒だけです。クローンに十分なサンプルを与えるには 5～12 秒録音してください。</string>
+  <string name="ttsx_quality_tip_short">サンプルがやや短めです（%1$.1f 秒）。8～12 秒のほうが安定します。</string>
+  <string name="ttsx_quality_tip_noisy">背景ノイズが多すぎました（%1$.0f dB）。静かな部屋で録音し、ノイズ低減を試してください。</string>
+  <string name="ttsx_quality_tip_some_noise">ノイズが目立ちます（%1$.0f dB）。低減しましたが、より静かなテイクのほうが良くなります。</string>
+  <string name="ttsx_quality_tip_clipped">元の音声が飽和しました（サンプルの %1$.1f %%）。入力音量を下げるか、マイクから離れてください。</string>
+  <string name="ttsx_quality_tip_too_long">%1$.0f 秒録音しましたがエンジンは 12 秒を使用するため、声が最も多い区間を選びました。</string>
+  <string name="ttsx_quality_tip_good">長さ、レベル、ノイズはいずれも適切です。このサンプルはクローンに使えます。</string>
+  <string name="ttsx_clean_note_clipped">録音が飽和しています（サンプルの %1$.1f %%）。離れて録音するか音量を下げてください。</string>
+  <string name="ttsx_clean_note_too_short">サンプルが短すぎます。</string>
+  <string name="ttsx_clean_note_no_voice">サンプルに声が検出されません。</string>
+  <string name="ttsx_clean_note_snr">推定ノイズ: %1$.0f dB → %2$.0f dB。</string>
+  <string name="ttsx_clean_note_window">連続した声が最も多い区間を選びました（最大 %1$d 秒）。エンジンは %2$d 秒しか使用しません。</string>
+  <string name="ttsx_clean_note_short">残っている声は %1$.1f 秒だけです。5～12 秒のほうがクローンの出来が良くなります。</string>
+  <string name="ttsx_clean_note_noisy">背景ノイズがかなりありました（%1$.0f dB）。低減しましたが、静かな場所での録音のほうが良くなります。</string>
+  <string name="ttsx_clean_note_low_voice">結果のうち声が検出されたのは %1$.0f %% だけです。背景ノイズやノイズゲートを確認してください。</string>
+  <string name="ttsx_denoiser_describe">ブロックの %1$d %% で声が検出されました。</string>
+  <string name="ttsx_store_kokoro_bad_size">Kokoro ミックスのサイズが想定外です（%1$d バイト）。</string>
+  <string name="ttsx_store_mediapipe_no_model">サイドボイスをインポートする前に Pocket MediaPipe モデルを有効にしてください。</string>
+  <string name="ttsx_store_mediapipe_copy_failed">サイドボイスをコピーできませんでした。</string>
+  <string name="ttsx_engine_kokoro_mix">Kokoro（既存ボイスのミックス）</string>
+  <string name="ttsx_voice_tag_hombre">男性</string>
+  <string name="ttsx_voice_tag_mujer">女性</string>
+  <string name="ttsx_voice_tag_narrador">ナレーター</string>
+  <string name="ttsx_voice_tag_personaje">キャラクター</string>
+  <string name="ttsx_voice_tag_calmado">落ち着いた</string>
+  <string name="ttsx_voice_tag_energico">エネルギッシュ</string>
+  <string name="ttsx_voice_tag_grave">低音</string>
+  <string name="ttsx_voice_tag_suave">柔らかい</string>
+  <string name="ttsx_voice_tag_robotico">ロボット風</string>
+  <string name="ttsx_voice_tag_calido">温かい</string>
+  <string name="ttsx_audit_empty">空の音声</string>
+  <string name="ttsx_audit_invalid">無効なサンプル</string>
+  <string name="ttsx_audit_clipping">クリッピング</string>
+  <string name="ttsx_audit_silence">長い無音</string>
+  <string name="ttsx_audit_quiet">音量が小さい</string>
+  <string name="ttsx_audit_loud">音量が大きい</string>
+  <string name="rpmain_nexo_settings">Nexo の設定</string>
+  <string name="rpmain_nexo_settings_subtitle">外観、テーマ、インターフェースの言語</string>
+  <string name="vs_script_restore_default">サンプル台本を復元</string>
+  <string name="tiny_garden_task_label">Tiny Garden</string>
+  <string name="tiny_garden_task_description">自然言語で種をまき、水をやり、収穫できる完全オフラインのミニゲームです。\n\n注：低遅延向けに最適化された実験的な FunctionGemma モデルで動作します。コンパクトなサイズ（270M）のため簡単な指示には向いていますが、より複雑なやり取りでは応答が変動することがあります。</string>
+  <string name="tiny_garden_task_short_description">自然言語で植物を育てる</string>
+  <string name="mobile_actions_task_label">Mobile Actions</string>
+  <string name="mobile_actions_task_description">Function Gemma を使ってデバイス上で操作を実行</string>
+  <string name="mobile_actions_task_short_description">モバイル操作を有効にする</string>
+  <string name="model_info_gemma4_e2b_litert">[LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM/blob/main/docs/api/kotlin/getting_started.md) で Android 向けに用意された Gemma 4 E2B のバリアントです。マルチモーダル入力と最大 32,000 トークンのコンテキストに対応しています。**Gemma 4 がついに登場しました！**</string>
+  <string name="model_info_gemma4_e4b_litert">[LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM/blob/main/docs/api/kotlin/getting_started.md) で Android 向けに用意された Gemma 4 E4B のバリアントです。マルチモーダル入力と最大 32,000 トークンのコンテキストに対応しています。**Gemma 4 がついに登場しました！**</string>
+  <string name="model_info_gemma3_1b_litert">[google/Gemma-3-1B-IT](https://huggingface.co/google/Gemma-3-1B-IT) を 4 ビット量子化し、[LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM/blob/main/kotlin/README.md) で Android 向けに用意したバリアントです。</string>
+  <string name="model_info_qwen2_5_1_5b_litert">[Qwen/Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct) を [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM/blob/main/kotlin/README.md) で Android 向けに用意したバリアントです。</string>
+  <string name="model_info_deepseek_r1_1_5b_litert">[deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B) を [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM/blob/main/kotlin/README.md) で Android 向けに用意したバリアントです。</string>
+  <string name="model_info_tiny_garden_270m">Tiny Garden 向けにファインチューニングされた Function Gemma 270M モデル。</string>
+  <string name="model_info_mobile_actions_270m">Mobile Actions 向けにファインチューニングされた Function Gemma 270M モデル。</string>
+  <string name="fit_label_good">余裕あり</string>
+  <string name="fit_label_tight">ぎりぎり</string>
+  <string name="fit_label_too_big">大きすぎる</string>
+  <string name="fit_label_unknown">データなし</string>
+  <string name="common_of">の</string>
+  <string name="hf_model_fallback">モデル</string>
+  <string name="hf_vision_mmproj">ビジョン（mmproj %1$s）</string>
+  <string name="hf_vision_mmproj_no_quant">ビジョン（mmproj）</string>
+  <string name="palette_label_auto">自動</string>
+  <string name="palette_label_nexo">Nexo（ブルー）</string>
+  <string name="palette_label_violet">バイオレット</string>
+  <string name="palette_label_green">グリーン</string>
+  <string name="palette_label_rose">ローズ</string>
+  <string name="palette_label_amber">アンバー</string>
+  <string name="palette_label_red">レッド</string>
+  <string name="palette_label_cyan">シアン</string>
+  <string name="palette_label_turquoise">ターコイズ</string>
+  <string name="palette_label_custom">カスタムカラー</string>
+  <string name="appearance_wallpaper_nebula">星雲</string>
+  <string name="appearance_wallpaper_aurora">オーロラ</string>
+  <string name="appearance_wallpaper_rain">雨</string>
+  <string name="appearance_wallpaper_forest">森</string>
+  <string name="appearance_expression_neutral">ニュートラル</string>
+  <string name="appearance_expression_happy">嬉しい</string>
+  <string name="appearance_expression_sad">悲しい</string>
+  <string name="appearance_expression_angry">怒り</string>
+  <string name="appearance_expression_surprised">驚き</string>
+  <string name="appearance_expression_jealous">嫉妬</string>
+  <string name="chat_export_title">Nexo チャットのエクスポート</string>
+  <string name="chat_export_exported">エクスポート済み: %1$s</string>
+  <string name="chat_export_total">会話の合計: %1$d</string>
+  <string name="chat_export_conversation_n">--- 会話 %1$d: \"%2$s\" ---</string>
+  <string name="chat_export_conversation">会話: %1$s</string>
+  <string name="chat_export_model">モデル: %1$s</string>
+  <string name="chat_export_date">日付: %1$s</string>
+  <string name="chat_export_user">あなた</string>
+  <string name="chat_export_assistant">アシスタント</string>
+  <string name="chat_export_saved">保存先: ダウンロード/%1$s</string>
+  <string name="chat_export_error">エクスポート中にエラー</string>
+  <string name="rp_msg_imported_one">キャラクターをインポートしました: %1$s</string>
+  <string name="rp_msg_imported_many">%1$d 件のキャラクターをインポートしました</string>
+  <string name="rp_msg_import_failed_card">カードをインポートできませんでした</string>
+  <string name="rp_msg_import_failed">インポートできませんでした: %1$s</string>
+  <string name="rp_msg_unknown_error">不明なエラー</string>
+  <string name="rp_msg_restore_nothing">.zip に復元できる内容がありません。</string>
+  <string name="rp_msg_restore_failed">復元できませんでした: %1$s</string>
+  <string name="rp_msg_save_failed">保存できませんでした: %1$s</string>
+  <string name="rp_msg_save_persona_failed">ペルソナを保存できませんでした: %1$s</string>
+  <string name="rp_msg_select_persona_failed">ペルソナを切り替えできませんでした: %1$s</string>
+  <string name="rp_msg_delete_persona_failed">ペルソナを削除できませんでした: %1$s</string>
+  <string name="rp_msg_duplicate_failed">複製できませんでした: %1$s</string>
+  <string name="rp_msg_delete_failed">削除できませんでした: %1$s</string>
+  <string name="rp_msg_load_failed">キャラクターを読み込めませんでした: %1$s</string>
+  <string name="rp_msg_open_chat_failed">チャットを開けませんでした: %1$s</string>
+  <string name="rp_copy_name">%1$s のコピー</string>
+  <string name="sys_store_invalid_card">カードが無効です</string>
+  <string name="sys_store_download_failed">ダウンロードできませんでした: %1$s</string>
+  <string name="sys_store_error">エラー</string>
+  <string name="sys_store_added">追加済み: %1$s</string>
+  <string name="sys_store_import_failed">インポートできませんでした: %1$s</string>
+  <string name="sys_store_added_from">%1$s から追加: %2$s</string>
+  <string name="sys_store_lore_added">設定集「%1$s」（%2$d 件）を %3$s に追加しました</string>
+  <string name="sys_store_lore_failed">設定集を追加できませんでした: %1$s</string>
+  <string name="ttsx_model_legacy">旧モデル</string>
+  <string name="ttsx_voice_legacy_default">デフォルト</string>
+  <string name="ttsx_pktv_too_small">ファイルが小さすぎて PKTV ボイスではありません。</string>
+  <string name="ttsx_pktv_bad_magic">PocketTTS ボイスではありません（PKTV .bin）：「PKTV」ヘッダーがありません。</string>
+  <string name="ttsx_pktv_bad_frames">PKTV ヘッダーが無効なフレーム数を宣言しています（%1$d）。</string>
+  <string name="ttsx_pktv_bad_size">PKTV サイズが無効です: %1$d フレームは %2$d バイトであるべきですが、ファイルは %3$d バイトです。</string>
+  <string name="ttsx_pocket_v2_folder">このフォルダーは v2 形式の名前（flow_lm_*、mimi_*、tokenizer.model）を使用しているため、そのままではインポートできません。「モデルを検索 / Hugging Face のリンクを貼り付け」を使用するか（トークナイザーを変換し BOS を挿入します）、次のように名前を変更してください: %1$s。</string>
+  <string name="ttsx_pocket_no_parts">そのフォルダーに Pocket TTS のファイルが見つかりませんでした。必要なもの: %1$s（.int8.onnx バリアントも可）。</string>
+  <string name="ttsx_voice_default_name">ボイス</string>
+  <string name="ttsx_voice_legacy_character">キャラクターボイス %1$s</string>
+  <string name="asr_err_parakeet_transcribe">Parakeet が文字起こしできませんでした: %1$s</string>
+  <string name="card_err_empty">ファイルが空です</string>
+  <string name="card_err_too_large">ファイルが大きすぎます</string>
+  <string name="card_err_png_no_data">PNG にキャラクターデータが含まれていません</string>
+  <string name="card_err_invalid_json">ファイルは有効な JSON ではありません</string>
+  <string name="card_err_not_object">カードの JSON はオブジェクトである必要があります</string>
+  <string name="card_err_no_name">カードに名前がありません</string>
+  <string name="card_err_data_too_large">キャラクターデータが大きすぎます</string>
+  <string name="card_err_open_file">ファイルを開けませんでした</string>
+  <string name="card_err_zip_no_cards">zip に有効なカードが含まれていません</string>
+  <string name="store_err_unrecognized_link">認識できません。Chub のリンクまたは ID（ユーザー/プロジェクト）、Chub の設定集、Pygmalion、RisuRealm、AI Character Cards（AICC/作者/カード）、JannyAI、Perchance、または .png/.json への直接リンクが使えます。</string>
+  <string name="store_err_chub_no_lorebook">Chub でその設定集が見つかりませんでした</string>
+  <string name="store_err_chub_no_lorebook_id">Chub が設定集を返しませんでした</string>
+  <string name="store_err_lorebook_empty">設定集にテキストのある項目がありません</string>
+  <string name="store_err_is_lorebook">それは設定集であり、キャラクターではありません</string>
+  <string name="store_err_chub_no_card">Chub がカードを返しませんでした</string>
+  <string name="store_err_pygmalion_no_character">Pygmalion がキャラクターを返しませんでした</string>
+  <string name="store_err_janny_blocked">JannyAI がダウンロードを許可しませんでした（ボット対策）。ブラウザーからファイルをダウンロードし、「キャラクター」からインポートしてください。</string>
+  <string name="store_err_perchance_unreadable">Perchance のそのキャラクターを読み込めませんでした</string>
+  <string name="store_http_redirect_no_target">転送先のないリダイレクト</string>
+  <string name="store_http_server_code">サーバーが %1$d を返しました</string>
+  <string name="store_http_too_many_redirects">リダイレクトが多すぎます</string>
+  <string name="hf_err_redirect_no_target">転送先のないリダイレクト</string>
+  <string name="hf_err_too_many_redirects">リダイレクトが多すぎます</string>
+  <string name="hf_err_https_only">https のリンクのみ許可されています</string>
+  <string name="hf_err_not_found">見つかりません（プライベートリポジトリか、名前が間違っていませんか？）</string>
+  <string name="hf_err_hf_responded">Hugging Face が %1$d を返しました</string>
+  <string name="hf_err_no_space">空き容量が不足しています（%1$d MB の空きが必要）</string>
+  <string name="hf_err_cancelled">ダウンロードをキャンセルしました</string>
+  <string name="hf_err_incomplete">ダウンロードが不完全です（%2$d バイト中 %1$d バイト）。再試行して再開してください。</string>
+  <string name="hf_err_save_failed">ファイルを保存できませんでした</string>
+  <string name="sys_offline_blocked_network">ネットワークがブロックされました: Nexo はオフラインモードです</string>
+  <string name="asr_err_missing_file">ファイル %1$s がありません</string>
+  <string name="asr_err_mic_permission">マイクの許可がありません。</string>
+  <string name="asr_err_mic_permission_local">ローカル音声入力にマイクの許可がありません。</string>
+  <string name="asr_err_mic_open">マイクを開けませんでした: %1$s</string>
+  <string name="asr_err_mic_unavailable">マイクを利用できません。</string>
+  <string name="asr_err_mic_unavailable_local">ローカル音声入力でマイクを利用できません。</string>
+  <string name="asr_err_mic_read">マイクから読み取れませんでした（%1$d）。</string>
+  <string name="asr_err_mic_read_code">マイクから読み取れませんでした（コード %1$d）。</string>
+  <string name="asr_status_listening_offline">聞き取り中… 話してから黙ると文字起こしします。</string>
+  <string name="asr_status_heard_little">ほとんど聞こえませんでした。引き続き聞き取り中…</string>
+  <string name="asr_status_heard_nothing">何も聞こえませんでした。引き続き聞き取り中…</string>
+  <string name="asr_status_loading_parakeet">Parakeet を読み込み中（初回は時間がかかります）…</string>
+  <string name="asr_err_load_parakeet">Parakeet を読み込めませんでした: %1$s</string>
+  <string name="asr_err_load_parakeet_models">Parakeet を読み込めませんでした。「モデル」から再ダウンロードしてください。</string>
+  <string name="asr_err_parakeet_not_loaded">Parakeet が読み込まれていません。</string>
+  <string name="asr_err_empty_turn">このターンでは何も聞き取れませんでした。</string>
+  <string name="asr_err_empty_audio">音声が空です。</string>
+  <string name="asr_err_empty_audio_result">音声から何も聞き取れませんでした。</string>
+  <string name="asr_err_transcribe_turn">このターンを文字起こしできませんでした。</string>
+  <string name="asr_err_open_audio">その音声を開けませんでした。.wav、.mp3、.m4a をお試しください。</string>
+  <string name="asr_status_transcribing_parakeet">Parakeet でターンを文字起こし中…</string>
+  <string name="asr_status_transcribing_whisper">Whisper でターンを文字起こし中…</string>
+  <string name="asr_status_loading_local">ローカル音声を読み込み中…</string>
+  <string name="asr_err_load_dictation">音声入力モデルを読み込めませんでした: %1$s</string>
+  <string name="asr_err_dictation_local">ローカル音声入力: %1$s</string>
+  <string name="asr_err_load_whisper">Whisper モデルを読み込めませんでした。「モデル」から再ダウンロードしてください。</string>
+  <string name="asr_status_loading_whisper">Whisper を読み込み中…</string>
+  <string name="bench_status_generating">生成中…</string>
+  <string name="bench_status_freeing_memory">メモリを解放中…</string>
+  <string name="bench_status_loading">%1$s を読み込み中…</string>
+  <string name="bench_status_warmup">ウォームアップ（計測対象外）…</string>
+  <string name="bench_status_pass">%2$d 回中 %1$d 回目: プロンプトを処理中…</string>
+  <string name="bench_err_timeout">タイムアウト（10 分）</string>
+  <string name="bench_err_no_output">モデルが何も生成しませんでした</string>
+  <string name="bench_err_not_loaded">モデルが読み込まれませんでした</string>
+  <string name="bench_err_no_rounds">計測された回がありません</string>
+  <string name="misc1_prompt_rewrite_prefix">次のテキストを %1$s な口調で書き直してください: </string>
+  <string name="misc1_prompt_summarize_prefix">次をこの形式で要約してください: %1$s: </string>
+  <string name="misc1_prompt_code_prefix">%1$s で次のためのコードを書いてください: </string>
+  <string name="misc1_example_free_form_1">「20 歳の友情」をテーマにしたポッドキャストのトピックを 3 つ提案してください。</string>
+  <string name="misc1_example_free_form_2">基本的なロゴデザインの依頼に必要なセクションの要点をまとめてください。</string>
+  <string name="misc1_example_free_form_3">スマートウォッチを買う前に考慮すべき利点 3 つと欠点 3 つを挙げてください。</string>
+  <string name="misc1_example_free_form_4">テクノロジーの未来について短く前向きな一文を書いてください。</string>
+  <string name="misc1_example_free_form_5">植物の識別を助けるモバイルアプリの名前候補を 3 つ生成してください。</string>
+  <string name="misc1_example_free_form_6">AI と機械学習の違いを 2 文で説明してください。</string>
+  <string name="misc1_example_free_form_7">日なたで眠る猫についての簡単な俳句を作ってください。</string>
+  <string name="misc1_example_free_form_8">一般的なキッチンの食材を使ってインスタント麺をもっとおいしくする方法を 3 つ挙げてください。</string>
+  <string name="misc1_example_rewrite_1">チームの皆さん、明日 10 時に会議があることをお知らせしたくてメールしました。ぜひ参加してください！</string>
+  <string name="misc1_example_rewrite_2">今回の新しいソフトウェアアップデートには、いくつかのバグ修正とパフォーマンスの改善が含まれています。</string>
+  <string name="misc1_example_rewrite_3">天気が悪かったため、イベントを延期することにしました。</string>
+  <string name="misc1_example_rewrite_4">ご依頼の資料を添付しましたので、ご確認ください。</string>
+  <string name="misc1_example_rewrite_5">チームへようこそ。オンボーディング資料をご確認ください。</string>
+  <string name="misc1_example_summarize_1">新型の Pixel スマートフォンは、高度なカメラシステムを備え、低照度での性能向上と AI 編集ツールを搭載しています。画面はより明るく省電力になりました。最新の Tensor チップで動作し、より速い処理と優れたセキュリティ機能を提供します。バッテリーの持ちも良くなり、ほとんどのユーザーに終日使える電力を提供します。</string>
+  <string name="misc1_example_summarize_2">今週金曜日 1 月 24 日から、ジャイアントパンダの Bao Li と Qing Bao が国立動物園およびスミソニアン保全生物学研究所（NZCBI）で一般公開されます。3 歳の 2 頭は昨年 10 月にワシントンに到着し、デビュー前に検疫期間を過ごしました。NZCBI と CWCA の新たな協定により、Qing Bao と Bao Li は年間 100 万ドルの料金と引き換えに、2034 年 4 月までの 10 年間アメリカに滞在します。パンダの性的成熟は 4～7 歳なので、このペアはまだ繁殖には若すぎます。「今はちょうどぎこちない思春期のようです」と Lally 氏は WUSA9 に語りました。「繁殖の準備ができた兆しが見え始めるまで、あと 2 年ほどかかります」。</string>
+  <string name="misc1_example_code_1">「こんにちは、世界！」と表示するアラートボックスを作成する</string>
+  <string name="misc1_example_code_2">値が「AI ギャラリー」の \'appName\' という不変変数を宣言する</string>
+  <string name="misc1_example_code_3">for ループを使って 1 から 5 までの数字を出力する。</string>
+  <string name="misc1_example_code_4">整数の二乗を返す関数を書く。</string>
+  <string name="ct_tryout_map_prompt">インタラクティブマップで Googleplex を表示して。</string>
+  <string name="ct_tryout_password_prompt">記号を含む 20 文字の安全なパスワードを生成して</string>
+  <string name="ct_tryout_hash_prompt">\"gemma\" の sha1 ハッシュは何ですか？</string>
+  <string name="ct_tryout_budget_prompt">今日のコーヒー代 12 $ を記録して、予算ダッシュボードを見せて</string>
+  <string name="ct_tryout_translator_prompt">\'おはようございます、お元気ですか？\' を日本語に翻訳して</string>
+  <string name="ct_tryout_email_prompt">\'おはようございます\' を件名にして abc@example.com にメールを送って。本文: \'今夜の予定は？\'</string>
+  <string name="ct_tryout_mood_prompt">昨日は雨がかなり降ったので気分を 2、今日はピックルボールをして最高だったので 9 として記録して。それから気分ダッシュボードを見せて。</string>
+  <string name="ct_tryout_wikipedia_prompt">2026 年アカデミー賞について Wikipedia で調べて。作品賞を受賞したのは誰か教えて。</string>
+  <string name="ct_tryout_qr_prompt">Generate QR code for https://deepmind.google/models/gemma/</string>
+  <string name="mobile_actions_prompt_flash_on">ライトを点けて</string>
+  <string name="mobile_actions_prompt_flash_off">ライトを消して</string>
+  <string name="mobile_actions_prompt_create_contact">John Smith という名前の連絡先を作成して。メールは js@example.com、電話番号は 123 456 7890。</string>
+  <string name="mobile_actions_prompt_send_email">件名「会議」、本文「John さん、明日 15:00 にお会いしましょう。」で js@example.com にメールを送って。</string>
+  <string name="mobile_actions_prompt_create_calendar_event">明日 14:30 に「チーム会議」というカレンダー予定を作成して</string>
+  <string name="mobile_actions_prompt_show_location_on_map">地図で Googleplex を表示して</string>
+  <string name="mobile_actions_prompt_open_wifi_settings">WIFI の設定を開いて</string>
+  <string name="mobile_actions_prompt_set_alarm">7:30 にアラームを設定して</string>
+  <string name="mobile_actions_prompt_set_timer">5 分のタイマーを設定して</string>
+  <string name="mobile_actions_prompt_dial_number">555-123-4567 に電話して</string>
+  <string name="mobile_actions_prompt_send_sms">555-123-4567 に「今向かっています」と SMS を送って</string>
+  <string name="mobile_actions_prompt_open_url">ブラウザーで google.com を開いて</string>
+  <string name="mobile_actions_prompt_open_bluetooth_settings">Bluetooth の設定を開いて</string>
+  <string name="mobile_actions_prompt_open_sound_settings">サウンドの設定を開いて</string>
+  <string name="skill_error_fetch_json">%1$s の JSON を取得または解析できませんでした</string>
+  <string name="skill_error_load_list">スキル一覧を読み込めませんでした: %1$s</string>
+  <string name="skill_error_fetch_md">SKILL.md をダウンロードできませんでした: %1$s</string>
+  <string name="skill_error_empty_md_url">%1$s の SKILL.md が空です</string>
+  <string name="skill_error_parse_md_url">%1$s からの SKILL.md の解析中にエラー: %2$s</string>
+  <string name="skill_error_exists">「%1$s」という名前のスキルはすでに存在します。</string>
+  <string name="skill_error_no_dir">ディレクトリが選択されていません。</string>
+  <string name="skill_error_md_not_found">選択したディレクトリに SKILL.md が見つかりませんでした。</string>
+  <string name="skill_error_read_md">SKILL.md を読み込めませんでした: %1$s</string>
+  <string name="skill_error_parse_md">SKILL.md の解析中にエラー: %1$s</string>
+  <string name="skill_error_access_dir">選択したディレクトリにアクセスできませんでした。</string>
+  <string name="skill_error_unknown_conversion">SKILL.md の変換中に不明なエラーが発生しました。</string>
+  <string name="skill_error_cannot_edit_builtin">組み込みスキルは編集できません。</string>
+  <string name="skill_error_rename_dir">スキルのディレクトリ名を %1$s から %2$s に変更できませんでした。</string>
+  <string name="skill_error_save">スキルを保存できませんでした: %1$s</string>
+  <string name="share_character_title">キャラクターを共有</string>
+  <string name="sys_download_channel_desc">モデルのダウンロード通知</string>
+  <string name="sys_downloading_named">「%1$s」をダウンロード中</string>
+  <string name="sys_downloading_progress">ダウンロード中: %1$d %%</string>
+  <string name="sys_model_generic">モデル</string>
+  <string name="ttsx_err_not_loaded">音声エンジンが読み込まれていません</string>
+  <string name="ttsx_err_engine_outdated">sherpa-onnx: %1$s がありません（古いバージョンのライブラリですか？）</string>
+  <string name="ttsx_err_kokoro_library">Kokoro 対応の sherpa-onnx ライブラリがありません（app/libs/sherpa-onnx.aar）。</string>
+  <string name="ttsx_err_pocket_library">Pocket TTS 対応の sherpa-onnx ライブラリがありません。app/libs/sherpa-onnx.aar に .aar を追加してください（音声画面の手順を参照）。</string>
+  <string name="ttsx_err_supertonic_library">Supertonic TTS 対応の sherpa-onnx ライブラリがありません。app/libs/sherpa-onnx.aar に .aar を追加してください。</string>
+  <string name="ttsx_err_kokoro_load">Kokoro を読み込めませんでした: %1$s</string>
+  <string name="ttsx_err_mediapipe_library">このビルドには MediaPipe Tasks Audio ライブラリがありません。</string>
+  <string name="ttsx_err_mediapipe_model">Pocket MediaPipe モデルが見つかりませんでした: %1$s</string>
+  <string name="ttsx_err_mediapipe_synth">Pocket MediaPipe でボイス「%1$s」の合成に失敗しました。</string>
+  <string name="ttsx_err_mediapipe_timeout">Pocket MediaPipe の合成に時間がかかりすぎたためキャンセルしました。</string>
+  <string name="ttsx_err_mediapipe_cancelled">合成をキャンセルしました。</string>
+  <string name="ttsx_err_wav_invalid">ボイスサンプルが有効な WAV ではありません</string>
+  <string name="ttsx_err_mix_empty">ミックス JSON が空か、大きすぎます。</string>
+  <string name="ttsx_err_json_invalid">ファイルは有効な JSON ではありません。</string>
+  <string name="ttsx_err_mix_not_object">ミックス JSON はオブジェクトである必要があります。</string>
+  <string name="ttsx_err_mix_voices_block">ボイスと重みを含む「voices」ブロックがありません。</string>
+  <string name="ttsx_err_mix_count">「voices」に Kokoro のボイスを 1～%1$d 個指定してください。</string>
+  <string name="ttsx_err_mix_unknown_voice">ボイス「%1$s」はこの Kokoro モデルに存在しません。</string>
+  <string name="ttsx_err_mix_weight_number">「%1$s」の重みは数値である必要があります。</string>
+  <string name="ttsx_err_mix_weight_positive">「%1$s」の重みは 0 より大きい必要があります。</string>
+  <string name="ttsx_err_mix_no_voices">ミックスに有効なボイスがありません。</string>
+  <string name="ttsx_err_mix_same_lang">同じ言語のボイスだけを混ぜられます。「%1$s」は別の言語です。</string>
+  <string name="ttsx_err_mix_sum_positive">重みの合計は 0 より大きい必要があります。</string>
+  <string name="ttsx_err_mix_missing_vector">ボイス「%1$s」のベクトルがありません。</string>
+  <string name="ttsx_err_mix_voice_size">ボイス「%1$s」は %2$d バイトではありません。</string>
+  <string name="ttsx_err_mix_no_base">アクティブな Kokoro モデルの voices.bin が見つかりませんでした。</string>
+  <string name="ttsx_err_mix_base_format">voices.bin は Kokoro ボイスの想定形式ではありません。</string>
+  <string name="ttsx_err_mix_voice_missing_model">アクティブな Kokoro モデルは %1$d 個のボイスしかなく、「%2$s」を含んでいません。</string>
+  <string name="backup_section_characters">キャラクター</string>
+  <string name="backup_section_memories">思い出</string>
+  <string name="backup_section_personas">ペルソナ</string>
+  <string name="backup_section_presets">プリセット（エンジンとサンプリング）</string>
+  <string name="backup_section_scenes">シーン</string>
+  <string name="rp_err_model_loading">モデルがまだ読み込み中です（%1$s）。数秒後にもう一度メッセージを送信してください。</string>
+  <string name="rp_err_no_message">送信するメッセージがありません。</string>
+  <string name="rp_err_engine_busy_reset">エンジンがまだ使用中のため、今は会話をリセットできません</string>
+  <string name="rp_err_engine_busy_generate">エンジンが前の応答の処理でまだ使用中です。数秒後にもう一度お試しください。</string>
+  <string name="ttsx_err_onnx_no_graph">ファイルは ONNX モデルではありません（graph がありません）</string>
+  <string name="ttsx_err_onnx_no_output">エンコーダーが出力を宣言していません</string>
+  <string name="ttsx_err_onnx_output_no_name">エンコーダーの出力に名前がありません</string>
+  <string name="ttsx_err_npy_bos_width">bos_before_voice.npy の幅が想定外です（%1$d）</string>
+  <string name="ttsx_err_npy_invalid">.npy ファイルではありません</string>
+  <string name="ttsx_err_npy_version">未対応の .npy バージョンです: %1$d</string>
+  <string name="ttsx_err_npy_header_truncated">.npy ヘッダーが切り詰められています</string>
+  <string name="ttsx_err_npy_no_shape">.npy が shape を宣言していません</string>
+  <string name="ttsx_err_npy_shape">BOS は形状 (1, 1, 幅) である必要があります: %1$s</string>
+  <string name="ttsx_err_npy_not_float">BOS は float32 である必要があります: %1$s</string>
+  <string name="ttsx_err_npy_incomplete">BOS のデータが不完全です</string>
+  <string name="ttsx_err_onnx_output_no_type">出力が型を宣言していません</string>
+  <string name="ttsx_err_onnx_output_not_tensor">出力がテンソルではありません</string>
+  <string name="ttsx_err_onnx_output_no_shape">出力が形状を宣言していません</string>
+  <string name="ttsx_err_onnx_output_dims">エンコーダーの出力が 3 次元ではありません</string>
+  <string name="ttsx_err_proto_tag">無効な protobuf タグ</string>
+  <string name="ttsx_err_proto_f64">f64 フィールドが切り詰められています</string>
+  <string name="ttsx_err_proto_len">長さ指定フィールドが切り詰められています</string>
+  <string name="ttsx_err_proto_f32">f32 フィールドが切り詰められています</string>
+  <string name="ttsx_err_onnx_wire">ONNX で未対応のワイヤータイプ %1$d</string>
+  <string name="ttsx_err_proto_varint">varint が切り詰められています</string>
+  <string name="ttsx_err_sp_eof">予期しない終端</string>
+  <string name="ttsx_err_sp_varint">varint が長すぎます</string>
+  <string name="ttsx_err_sp_wire">フィールドタイプ %1$d</string>
+  <string name="ttsx_err_sp_piece_truncated">ピースが切り詰められています</string>
+  <string name="ttsx_err_sp_not_tokenizer">ファイルは SentencePiece の tokenizer.model のようには見えません</string>
+  <string name="ttsx_err_sp_hf_not_unigram">tokenizer.json は語彙を持つ Unigram モデルではありません</string>
+  <string name="ttsx_err_sp_empty">語彙が空です</string>
+  <string name="logs_share_title">ログを送信</string>
+  <string name="logs_share_subject">Nexo のログ</string>
+  <string name="aicore_err_scope_init">初期化エラー: CoroutineScope が null です</string>
+  <string name="aicore_status_available">モデルを利用できます</string>
+  <string name="aicore_status_downloading">ダウンロード中（%1$d バイト）</string>
+  <string name="aicore_status_download_failed">ダウンロードに失敗しました: %1$s</string>
+  <string name="aicore_status_download_completed">ダウンロード完了</string>
+  <string name="aicore_status_unavailable">この機能はこのデバイスでは利用できません。</string>
+  <string name="aicore_status_unknown">不明な機能の状態: %1$s</string>
+  <string name="aicore_err_unknown">不明なエラー</string>
+  <string name="aicore_err_download_unknown">不明なダウンロードエラー</string>
+  <string name="aicore_err_unavailable">AICore モデルはこのデバイスでは利用できません。</string>
+  <string name="aicore_err_not_initialized">AICore モデルのインスタンスが初期化されていません。</string>
+  <string name="aicore_err_scope_inference">推論エラー: CoroutineScope が null です</string>
+  <string name="aicore_err_inference">エラー: %1$s</string>
+  <string name="rp_err_model_load_failed">GGUF モデルを読み込めませんでした</string>
+  <string name="rp_err_inference_failed">推論エラー</string>
+</resources>

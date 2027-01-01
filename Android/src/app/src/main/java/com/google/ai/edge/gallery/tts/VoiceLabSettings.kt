@@ -59,12 +59,12 @@ object VoiceLabSettings {
     val refFixed = p.getBoolean(K_REF_FIX, false)
     val defaultScript = VoiceScript.defaultFor(context)
     val savedScript = p.getString(K_SCRIPT, null)
-    // Migración: instalaciones en inglés que solo tenían guardado el guion por defecto español
-    // (lo escribía cualquier guardado de ajustes) pasan al guion inglés equivalente.
+    // Migración: instalaciones que solo tenían guardado el guion por defecto español
+    // (lo escribía cualquier guardado de ajustes) pasan al guion equivalente de su idioma.
     val script =
       when {
         savedScript == null -> defaultScript
-        savedScript == VoiceScript.DEFAULT && defaultScript == VoiceScript.DEFAULT_EN -> defaultScript
+        savedScript == VoiceScript.DEFAULT && defaultScript != VoiceScript.DEFAULT -> defaultScript
         else -> savedScript
       }
     return VoiceLabConfig(

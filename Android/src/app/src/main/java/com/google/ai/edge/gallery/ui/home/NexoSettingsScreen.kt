@@ -306,6 +306,15 @@ private fun NexoOwnSettingsScreen(
     when (tag) {
       "es" -> "Español"
       "en" -> "English"
+      "fr" -> "Français"
+      "de" -> "Deutsch"
+      "it" -> "Italiano"
+      "pt" -> "Português"
+      "zh" -> "中文"
+      "hi" -> "हिन्दी"
+      "ru" -> "Русский"
+      "ja" -> "日本語"
+      "ko" -> "한국어"
       else -> {
         val l = java.util.Locale.forLanguageTag(tag)
         l.getDisplayLanguage(l).replaceFirstChar { it.uppercase() }
@@ -326,6 +335,15 @@ private fun NexoOwnSettingsScreen(
       "" to systemLabel,
       "es" to stringResource(R.string.nexo_language_spanish),
       "en" to stringResource(R.string.nexo_language_english),
+      "fr" to stringResource(R.string.nexo_language_french),
+      "de" to stringResource(R.string.nexo_language_german),
+      "it" to stringResource(R.string.nexo_language_italian),
+      "pt" to stringResource(R.string.nexo_language_portuguese),
+      "zh" to stringResource(R.string.nexo_language_chinese),
+      "hi" to stringResource(R.string.nexo_language_hindi),
+      "ru" to stringResource(R.string.nexo_language_russian),
+      "ja" to stringResource(R.string.nexo_language_japanese),
+      "ko" to stringResource(R.string.nexo_language_korean),
     )
 
   NexoScaffold(

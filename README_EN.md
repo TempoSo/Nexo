@@ -6,7 +6,7 @@
 
 [![Fork](https://img.shields.io/badge/Fork%20of-Box%20(jegly)-6272A4.svg)](https://github.com/jegly/Box)
 [![Android](https://img.shields.io/badge/Android-13%2B-50FA7B.svg?logo=android&logoColor=white)](https://developer.android.com)
-[![Languages](https://img.shields.io/badge/Languages-Espa%C3%B1ol%20%2F%20English-FFB86C.svg)]()
+[![Languages](https://img.shields.io/badge/Languages-11%20languages-FFB86C.svg)]()
 [![Network](https://img.shields.io/badge/Fully%20local-No%20cloud-FF5555.svg)]()
 [![License](https://img.shields.io/badge/License-Apache%202.0-8BE9FD.svg)](LICENSE)
 
@@ -68,7 +68,7 @@ It started as a fork of [Box](https://github.com/jegly/Box) (itself derived from
 - Customisable home screen with your favourite apps pinned.
 
 ### 🌍 Language, theme and accessibility
-- Interface in **Spanish and English**, or follow your system language automatically.
+- Interface in **11 languages** —Spanish, English, French, German, Italian, Portuguese, Chinese, Hindi, Russian, Japanese and Korean—, or follow your system language automatically.
 - Light and dark themes plus several colour palettes; **Material You** when your phone supports it.
 - «Nexo settings» brings appearance and language together in one place.
 

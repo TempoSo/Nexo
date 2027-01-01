@@ -1,0 +1,2572 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ Copyright 2025 Google LLC
+
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+
+     http://www.apache.org/licenses/LICENSE-2.0
+
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+-->
+
+<resources>
+  <string name="all" translatable="true">全部</string>
+  <string name="add" translatable="true">添加</string>
+  <string name="added" translatable="true">已添加</string>
+  <string name="add_audio" translatable="true">+音频</string>
+  <string name="aicore_access_panel_title" translatable="true">你暂时无法访问此模型。请按照步骤操作，完成后返回。</string>
+  <string name="aicore_access_panel_button" translatable="true">打开指南</string>
+  <string name="aicore_image_limit_message" translatable="true">当前模型每个聊天仅支持 1 张图片。要询问另一张图片，请新建一个聊天。</string>
+  <string name="aichat_initializing_title" translatable="true">正在初始化模型</string>
+  <string name="aichat_initializing_content" translatable="true">请稍候，这可能需要最多 1 分钟</string>
+  <string name="app_intro" translatable="true">探索一个充满精彩模型的设备世界：</string>
+  <string name="app_name" translatable="false">Nexo</string>
+  <string name="app_name_first_part" translatable="false">Nexo</string>
+  <string name="app_name_second_part" translatable="false">IA</string>
+  <string name="askimage_emptystate_title" translatable="true">向图片提问</string>
+  <string name="askimage_emptystate_content" translatable="true">首先，点击下方的 + 添加一张图片（每个聊天最多 10 张），然后输入指令来对图片提问。</string>
+  <string name="askimage_emptystate_content_aicore" translatable="true">首先，点击下方的 + 添加一张图片（每个聊天最多 1 张），然后输入指令来对图片提问。</string>
+  <string name="askaudio_emptystate_title" translatable="true">向音频提问</string>
+  <string name="askaudio_emptystate_content" translatable="true">首先，点击下方的 + 添加一段音频片段（仅限 1 段，最长 30 秒），然后输入指令以转写或翻译它。</string>
+  <string name="gallery_news_notification_title" translatable="true">图库新闻</string>
+  <string name="baseline" translatable="true">基准</string>
+  <string name="basic_info" translatable="true">基本信息</string>
+  <string name="benchmark" translatable="true">性能测试</string>
+  <string name="benchmark_comparison_help_title" translatable="true">如何比较性能测试运行结果</string>
+  <string name="benchmark_comparison_help_content" translatable="true">点击任意运行结果卡片上的 **基准** 标签，将其设为比较基准。我们会自动计算并显示 **所有其他** 结果卡片中的百分比差异。</string>
+  <string name="benchmark_model" translatable="true">测试模型</string>
+  <string name="benchmark_results" translatable="true">性能测试结果</string>
+  <string name="benchmark_no_results" translatable="true">没有性能测试结果</string>
+  <string name="benchmark_tokens_limit_message" translatable="true">请确保预填充与解码的 token 总数保持在模型的最大 token 限制以下（%d 对比 %d）</string>
+  <string name="best_overall" translatable="true">综合最佳</string>
+  <string name="model_list_experimental_label" translatable="true">实验性</string>
+  <string name="cancel" translatable="true">取消</string>
+  <string name="category_unlabeled" translatable="true">未分类</string>
+  <string name="category_llm" translatable="true">本地聊天</string>
+  <string name="category_agents" translatable="true">智能体</string>
+  <string name="category_classical_ml" translatable="true">传统机器学习</string>
+  <string name="category_experimental" translatable="true">实验性</string>
+  <string name="category_image_gen" translatable="true">本地扩散</string>
+  <string name="category_voice" translatable="true">语音</string>
+  <string name="chat_textinput_placeholder" translatable="true">输入消息…</string>
+  <string name="chat_you" translatable="true">你</string>
+  <string name="chat_llm_agent_name" translatable="true">LLM</string>
+  <string name="show_thinking" translatable="true">显示推理过程</string>
+  <string name="checking_access" translatable="true">正在检查访问权限...</string>
+  <string name="close" translatable="true">关闭</string>
+  <string name="collapse_all" translatable="true">全部折叠</string>
+  <string name="discard" translatable="true">放弃</string>
+  <string name="discard_changes_dialog_title" translatable="true">放弃更改？</string>
+  <string name="discard_changes_dialog_content" translatable="true">你有未保存的更改。确定要放弃吗？</string>
+  <string name="delete_benchmark_result_dialog_title" translatable="true">删除性能测试结果</string>
+  <string name="delete_benchmark_result_dialog_content" translatable="true">确定要删除该性能测试结果吗？</string>
+  <string name="error" translatable="true">错误</string>
+  <string name="confirm_delete_model_dialog_title" translatable="true">删除下载内容</string>
+  <string name="confirm_delete_model_dialog_content" translatable="true">确定要删除已下载的模型 \"%s\" 吗？</string>
+  <string name="conversation_reset_message" translatable="true">对话已重置</string>
+  <string name="engin_reset_message" translatable="true">引擎已重置</string>
+  <string name="chat_agent_agent_name" translatable="true">智能体</string>
+  <string name="chat_generic_agent_name" translatable="true">模型</string>
+  <string name="chat_generic_result_name" translatable="true">结果</string>
+  <string name="clear" translatable="true">清除</string>
+  <string name="collect" translatable="true">收集</string>
+  <string name="color" translatable="true">颜色</string>
+  <string name="config_dialog_tab_model_configs" translatable="true">模型配置</string>
+  <string name="config_dialog_tab_system_prompt" translatable="true">系统指令</string>
+  <string name="continue_button_label" translatable="true">继续</string>
+  <string name="conversation_history" translatable="true">对话历史</string>
+  <string name="copy" translatable="true">复制</string>
+  <string name="create" translatable="true">创建</string>
+  <string name="delete" translatable="true">删除</string>
+  <string name="description_required" translatable="true">描述*</string>
+  <string name="disabled" translatable="true">已禁用</string>
+  <string name="dismiss" translatable="true">放弃</string>
+  <string name="done" translatable="true">完成</string>
+  <string name="download" translatable="true">下载</string>
+  <string name="downloaded_size" translatable="true">已下载 %1$s</string>
+  <string name="drawer_settings_label" translatable="true">设置</string>
+  <string name="drawer_settings_description" translatable="true">管理应用设置</string>
+  <string name="drawer_models_label" translatable="true">模型</string>
+  <string name="drawer_models_description" translatable="true">浏览、测试和评估模型</string>
+  <string name="edit" translatable="true">编辑</string>
+  <string name="edit_secret" translatable="true">编辑密钥</string>
+  <string name="enter_instruction" translatable="true">输入指令</string>
+  <string name="expand_all" translatable="true">全部展开</string>
+  <string name="failed_to_save" translatable="true">保存失败</string>
+  <string name="flashlight_off_message" translatable="true">我已关闭手电筒。</string>
+  <string name="flashlight_on_message" translatable="true">我已打开手电筒。</string>
+  <string name="function_name" translatable="true">函数名称</string>
+  <string name="generate_and_copy" translatable="true">生成并复制</string>
+  <string name="grant_permissions" translatable="true">授予权限</string>
+  <string name="grant_record_audio_permission" translatable="true">授予录音权限</string>
+  <string name="hold_down_to_talk" translatable="true">按住说话</string>
+  <string name="input_history" translatable="true">输入历史</string>
+  <string name="instructions" translatable="true">指令</string>
+  <string name="introducing" translatable="true">隆重推出</string>
+  <string name="invalid_response" translatable="true">无效响应</string>
+  <string name="learn_more" translatable="true">了解更多及模型许可</string>
+  <string name="listening" translatable="true">正在聆听...</string>
+  <string name="litert_community_label" translatable="true">LiteRT 社区</string>
+  <string name="loading_model_list" translatable="true">正在加载模型列表...</string>
+  <string name="logs_viewer_filter_text_input_placeholder" translatable="true">筛选日志</string>
+  <string name="logs_viewer_title" translatable="true">日志查看器</string>
+  <string name="logs_viewer_no_matching_logs" translatable="true">没有与筛选条件匹配的日志</string>
+  <string name="memory_warning_content" translatable="true">你选择的模型可能会超出设备可用内存，并导致应用崩溃。为获得更好的体验，建议尝试较小的模型。</string>
+  <string name="memory_warning_proceed_anyway" translatable="true">仍然继续</string>
+  <string name="memory_warning_title" translatable="true">内存警告</string>
+  <string name="max_tokens_warning_message" translatable="true">将最大 token 数设置为 10000 以上可能会导致应用不稳定。</string>
+  <string name="model_is_initializing_msg" translatable="true">正在初始化模型…</string>
+  <string name="model_list_imported_models_title" translatable="true">已导入的模型</string>
+  <plurals name="model_list_number_of_models_available" translatable="true">
+    <item quantity="one">%d 个可用模型</item>
+    <item quantity="other">%d 个可用模型</item>
+  </plurals>
+  <string name="model_list_recommended_models_title" translatable="true">推荐模型</string>
+  <string name="model_manager" translatable="true">模型管理器</string>
+  <string name="model_manager_select_task_title" translatable="true">选择要测试的用例</string>
+  <string name="model_not_downloaded_msg" translatable="true">模型尚未下载</string>
+  <string name="name" translatable="true">名称</string>
+  <string name="no_cutouts_collected" translatable="true">尚未收集任何抠图</string>
+  <string name="notification_content_fail" translatable="true">无法下载模型 \"%s\"</string>
+  <string name="notification_content_success" translatable="true">模型 \"%s\" 已下载</string>
+  <string name="notification_title_fail" translatable="true">模型下载失败</string>
+  <string name="notification_title_success" translatable="true">模型下载成功</string>
+  <string name="ok" translatable="true">确定</string>
+  <string name="paste_from_clipboard" translatable="true">从剪贴板粘贴</string>
+  <string name="pick_from_album" translatable="true">从相册选择</string>
+  <string name="preview" translatable="true">预览</string>
+  <string name="release_to_send" translatable="true">松开即可发送</string>
+  <string name="replace" translatable="true">替换</string>
+  <string name="results" translatable="true">结果</string>
+  <string name="reset" translatable="true">重置</string>
+  <string name="reset_note" translatable="true">点击 \"重置\" 只会重置 LiteRT-LM 引擎。游戏进度不会受到影响。</string>
+  <string name="resetting_engine" translatable="true">正在重置引擎...</string>
+  <string name="restore_default" translatable="true">恢复默认</string>
+  <string name="reinitializing_description" translatable="true">游戏进度不会受到影响</string>
+  <string name="run" translatable="true">运行</string>
+  <string name="running" translatable="true">正在运行...</string>
+  <plurals name="runs" translatable="true">
+    <item quantity="one">%d 次运行</item>
+    <item quantity="other">%d 次运行</item>
+  </plurals>
+  <string name="run_again" translatable="true">再次运行</string>
+  <string name="run_benchmark" translatable="true">运行性能测试</string>
+  <string name="run_benchmark_confirmation_msg" translatable="true">此过程通常需要几分钟，且开始后无法中断。要继续吗？</string>
+  <string name="running_benchmark_msg" translatable="true">正在运行模型性能测试...</string>
+  <string name="save" translatable="true">保存</string>
+  <string name="secret" translatable="true">密钥</string>
+  <string name="select_downloaded_model" translatable="true">选择一个已下载的模型</string>
+  <string name="select_model" translatable="true">选择一个模型</string>
+  <string name="selected_count" translatable="true">已选择 %d 个</string>
+    <string name="settings_dialog_gemma_prohibited_use_policy" translatable="true">Gemma 禁止使用政策</string>
+  <string name="share" translatable="true">分享</string>
+  <string name="slide_up_to_cancel" translatable="true">向上滑动以取消</string>
+  <string name="system_prompt_updated" translatable="true">系统指令已更新</string>
+  <string name="take_a_picture" translatable="true">拍照</string>
+  <string name="tap_to_change_color" translatable="true">点击更改颜色</string>
+  <string name="tap_to_see_value" translatable="true">点击图表查看数值</string>
+  <string name="test" translatable="true">测试</string>
+  <string name="text_image_generation_text_field_placeholder" translatable="true">输入指令…</string>
+  <string name="text_input_placeholder_llm_chat" translatable="true">输入指令…</string>
+  <string name="tos_dialog_title_app" translatable="true">欢迎使用 Nexo</string>
+  <string name="tos_dialog_title_gemma" translatable="true">Gemma 使用条款</string>
+  <string name="tos_dialog_accept_and_continue_button_label" translatable="true">接受 &amp; 继续</string>
+  <string name="tos_dialog_agree_and_continue_button_label" translatable="true">同意 &amp; 继续</string>
+  <string name="try_it" translatable="true">打开</string>
+  <string name="turn_on_all" translatable="true">全部开启</string>
+  <string name="turn_off_all" translatable="true">全部关闭</string>
+  <string name="undo" translatable="true">撤销</string>
+  <string name="unsupported_action" translatable="true">不支持的操作</string>
+  <string name="set_screen_brightness_message" translatable="true">我已将屏幕亮度调整为 %1$d%%。</string>
+  <string name="set_timer_message" translatable="true">正在将定时器设为 %1$d 秒。</string>
+  <string name="add_calendar_event_message" translatable="true">正在将 \"团队会议 (10:00-11:00)\" 添加到你的日历。</string>
+  <string name="take_picture_message" translatable="true">正在打开相机应用。</string>
+  <string name="mobile_actions_title" translatable="true">移动操作</string>
+  <string name="mobile_actions_description" translatable="true">用简单的命令控制你的设备</string>
+  <string name="mobile_actions_supported_actions" translatable="true">支持的操作示例：</string>
+  <string name="mobile_actions_tab_model_response" translatable="true">模型响应</string>
+  <string name="mobile_actions_tab_function_called" translatable="true">已调用函数</string>
+  <string name="view_results" translatable="true">查看结果</string>
+  <string name="view_console_logs" translatable="true">查看控制台日志</string>
+  <string name="warming_up" translatable="true">预热中…</string>
+  <string name="warning_no_function_call" translatable="true">未识别到任何函数</string>
+  <string name="snackbar_no_function_call" translatable="true">未识别到任何函数</string>
+  <string name="unknown_error" translatable="true">未知错误</string>
+  <string name="view" translatable="true">查看</string>
+  <string name="view_in_full_screen" translatable="true">全屏查看</string>
+  <plurals name="parameter" translatable="true">
+    <item quantity="one">参数</item>
+    <item quantity="other">参数</item>
+  </plurals>
+  <string name="prompt_template_label_flash_on_off" translatable="true">打开/关闭手电筒</string>
+  <string name="prompt_template_label_flash_on" translatable="true">手电筒已打开</string>
+  <string name="prompt_template_label_flash_off" translatable="true">手电筒已关闭</string>
+  <string name="prompt_template_label_create_contact" translatable="true">创建联系人</string>
+  <string name="prompt_template_label_send_email" translatable="true">发送电子邮件</string>
+  <string name="prompt_template_label_create_calendar_event" translatable="true">创建日历事件</string>
+  <string name="prompt_template_label_show_location_on_map" translatable="true">在地图上显示位置</string>
+  <string name="prompt_template_label_open_wifi_settings" translatable="true">打开 Wi-Fi 设置</string>
+  <string name="prompt_template_label_set_alarm" translatable="true">设置闹钟</string>
+  <string name="prompt_template_label_set_timer" translatable="true">设置定时器</string>
+  <string name="prompt_template_label_dial_number" translatable="true">拨打电话</string>
+  <string name="prompt_template_label_send_sms" translatable="true">发送短信</string>
+  <string name="prompt_template_label_open_url" translatable="true">打开 URL</string>
+  <string name="prompt_template_label_open_bluetooth_settings" translatable="true">打开蓝牙设置</string>
+  <string name="prompt_template_label_open_sound_settings" translatable="true">打开声音设置</string>
+  <string name="mobile_actions_challenge_title" translatable="true">移动操作微调挑战</string>
+  <string name="mobile_actions_challenge_subtitle" translatable="true">自己构建，尽情体验！</string>
+  <string name="mobile_actions_challenge_description" translatable="true">此演示已被锁定。要解锁「移动操作」智能体，你需要使用我们的开源方案自行编译模型。</string>
+  <string name="mobile_actions_challenge_instructions_title" translatable="true">说明：</string>
+  <string name="mobile_actions_challenge_instruction_1" translatable="true">1. <![CDATA[<b>在你的电脑上</b>]]>，打开 <![CDATA[<a href="https://ai.google.dev/gemma/docs/mobile-actions">本指南</a>]]></string>
+  <string name="mobile_actions_challenge_instruction_2" translatable="true">2. 按照说明微调模型，并将其转换为 .litertlm 格式。</string>
+  <string name="mobile_actions_challenge_instruction_3" translatable="true">3. 将文件传输到这部手机。</string>
+  <string name="mobile_actions_challenge_instruction_4" translatable="true">4. 点击下方的 <![CDATA[<b>加载模型</b>]]> 来解锁演示。</string>
+  <string name="mobile_actions_challenge_email_colab" translatable="true">将指南发送到我的邮箱</string>
+  <string name="mobile_actions_challenge_load_model" translatable="true">加载模型</string>
+  <string name="aichat_emptystate_title" translatable="true">AI 聊天</string>
+  <string name="aichat_emptystate_content" translatable="true">在设备上与大型语言模型聊天。</string>
+  <string name="add_script" translatable="true">添加脚本</string>
+  <string name="add_default_script" translatable="true">添加默认脚本</string>
+  <string name="add_skill" translatable="true">添加技能</string>
+  <string name="add_skill_option_featured_list_title" translatable="true">从精选列表添加技能</string>
+  <string name="add_skill_option_featured_list_description" translatable="true">从社区提供的精选技能列表中添加技能</string>
+  <string name="add_skill_option_url_title" translatable="true">从 URL 加载技能</string>
+  <string name="add_skill_option_url_description" translatable="true">输入托管在网页上的技能目录的 URL</string>
+  <string name="add_skill_option_local_title" translatable="true">导入本地技能</string>
+  <string name="add_skill_option_local_description" translatable="true">从本地导入技能目录</string>
+  <string name="add_skill_option_skill_creator_title" translatable="true">技能创建器</string>
+  <string name="add_skill_option_skill_creator_description" translatable="true">在应用中从头创建技能</string>
+  <string name="add_skill_from_url_dialog_title" translatable="true">从 URL 添加技能</string>
+  <string name="add_skill_dialog_title_from_local_import" translatable="true">导入本地技能</string>
+  <string name="add_skill_dialog_subtitle_from_local_import" translatable="true">首先运行 \"adb push\" 将整个技能目录复制到 /sdcard/Download</string>
+  <string name="add_skill_manual_input_sheet_title" translatable="true">创建技能</string>
+  <string name="agent_skills" translatable="true">智能体技能</string>
+  <string name="agent_skills_description" translatable="true">通过加载不同的技能或创建自己的技能，使用专业的高级推理。\n\n试着点击下方的示例指令，看看智能体技能的强大之处！</string>
+  <string name="disclaimer_dialog_content" translatable="true">第三方技能并非由 Google 创建或认可。Google 不对其内容、安全性或数据管理做法负责。
+
+在提供敏感信息（例如个人数据、token 或 API 密钥）之前请务必谨慎。
+
+使用任何智能体技能均须遵守该技能适用的条款。</string>
+  <string name="disclaimer_dialog_title" translatable="true">添加第三方技能</string>
+  <string name="disclaimer_dialog_agree" translatable="true">同意</string>
+  <string name="delete_script_dialog_title" translatable="true">删除脚本</string>
+  <string name="delete_skill_dialog_title" translatable="true">删除技能</string>
+  <string name="delete_skill_dialog_content" translatable="true">确定要删除该技能吗？</string>
+  <string name="delete_selected_skills_title" translatable="true">删除所选技能</string>
+  <plurals name="delete_selected_skills_content" translatable="true">
+    <item quantity="one">确定要删除 %d 个技能吗？</item>
+    <item quantity="other">确定要删除 %d 个技能吗？</item>
+  </plurals>
+  <plurals name="selected_custom_skills_count" translatable="true">
+    <item quantity="one">已选择 %d 个</item>
+    <item quantity="other">已选择 %d 个</item>
+  </plurals>
+  <string name="built_in_skills_title" translatable="true">内置技能</string>
+  <string name="custom_skills_title" translatable="true">自定义技能</string>
+  <string name="describe_requirements" translatable="true">描述需求</string>
+  <string name="describe_input_data" translatable="true">描述输入数据</string>
+  <string name="describe_input_data_support_text" translatable="true">字段名称必须与指令中的名称一致。</string>
+  <string name="describe_output_data" translatable="true">描述输出数据</string>
+  <string name="duplicated_script_name" translatable="true">脚本名称重复</string>
+  <string name="enable_skill_dialog_content" translatable="true">点击下方的「技能」按钮以启用技能。</string>
+  <string name="edit_skill" translatable="true">编辑技能</string>
+  <string name="enter_skill_url" translatable="true">输入技能根目录的 URL</string>
+  <string name="featured_skills_title" translatable="true">精选技能</string>
+  <string name="featured_skills_description" translatable="true">社区提供的精选技能列表</string>
+  <string name="generate_llm_prompt_title" translatable="true">生成 LLM 指令</string>
+  <string name="generate_llm_prompt_button_label" translatable="true">LLM 指令</string>
+  <string name="learn_how_to_write_skills" translatable="true">学习如何创建技能</string>
+  <string name="loading_skills_allowlist" translatable="true">正在加载精选技能...</string>
+  <string name="manage_skills" translatable="true">管理技能</string>
+  <string name="manage_skills_description" translatable="true">查看、创建和管理你的技能</string>
+  <string name="skill_limit_warning" translatable="true">启用超过 %s 个可能会影响性能。</string>
+  <string name="no_directory_selected" translatable="true">未选择任何目录</string>
+  <string name="pick_skill_dir" translatable="true">选择技能的根目录</string>
+  <string name="prompt_copied_message" translatable="true">指令已复制到剪贴板。请将其粘贴到你常用的 LLM 应用中生成代码，然后把代码复制粘贴到这里。</string>
+  <string name="prompt_chip_kitchen_adventure" translatable="true">厨房大冒险</string>
+  <string name="prompt_chip_calculate_hash" translatable="true">计算哈希</string>
+  <string name="prompt_chip_query_wikipedia" translatable="true">查询维基百科</string>
+  <string name="prompt_chip_plot_chart" translatable="true">绘制图表</string>
+  <string name="prompt_chip_interactive_map" translatable="true">交互式地图</string>
+  <string name="prompt_chip_text_spinner" translatable="true">让文字在我头顶旋转</string>
+  <string name="prompt_chip_send_email" translatable="true">发送电子邮件</string>
+  <string name="replace_skill_dialog_title" translatable="true">替换现有技能</string>
+  <string name="replace_skill_dialog_content" translatable="true">已存在同名技能。要替换它吗？</string>
+  <string name="search_skill" translatable="true">搜索技能</string>
+  <string name="select_script" translatable="true">选择脚本</string>
+  <string name="script_name" translatable="true">脚本名称</string>
+  <string name="script_content" translatable="true">脚本内容</string>
+  <string name="skills" translatable="true">技能</string>
+  <plurals name="skills_count" translatable="true">
+    <item quantity="one">%d 个技能</item>
+    <item quantity="other">%d 个技能</item>
+  </plurals>
+  <string name="skill_name_input_description" translatable="true">必填。格式为 my-skill-name</string>
+  <string name="skill_description_input_description" translatable="true">必填。简要描述该技能的功能，以及触发它的条件或关键词。</string>
+  <string name="skill_instructions_input_description" translatable="true">供 LLM 按照执行的详细 Markdown 格式指令，以完成任务。</string>
+  <string name="use_call_js_template" translatable="true">使用 JS 调用模板</string>
+  <string name="cd_add_icon">添加</string>
+  <string name="cd_import_model_button">导入模型</string>
+  <string name="cd_task_card">任务 %1$s，共 %2$d 个模型</string>
+  <string name="cd_error">错误</string>
+  <string name="cd_import_model_from_local_file_button">从本地文件导入模型</string>
+  <string name="cd_navigate_back_icon">返回</string>
+  <string name="cd_app_settings_icon">设置</string>
+  <string name="cd_done_icon">完成</string>
+  <string name="cd_collapse_icon">折叠</string>
+  <string name="cd_expand_icon">展开</string>
+  <string name="cd_stop_icon">停止</string>
+  <string name="cd_delete_icon">删除</string>
+  <string name="cd_close_icon">关闭</string>
+  <string name="cd_selected_icon">已选择</string>
+  <string name="cd_model_settings_icon">模型设置</string>
+  <string name="cd_reset_session_icon">重置会话</string>
+  <string name="cd_change_model">当前模型为 %1$s。点击切换模型。</string>
+  <string name="cd_close_image_viewer_icon">关闭图片查看器</string>
+  <string name="cd_copy_to_clipboard_icon">复制到剪贴板</string>
+  <string name="cd_prompt_input_text_field">指令输入框</string>
+  <string name="cd_send_prompt_icon">发送指令</string>
+  <string name="cd_model_response_text">模型响应文本</string>
+  <string name="cd_clear_input_history_icon">清除输入历史</string>
+  <string name="cd_delete_input_history_entry_icon">删除输入历史记录</string>
+  <string name="cd_content_input_field">内容输入框</string>
+  <string name="cd_add_example_prompt_icon">添加示例指令</string>
+  <string name="cd_image_thumbnail">图片缩略图</string>
+  <string name="cd_user_image">用户图片 %1$d</string>
+  <string name="cd_user_image_in_group">用户图片 %1$d，共 %2$d</string>
+  <string name="cd_add_content_icon">添加内容</string>
+  <string name="cd_camera_shutter_icon">相机快门</string>
+  <string name="cd_toggle_front_back_camera_icon">切换前置和后置摄像头</string>
+  <string name="cd_pick_file">选择文件</string>
+  <string name="cd_play_audio_icon">播放音频</string>
+  <string name="cd_stop_playback_icon">停止播放</string>
+  <string name="cd_send_audio_clip_icon">发送音频片段</string>
+  <string name="cd_start_recording">开始录音</string>
+  <string name="cd_downloaded_icon">已下载</string>
+  <string name="cd_not_downloaded_icon">未下载</string>
+  <string name="cd_downloading_icon">正在下载</string>
+  <string name="cd_download_failed_icon">下载失败</string>
+  <string name="cd_chat_panel">聊天面板</string>
+  <string name="cd_switch_to_keyboard">切换到键盘</string>
+  <string name="cd_switch_to_voice">切换到语音</string>
+  <string name="cd_show_history">显示历史</string>
+  <string name="cd_more_options">更多选项</string>
+  <string name="cd_help">帮助</string>
+  <string name="cd_menu">菜单</string>
+  <string name="rp_by_creator">作者：%1$s</string>
+  <string name="rp_groups">群组</string>
+  <string name="rp_engine_label">引擎：%1$s</string>
+  <string name="rp_engine_config_default">设置中的默认引擎</string>
+  <string name="rp_engine_from_settings">设置中的引擎</string>
+  <string name="rp_stat_messages_chats">消息 · %1$d 个聊天</string>
+  <string name="rp_memories">记忆</string>
+  <string name="rp_edit">编辑</string>
+  <string name="rp_share">分享</string>
+  <string name="rp_delete">删除</string>
+  <string name="rp_description">描述</string>
+  <string name="rp_personality">性格</string>
+  <string name="rp_scenario_current">当前场景</string>
+  <string name="rp_no_scenario">尚未设定场景。</string>
+  <string name="rp_select_greeting">选择问候语</string>
+  <string name="rp_random_greeting">随机问候语</string>
+  <string name="rp_continue_chat">继续聊天</string>
+  <string name="rp_new_chat">新建聊天</string>
+  <string name="rp_character_context">角色上下文</string>
+  <string name="rp_context_percent">~%1$d %%</string>
+  <string name="rp_context_tokens_usage">~%1$s / %2$s 个 token</string>
+  <string name="rp_context_tokens_left">对话还剩约 %1$s 个 token。</string>
+  <string name="rp_review">检查</string>
+  <string name="rp_hide_breakdown">隐藏明细</string>
+  <string name="rp_context_excludes_history">不包含聊天记录和记忆：它们会随每个回合增长。</string>
+  <string name="rp_part_chars_tokens">%1$s 字符 · ~%2$s tok</string>
+  <string name="rp_part_outside_prompt"> · 提示词之外</string>
+  <string name="rp_world_entries">世界：%1$s 个条目 · 每回合最多加入 %2$s 个。</string>
+  <string name="rp_greetings_summary">问候语：%1$s · 共 %2$s 个字符</string>
+  <string name="rp_measured_selected"> （按所选条目计）。</string>
+  <string name="rp_measured_longest"> （按最长条目计）。</string>
+  <string name="rp_no_data">暂无数据。</string>
+  <string name="rp_show_more">显示更多</string>
+  <string name="rp_show_less">显示更少</string>
+  <string name="rp_memory_of">%1$s 的记忆</string>
+  <string name="rp_memory_dialog_desc">打开新聊天时，最近的记忆会被添加到提示中，让角色记住之前的对话。</string>
+  <string name="rp_memory_enable">为此角色启用记忆</string>
+  <string name="rp_memory_max_injections">每个聊天的最大记忆数 (0-20)</string>
+  <string name="rp_add_memory">+ 添加回忆</string>
+  <string name="rp_no_memories">还没有回忆。</string>
+  <string name="rp_clear_all_memories">删除所有回忆</string>
+  <string name="rp_done">完成</string>
+  <string name="rp_new_memory">新回忆</string>
+  <string name="rp_edit_memory">编辑回忆</string>
+  <string name="rp_save">保存</string>
+  <string name="rp_cancel">取消</string>
+  <string name="rp_confirm_clear_memories_title">要删除所有回忆吗？</string>
+  <string name="rp_confirm_clear_memories_body">将删除 %1$s 的回忆。无法撤销。</string>
+  <string name="rp_tts_pocket_mediapipe_label">Pocket MediaPipe · %1$s</string>
+  <string name="rp_tts_repo_hint_error">输入用户名/仓库名格式的仓库，或粘贴 huggingface.co 链接</string>
+  <string name="rp_tts_reading_repo">正在读取 %1$s…</string>
+  <string name="rp_tts_no_compatible">在该仓库中未找到兼容的语音模型（Pocket、Kokoro、Supertonic 或 Pocket MediaPipe）。</string>
+  <string name="rp_tts_compatible_found">找到 %1$d 个兼容模型。请选择一个：</string>
+  <string name="rp_tts_read_failed">无法读取仓库：%1$s</string>
+  <string name="rp_tts_downloading_progress">正在下载 %1$s…（%2$d/%3$d）</string>
+  <string name="rp_tts_downloading_file">正在下载 %1$s…</string>
+  <string name="rp_tts_inserting_bos">正在向编码器插入 BOS…</string>
+  <string name="rp_tts_preparing_tokenizer">正在准备分词器…</string>
+  <string name="rp_tts_model_downloaded">模型已下载。</string>
+  <string name="rp_tts_download_failed">失败：%1$s。请重试以继续。</string>
+  <string name="rp_tts_download_title">下载语音模型</string>
+  <string name="rp_tts_repo_label">仓库或链接</string>
+  <string name="rp_tts_repo_placeholder">在此粘贴 Hugging Face 仓库或链接</string>
+  <string name="rp_tts_download_explanation">「PocketTTS」下载 24 层西班牙语模型并自动插入 BOS。「Pocket MediaPipe」下载西班牙语 .litertlm（约 126 MB，内置 lola 语音及 PKTV 旁白语音）。「Kokoro」：数十种现成语音（约 330 MB）。「Supertonic」：10 种语音和 31 种语言，含 voice.bin。对于其他仓库，请粘贴其名称或链接并点击搜索。</string>
+  <string name="rp_search">搜索</string>
+  <string name="rp_tts_installed">你已安装 %1$s%2$s</string>
+  <string name="rp_tts_check_license">使用前请在其页面查看模型许可证。</string>
+  <string name="rp_download">下载</string>
+  <string name="rp_close">关闭</string>
+  <string name="rp_mmproj_pick_error">请选择 .gguf 格式的 mmproj 文件。</string>
+  <string name="rp_engine_perf_title">引擎性能</string>
+  <string name="rp_engine_perf_subtitle">线程、批处理、Flash Attention、KV 缓存与视觉 · 仅 GGUF 模型</string>
+  <string name="rp_engine_perf_intro">重新加载模型时生效。仅影响 GGUF 模型。</string>
+  <string name="rp_using_preset">正在使用「%1$s」</string>
+  <string name="rp_custom_values_unsaved">自定义值（未保存）。点击「新建」以保存。</string>
+  <string name="rp_threads_label">线程（0 = 自动）</string>
+  <string name="rp_threads_batch_label">读取线程（0 = 与生成相同）</string>
+  <string name="rp_batch_size_label">批大小（n_batch）</string>
+  <string name="rp_ubatch_size_label">物理批（n_ubatch）</string>
+  <string name="rp_no_mmap_title">禁用 mmap</string>
+  <string name="rp_no_mmap_desc">将整个模型加载到内存，而不是从文件映射。</string>
+  <string name="rp_repack_title">CPU 重新打包</string>
+  <string name="rp_repack_desc">加载时重新排列权重以加快每个 token 的速度；加载时间更长。</string>
+  <string name="rp_section_kv_cache">KV 缓存</string>
+  <string name="rp_kv_quant_desc">量化缓存可节省内存（q8_0 用一半）且需要 Flash Attention。</string>
+  <string name="rp_section_response">回复</string>
+  <string name="rp_context_per_model_hint">上下文在「我的模型 → 编辑」中按模型选择。</string>
+  <string name="rp_max_response_label">最大回复长度（-1 = 无限制）</string>
+  <string name="rp_section_vision">视觉（mmproj）</string>
+  <string name="rp_vision_desc">要向 GGUF 模型发送图像，需要其 mmproj 文件（与该模型匹配的文件）。导入模型时勾选「支持图像」，并在「带图像的 AI 聊天」中使用。</string>
+  <string name="rp_vision_none">无（仅文本）</string>
+  <string name="rp_copying">正在复制…</string>
+  <string name="rp_import_mmproj">导入 mmproj（.gguf）</string>
+  <string name="rp_image_max_side_label">缩小发送的图像（px，最大边长）</string>
+  <string name="rp_section_disk_cache">磁盘缓存</string>
+  <string name="rp_system_cache_title">系统缓存</string>
+  <string name="rp_system_cache_desc">保存已处理的角色卡：加载模型后的第一条消息会快得多。不保存对话。</string>
+  <string name="rp_chat_cache_title">完整聊天缓存</string>
+  <string name="rp_chat_cache_desc">同时保存对话（仅超过约 1000 个 token 时；最多 2 个聊天、共 400 MB），以便无需重新处理即可恢复长聊天。删除聊天时会被清除。注意：聊天内容将以未加密形式保存在应用存储中。</string>
+  <string name="rp_caches_cleared">已清除缓存（%1$d）</string>
+  <string name="rp_clear_caches">清除缓存（占用 %1$d MB）</string>
+  <string name="rp_changes_on_reload">更改将在重新加载模型后生效。</string>
+  <string name="rp_section_last_turn">上一回合</string>
+  <string name="rp_no_last_turn_data">尚无数据：请使用 GGUF 模型发送一条消息。</string>
+  <string name="rp_last_turn_stats">模型加载：%1$s 秒\n提示：%2$d tokens，%3$s t/s\n生成：%4$d tokens，%5$s t/s</string>
+  <string name="rp_reset">重置</string>
+  <string name="rp_personas_title">人格</string>
+  <string name="rp_personas_desc">你在聊天中的资料。其名称会替换 {{user}}，其描述会提供给模型。</string>
+  <string name="rp_personas_empty">你还没有任何人格。点击「新人格」。</string>
+  <string name="rp_new_persona">新人格</string>
+  <string name="rp_edit_persona">编辑人格</string>
+  <string name="rp_name">名称</string>
+  <string name="rp_persona_desc_label">描述（你在故事中是谁）</string>
+  <string name="rp_presets_header">预设</string>
+  <string name="rp_finish_editing">结束编辑</string>
+  <string name="rp_edit_presets_delete">编辑预设（删除）</string>
+  <string name="rp_new">新建</string>
+  <string name="rp_delete_item">删除 %1$s</string>
+  <string name="rp_new_preset">新预设</string>
+  <string name="rp_confirm_delete_preset">要删除「%1$s」吗？</string>
+  <string name="rp_action_undo_warning">此操作无法撤销。</string>
+  <string name="rp_search_characters">搜索角色</string>
+  <string name="rp_all">全部</string>
+  <string name="rp_no_characters_match">没有匹配的角色</string>
+  <string name="rp_more_actions">更多操作</string>
+  <string name="rp_memory">记忆</string>
+  <string name="rp_duplicate">复制</string>
+  <string name="rp_no_description">无描述</string>
+  <string name="rp_restore_title">要恢复什么？</string>
+  <string name="rp_restore_desc">会与现有内容合并：如果角色完全相同则不会重复；如果已更改，则保留你的版本，并将备份版本作为新角色添加。不会删除任何内容。</string>
+  <string name="rp_restore">恢复</string>
+  <string name="rp_groups_of">%1$s 的群组</string>
+  <string name="rp_no_groups">还没有群组。在下方创建一个（例如「助手」）。</string>
+  <string name="rp_delete_group">删除群组</string>
+  <string name="rp_new_group">新群组</string>
+  <string name="rp_create_group">创建群组</string>
+  <string name="rp_sampler_title">采样</string>
+  <string name="rp_sampler_subtitle">温度、Top-P、Top-K、Min-P、XTC、DRY 及你的预设</string>
+  <string name="rp_sampler_intro">控制 GGUF 模型回复的创造性或重复程度。更改将在下一条消息生效。</string>
+  <string name="rp_sampler_subtitle_litert">温度、Top-P、Top-K 及你的预设 · LiteRT-LM</string>
+  <string name="rp_sampler_intro_litert">此 LiteRT-LM 模型的采样设置（CPU 或 GPU）。保存命名的预设或选择 Default、Creative 或 Precise；更改将在下一条消息生效。</string>
+  <string name="rp_temperature">温度</string>
+  <string name="rp_dyn_temp_range">动态温度范围（0 = 固定）</string>
+  <string name="rp_top_k">Top-K（0 = 禁用）</string>
+  <string name="rp_top_p">Top-P（1 = 禁用）</string>
+  <string name="rp_min_p">Min-P（0 = 禁用）</string>
+  <string name="rp_xtc_probability">XTC 概率（0 = 禁用）</string>
+  <string name="rp_xtc_threshold">XTC 阈值</string>
+  <string name="rp_repeat_penalty">重复惩罚（1 = 禁用）</string>
+  <string name="rp_repeat_last_n">重复：最近 N 个 token</string>
+  <string name="rp_dry_multiplier">DRY 乘数（0 = 禁用）</string>
+  <string name="rp_dry_base">DRY 基数</string>
+  <string name="rp_dry_allowed_length">DRY 允许长度</string>
+  <string name="home_action_back">返回</string>
+  <string name="home_action_cancel">取消</string>
+  <string name="home_action_close">关闭</string>
+  <string name="home_action_delete">删除</string>
+  <string name="home_action_rename">重命名</string>
+  <string name="home_action_retry">重试</string>
+  <string name="home_action_save">保存</string>
+  <string name="home_action_search">搜索</string>
+  <string name="home_appearance_auto_subtitle_material">若 Material You 已启用则使用它；否则使用 Nexo 调色板</string>
+  <string name="home_appearance_auto_subtitle_no_material">使用 Nexo 调色板（此处 Material You 不可用）</string>
+  <string name="home_appearance_color_container">容器</string>
+  <string name="home_appearance_color_primary">主色</string>
+  <string name="home_appearance_color_secondary">次色</string>
+  <string name="home_appearance_color_tertiary">第三色</string>
+  <string name="home_appearance_current_color">当前颜色</string>
+  <string name="home_appearance_custom_color_subtitle">滑动色相和饱和度以创建任意调色板</string>
+  <string name="home_appearance_custom_color_title">自定义颜色</string>
+  <string name="home_appearance_hue">色相：%1$d°</string>
+  <string name="home_appearance_material_unavailable_subtitle">此设备没有动态颜色（需要 Android 12+ 及 Material You）</string>
+  <string name="home_appearance_material_unavailable_title">Material You 不可用</string>
+  <string name="home_appearance_material_you_subtitle">Android 12 及以上的动态颜色</string>
+  <string name="home_appearance_material_you_title">Material You（壁纸）</string>
+  <string name="home_appearance_palette_description">应用于整个应用。使用 Material You 时采用壁纸颜色；若设备不支持，请选择 Nexo 调色板或创建自己的颜色。</string>
+  <string name="home_appearance_palette_preview">调色板预览</string>
+  <string name="home_appearance_palette_section">配色方案</string>
+  <string name="home_appearance_preview">预览</string>
+  <string name="home_appearance_random_color">随机颜色</string>
+  <string name="home_appearance_saturation">饱和度：%1$d%%</string>
+  <string name="home_appearance_subtitle">浅色/深色主题与配色方案</string>
+  <string name="home_appearance_title">外观</string>
+  <string name="home_card_apps_subtitle">语音、视觉、图像、性能测试…每项独立</string>
+  <string name="home_card_apps_title">你的应用</string>
+  <string name="home_card_characters_subtitle">与角色一对一聊天，支持语音、视觉和记忆</string>
+  <string name="home_card_characters_title">与角色对话</string>
+  <string name="home_card_history_subtitle">你之前的对话</string>
+  <string name="home_card_settings_subtitle">模型、视觉、语音、性能与备份</string>
+  <string name="home_challenge_on_computer">在你的电脑上</string>
+  <string name="home_challenge_step2">\n2. 按照说明微调模型并将其转换为 .litertlm 格式。</string>
+  <string name="home_challenge_step3">\n3. 将文件传到此手机。</string>
+  <string name="home_challenge_step4_load">加载模型</string>
+  <string name="home_challenge_step4_tail">以解锁演示。</string>
+  <string name="home_challenge_this_guide">本指南</string>
+  <string name="home_drawer_apps">应用</string>
+  <string name="home_drawer_characters">角色</string>
+  <string name="home_drawer_chats">聊天</string>
+  <string name="home_drawer_delete_chat">删除聊天</string>
+  <string name="home_drawer_free_chat">自由聊天</string>
+  <string name="home_drawer_memory">长期记忆</string>
+  <string name="home_drawer_no_character">无角色</string>
+  <string name="home_drawer_persona">人格</string>
+  <string name="home_drawer_scenes">场景</string>
+  <string name="home_drawer_search_chats">搜索聊天</string>
+  <string name="home_drawer_time_now">现在</string>
+  <string name="home_drawer_user">用户</string>
+  <string name="home_error_network_hint">请检查网络连接，稍后再试。</string>
+  <string name="home_history_clear_search">清除搜索</string>
+  <string name="home_history_continue_chat">继续聊天</string>
+  <string name="home_history_delete_all_cd">删除所有对话</string>
+  <string name="home_history_delete_all_confirm">全部删除</string>
+  <string name="home_history_delete_all_text">所有已保存的历史记录将被永久删除。无法撤销。</string>
+  <string name="home_history_delete_all_title">要删除所有对话吗？</string>
+  <string name="home_history_empty_subtitle">开始与角色或模型聊天即可在此查看</string>
+  <string name="home_history_empty_title">还没有对话</string>
+  <string name="home_history_export_all">导出所有聊天</string>
+  <string name="home_history_export_conversation">导出对话</string>
+  <string name="home_history_loading_messages">正在加载消息…</string>
+  <string name="home_history_messages_count">%1$d 条消息</string>
+  <string name="home_history_no_messages">无消息</string>
+  <string name="home_history_no_results">没有与 \"%1$s\" 匹配的对话</string>
+  <string name="home_history_one_message">1 条消息</string>
+  <string name="home_history_rename_title">重命名对话</string>
+  <string name="home_history_role_assistant">助手</string>
+  <string name="home_history_role_user">你</string>
+  <string name="home_history_search_placeholder">搜索对话…</string>
+  <string name="home_history_title">历史记录</string>
+  <string name="home_inference_add_custom_subtitle">从手机导入 .gguf 或 .litertlm 文件</string>
+  <string name="home_inference_add_custom_title">添加自定义模型</string>
+  <string name="home_inference_add_mmproj_subtitle">打开 模型 → 我的模型 以导入、选择或删除投影器</string>
+  <string name="home_inference_add_mmproj_title">添加视觉投影器（mmproj）</string>
+  <string name="home_inference_add_persona">添加人格</string>
+  <string name="home_inference_delete_engine">删除引擎</string>
+  <string name="home_inference_download_models">下载模型</string>
+  <string name="home_inference_download_models_subtitle">打开模型目录：推荐、适配你的 RAM 与 Hugging Face</string>
+  <string name="home_inference_empty">空</string>
+  <string name="home_inference_filter_all">全部</string>
+  <string name="home_inference_missing_model">模型</string>
+  <string name="home_inference_missing_persona">人格</string>
+  <string name="home_inference_mmproj_hint">必须与模型同系列且同大小</string>
+  <string name="home_inference_model_in_use">%1$s · 使用中</string>
+  <string name="home_inference_my_models">我的模型</string>
+  <string name="home_inference_my_personas">我的人格</string>
+  <string name="home_inference_no_models">此筛选下没有已下载或导入的模型。</string>
+  <string name="home_inference_no_vision_subtitle">该模型仅读取文本</string>
+  <string name="home_inference_no_vision_title">无视觉</string>
+  <string name="home_inference_persona_subtitle">你在聊天中的资料：添加、编辑或切换人格</string>
+  <string name="home_inference_preset_applied">已应用引擎「%1$s」</string>
+  <string name="home_inference_preset_applied_missing">已应用引擎「%1$s」（未找到：%2$s）</string>
+  <string name="home_inference_save_current_subtitle">将模型、视觉、人格、采样和性能保存为一个配置</string>
+  <string name="home_inference_save_current_title">保存当前组合</string>
+  <string name="home_inference_saved_engines">已保存的引擎</string>
+  <string name="home_inference_save_engine_desc">保存当前模型、视觉、人格、采样和性能，一键即可回到这些设置。</string>
+  <string name="home_inference_save_engine_placeholder">例如：手机快速模式</string>
+  <string name="home_inference_save_engine_title">保存引擎</string>
+  <string name="home_inference_speculative_supported">此模型支持它。重新加载模型后生效。</string>
+  <string name="home_inference_speculative_title">推测解码</string>
+  <string name="home_inference_speculative_unknown">若模型支持则可加快回复。加载模型时检查。</string>
+  <string name="home_inference_speculative_unsupported">所选模型不支持它；开关不会生效。</string>
+  <string name="home_inference_subtitle">为所有聊天选择模型、视觉和人格</string>
+  <string name="home_inference_title">推理配置</string>
+  <string name="home_inference_vision">视觉</string>
+  <string name="home_inference_vision_section">视觉 LLM（仅 GGUF）</string>
+  <string name="home_inference_vision_selected">已选择视觉。请重新加载模型以应用。</string>
+  <string name="home_menu">菜单</string>
+  <string name="home_model_label">模型：%1$s</string>
+  <string name="home_no_model">还没有模型：请在设置中选择</string>
+  <string name="home_pinned_apps">固定的应用</string>
+  <string name="home_promo_dismiss">忽略</string>
+  <string name="home_promo_gemma4_description">探索世界上最强大的开放模型，专为在设备上直接运行下一代智能而设计。</string>
+  <string name="home_promo_presenting">为你介绍</string>
+  <string name="home_quick_import">导入</string>
+  <string name="home_quick_new_chat">新聊天</string>
+  <string name="home_quick_roleplay">角色扮演 · 角色</string>
+  <string name="home_release_new_version">新版本 %1$s 可用</string>
+  <string name="home_release_view">查看</string>
+  <string name="home_settings_about_title">关于</string>
+  <string name="home_settings_app_version">应用版本：%1$s</string>
+  <string name="home_settings_auth_failed">身份验证失败</string>
+  <string name="home_settings_biometric_lock_covered">已被数据库加密覆盖：请先停用它才能使用此功能。</string>
+  <string name="home_settings_biometric_lock_desc">访问应用时要求生物识别验证。</string>
+  <string name="home_settings_biometric_lock_title">生物识别锁定</string>
+  <string name="home_settings_db_enc_active">已激活：聊天和角色的密钥受你的指纹或面部保护。</string>
+  <string name="home_settings_db_enc_disable_text">请验证以确认。数据库密钥将不再受生物识别保护地保存。</string>
+  <string name="home_settings_db_enc_disable_title">要停用生物识别加密吗？</string>
+  <string name="home_settings_db_enc_enable_text">数据库密钥将使用你的生物特征加密。如果你更改或移除生物识别，将无法访问聊天历史。\n\n应用的生物识别锁定将自动停用（数据库加密已保护访问）。\n\n启用前请导出重要聊天。</string>
+  <string name="home_settings_db_enc_enable_title">要启用生物识别加密吗？</string>
+  <string name="home_settings_db_enc_inactive">用指纹或面部保护聊天和角色的密钥。如果更改生物识别，可能会失去对历史的访问。</string>
+  <string name="home_settings_db_enc_level">密钥保护：%1$s</string>
+  <string name="home_settings_db_enc_title">数据库生物识别加密</string>
+  <string name="home_settings_developer">由 Jegly 开发</string>
+  <string name="home_settings_dialog_title">设置</string>
+  <string name="home_settings_disable">停用</string>
+  <string name="home_settings_disabled">已停用</string>
+  <string name="home_settings_disable_failed">无法停用：%1$s</string>
+  <string name="home_settings_enable">启用</string>
+  <string name="home_settings_enabled">已启用</string>
+  <string name="home_settings_enable_failed">无法启用：%1$s</string>
+  <string name="home_settings_hf_token_auto_hint">下载受限模型时将自动获取令牌</string>
+  <string name="home_settings_hf_token_expires">过期时间：%1$s</string>
+  <string name="home_settings_hf_token_placeholder">手动输入令牌</string>
+  <string name="home_settings_hf_token_title">HuggingFace 访问令牌</string>
+  <string name="home_settings_legal_title">隐私与法律</string>
+  <string name="home_settings_licenses_title">第三方库</string>
+  <string name="home_settings_nexo_version">Nexo 版本：v%1$s</string>
+  <string name="home_settings_offline_desc">阻止所有网络请求。模型必须提前下载。</string>
+  <string name="home_settings_offline_title">离线模式</string>
+  <string name="home_settings_privacy_desc">Nexo 是 Google AI Edge Gallery 的隐私聚焦分支。聊天历史使用 SQLCipher 加密。生物识别验证保护应用访问。与 Google 无关。</string>
+  <string name="home_settings_privacy_title">隐私</string>
+  <string name="home_settings_screenshots_desc">允许应用出现在截图和屏幕录制中。出于隐私默认关闭。</string>
+  <string name="home_settings_screenshots_title">允许截图</string>
+  <string name="home_settings_title">设置</string>
+  <string name="home_settings_unavailable">不可用</string>
+  <string name="home_settings_view_licenses">查看许可证</string>
+  <string name="home_tap_to_chat">点击聊天</string>
+  <string name="home_theme_auto">自动</string>
+  <string name="home_theme_dark">深色</string>
+  <string name="home_theme_light">浅色</string>
+  <string name="home_theme_title">主题</string>
+  <string name="home_theme_unknown">未知</string>
+  <string name="vs_note_ref_dpdfnet">参考（DPDFNet）：比 RNNoise 更好地保留高频。</string>
+  <string name="vs_note_ref_rnnoise">参考（RNNoise）并从原始录音恢复高频（仅在有语音处）。</string>
+  <string name="vs_note_ref_clean_snr">录音已经非常干净（SNR ≈ %1$.0f dB）：参考保存时不使用降噪器以免丢失细节。</string>
+  <string name="vs_variant_reference">参考</string>
+  <string name="vs_variant_clean">干净</string>
+  <string name="vs_variant_with_rnnoise">带 RNNoise</string>
+  <string name="vs_variant_with_dpdfnet">带 DPDFNet</string>
+  <string name="vs_note_natural_pauses">自然停顿：最多保留 %1$.1f 秒。</string>
+  <string name="vs_note_dpdfnet">CPU 上的 DPDFNet 48 kHz；不提升高频以避免重复增亮。</string>
+  <string name="vs_toast_analysis_failed">无法分析该样本。</string>
+  <string name="vs_toast_wav_unreadable">该 WAV 无法读取（支持 8/16/24/32 位 PCM 或浮点数）。</string>
+  <string name="vs_default_voice_name">录音室语音</string>
+  <string name="vs_default_sample_filename">muestra.wav</string>
+  <string name="vs_toast_audio_read_failed">无法读取该音频。请尝试 WAV、MP3、M4A、OGG 或 FLAC。</string>
+  <string name="vs_toast_trim_applied">已应用裁剪：%1$.1f 秒</string>
+  <string name="vs_toast_record_failed">无法录音（麦克风被占用？）。</string>
+  <string name="vs_take_name">录音 %1$d</string>
+  <string name="vs_toast_mic_permission">没有麦克风权限无法录音。</string>
+  <string name="vs_status_supertonic_model_required">导入风格前请先启用完整的 Supertonic 3 模型。</string>
+  <string name="vs_toast_style_convert_failed">无法转换风格。请使用 Supertonic 3 的 JSON 或语音的 voice.bin。</string>
+  <string name="vs_default_supertonic_name">Supertonic 风格</string>
+  <string name="vs_toast_invalid_supertonic_bin">该文件不是有效的 Supertonic 3 voice.bin（51,760 字节，尺寸 1×50×256 + 1×8×16）。</string>
+  <string name="vs_status_supertonic_saved">已保存 Supertonic 风格：%1$s</string>
+  <string name="vs_toast_supertonic_imported">Supertonic 语音已导入库中。</string>
+  <string name="vs_toast_file_read_failed">无法读取文件。</string>
+  <string name="vs_default_pktv_voice_name">PKTV 语音</string>
+  <string name="vs_status_pktv_import_failed">无法导入 PKTV 旁白语音。</string>
+  <string name="vs_status_pktv_saved">已保存 PKTV 旁白语音：%1$s · %2$s</string>
+  <string name="vs_toast_mediapipe_imported">MediaPipe 语音已导入当前模型。</string>
+  <string name="vs_status_kokoro_model_required">导入混合前请先启用完整的 Kokoro 模型。</string>
+  <string name="vs_status_kokoro_incomplete">Kokoro 模型不完整。</string>
+  <string name="vs_status_kokoro_json_failed">无法读取 Kokoro 混合 JSON。</string>
+  <string name="vs_default_kokoro_mix_name">Kokoro 混合</string>
+  <string name="vs_kokoro_mix_notes">Kokoro 混合：%1$s</string>
+  <string name="vs_status_kokoro_save_failed">无法保存 Kokoro 混合。</string>
+  <string name="vs_status_kokoro_saved">已保存 Kokoro 混合：%1$s · %2$s</string>
+  <string name="vs_toast_kokoro_imported">Kokoro 混合已导入库中。</string>
+  <string name="vs_toast_save_voice_failed">无法保存语音。</string>
+  <string name="vs_toast_voice_saved">语音已保存到库中。</string>
+  <string name="vs_title">语音工作室</string>
+  <string name="vs_subtitle" formatted="false">随身语音工作室 · 仅音频，100 % 本地</string>
+  <string name="vs_tab_studio">工作室</string>
+  <string name="vs_tab_takes">录音</string>
+  <string name="vs_tab_library">库</string>
+  <string name="vs_tab_import">导入</string>
+  <string name="vs_tab_guide">指南</string>
+  <string name="vs_section_capture">1 · 采集</string>
+  <string name="vs_capture_hint">在安静处以 20-30 厘米距离对着麦克风录制 5-12 秒，使用你想克隆的音色。电平表会在饱和时提示；音频不会离开手机。</string>
+  <string name="vs_choose_audio">选择音频</string>
+  <string name="vs_stop_with_seconds">停止（%1$ds）</string>
+  <string name="vs_record">录音</string>
+  <string name="vs_input_level">输入：%1$d dBFS</string>
+  <string name="vs_input_clipping">输入：%1$d dBFS · 请降低音量（正在饱和）</string>
+  <string name="vs_section_edit">2 · 编辑</string>
+  <string name="vs_sample_info">样本：%1$s · %2$.1f 秒</string>
+  <string name="vs_edit_hint">点击波形放置光标，然后点击「标记开始/结束」。拖动把手裁剪，或拖动中心移动选段。</string>
+  <string name="vs_selection_info">选区：%1$.2f → %2$.2f 秒（%3$.2f 秒）</string>
+  <string name="vs_cursor_position">光标 %1$.2f 秒</string>
+  <string name="vs_cursor_unset">光标：未放置</string>
+  <string name="vs_range_all">全部</string>
+  <string name="vs_mark_start">标记开始</string>
+  <string name="vs_mark_end">标记结束</string>
+  <string name="vs_apply_trim">应用裁剪</string>
+  <string name="vs_undo">撤销</string>
+  <string name="vs_na">不适用</string>
+  <string name="vs_stats_before_fx">效果前 · 峰值 %1$.0f dBFS · RMS %2$.0f dBFS · 音色 %3$s · 饱和度 %4$.1f %%</string>
+  <string name="vs_stats_after_fx">效果后 · 峰值 %1$.0f dBFS · RMS %2$.0f dBFS · 噪声门关闭 %3$.0f %%</string>
+  <string name="vs_show_fx">效果器和设置面板</string>
+  <string name="vs_hide_fx">隐藏效果器面板</string>
+  <string name="vs_fx_preset">预设</string>
+  <string name="vs_fx_gate">噪声门</string>
+  <string name="vs_fx_compressor">压缩器</string>
+  <string name="vs_fx_deesser">齿音消除器</string>
+  <string name="vs_fx_presence">临场感</string>
+  <string name="vs_fx_fades">淡入淡出</string>
+  <string name="vs_trim_silence_title">去除边缘静音</string>
+  <string name="vs_trim_silence_detail">效果处理前自动剪裁。</string>
+  <string name="vs_rnnoise_title">使用 RNNoise 降噪</string>
+  <string name="vs_rnnoise_detail">应用于保存的参考音频和比较变体。</string>
+  <string name="vs_dpdfnet_ref_title">在参考音频中使用 DPDFNet</string>
+  <string name="vs_dpdfnet_ref_detail">默认开启：比 RNNoise 更好地保留高频。下方始终对比两者；如果录音已经很干净，参考音频将不经过降噪直接保存。</string>
+  <string name="vs_dpdfnet_unavailable">此 APK 未包含 sherpa-onnx 的 DPDFNet 引擎：将使用 RNNoise。</string>
+  <string name="vs_normalize_title">保存时归一化</string>
+  <string name="vs_normalize_detail">提升峰值；清理器已调整电平，因此无需此项。</string>
+  <string name="vs_auto_analyze_title">录音时自动分析</string>
+  <string name="vs_auto_analyze_detail">每段录音结束即评分。</string>
+  <string name="vs_keep_original_title">保留原始录音</string>
+  <string name="vs_keep_original_detail">将每次录音保存在「录音」标签页中。</string>
+  <string name="vs_target_peak">目标峰值</string>
+  <string name="vs_max_seconds">参考最长：%1$d 秒（引擎使用 12 秒）</string>
+  <string name="vs_max_pause">参考停顿：最长 %1$.1f 秒（更长的会被剪裁）</string>
+  <string name="vs_processing">处理中…</string>
+  <string name="vs_apply_chain">应用处理链并分析</string>
+  <string name="vs_section_compare">3 · 对比</string>
+  <string name="vs_quality">质量：%1$s（%2$d/100）</string>
+  <string name="vs_stats_duration">时长：%1$.1f 秒 → %2$.1f 秒 · 人声/噪声：%3$s → %4$s · 削波：%5$.1f %%</string>
+  <string name="vs_stats_voice">检测到人声：%1$.0f %%（%3$.1f 秒中的 %2$.1f 秒） · 最长停顿：%4$.2f 秒</string>
+  <string name="vs_stop">停止</string>
+  <string name="vs_play_original">A · 原始</string>
+  <string name="vs_play_fx">B · 效果后</string>
+  <string name="vs_play_reference">C · 参考</string>
+  <string name="vs_play_clean">D · 清理</string>
+  <string name="vs_play_rnnoise">E · RNNoise</string>
+  <string name="vs_play_dpdfnet">F · DPDFNet</string>
+  <string name="vs_technical_report">技术报告</string>
+  <string name="vs_toast_variant_wav_failed">无法读取变体的 WAV 文件。</string>
+  <string name="vs_checking">检查中…</string>
+  <string name="vs_check_audio">检查音频</string>
+  <string name="vs_voice_filename">人声</string>
+  <string name="vs_export_wav">导出 WAV</string>
+  <string name="vs_export_fx">导出效果后音频</string>
+  <string name="vs_audio_check_title">「%1$s」的检查</string>
+  <string name="vs_audio_check_clean">无警告：没有长时间静音、削波或音量跳变。</string>
+  <string name="vs_audio_check_tap_warning">点击警告可试听该片段。</string>
+  <string name="vs_warning_item">%1$s · %2$.1f–%3$.1f 秒</string>
+  <string name="vs_section_save">4 · 保存</string>
+  <string name="vs_save_note_dpdfnet">将保存「参考」变体：含 DPDFNet 和自然停顿，即使你正在试听其他变体。这正是 Pocket TTS 所克隆的。</string>
+  <string name="vs_save_note_rnnoise">将保存「参考」变体：含 RNNoise 和自然停顿，即使你正在试听其他变体。这正是 Pocket TTS 所克隆的。</string>
+  <string name="vs_save_note_clean_snr">将保存「参考」变体（自然停顿）且不经过降噪：录音已经很干净（SNR ≈ %1$.0f dB）。这正是 Pocket TTS 所克隆的。</string>
+  <string name="vs_save_note_default">将保存「参考」变体（自然停顿），即使你正在试听其他变体。启用 RNNoise 或 DPDFNet 可获得更干净的效果。</string>
+  <string name="vs_field_voice_name">音色名称</string>
+  <string name="vs_field_tags">标签（用逗号分隔）</string>
+  <string name="vs_field_notes">备注</string>
+  <string name="vs_use_default_title">设为默认音色</string>
+  <string name="vs_use_default_detail">应用于没有自己音色的角色。</string>
+  <string name="vs_save_to_library">保存到音色库</string>
+  <string name="vs_view_library">查看音色库</string>
+  <string name="vs_takes_hint">用同一段文本多录几次。「试听」按录音原样播放，不加效果也不剪裁；「试听清理」播放清理器的结果（会缩短长停顿，所以听起来更连贯）。「导出原始」保存未处理的录音。每段录音都会保留质量评分和你给出的 1 至 5 星评价。</string>
+  <string name="vs_script_title">朗读文本（可选）</string>
+  <string name="vs_script_detail">仅作为朗读参考：此栏不生成语音，并会自动保存。</string>
+  <string name="vs_field_script">朗读文本</string>
+  <string name="vs_delete">删除</string>
+  <string name="vs_script_estimate_hint">根据词数和停顿估算。清理器和克隆器适合 5–12 秒。</string>
+  <string name="vs_record_take">录制一段</string>
+  <string name="vs_import_action">导入</string>
+  <string name="vs_analyzing">分析中…</string>
+  <string name="vs_analyze_all_takes">分析所有录音</string>
+  <string name="vs_no_takes_hint">还没有录音。录一段或导入音频（WAV、MP3、M4A…）。</string>
+  <string name="vs_take_summary">录音 %1$d · %2$.1f 秒 · %3$s</string>
+  <string name="vs_unanalyzed">未分析</string>
+  <string name="vs_preview">试听</string>
+  <string name="vs_preview_clean">试听清理</string>
+  <string name="vs_analyze">分析</string>
+  <string name="vs_use_in_studio">在录音室中使用</string>
+  <string name="vs_export_original">导出原始</string>
+  <string name="vs_toast_analyze_takes_first">请先分析录音。</string>
+  <string name="vs_choose_best_take">选择最佳录音</string>
+  <string name="vs_library_title">音色库</string>
+  <string name="vs_search_placeholder">按名称或标签搜索</string>
+  <string name="vs_cd_import_wav">导入 WAV</string>
+  <string name="vs_no_matching_voices">没有匹配的音色。</string>
+  <string name="vs_blocked_voice">已阻止：此音色来自 %1$s，当前模型是 %2$s。启用 %3$s 以试听或设为默认。</string>
+  <string name="vs_other_engine">其他引擎</string>
+  <string name="vs_none_engine">无</string>
+  <string name="vs_its_engine">其引擎</string>
+  <string name="vs_preview_voice">试听音色</string>
+  <string name="vs_default_badge">默认</string>
+  <string name="vs_set_default">设为默认</string>
+  <string name="vs_cd_edit">编辑</string>
+  <string name="vs_cd_export">导出</string>
+  <string name="vs_import_title">导入其他引擎的音色</string>
+  <string name="vs_import_intro">Pocket Sherpa 在「录音室」中录制 5–12 秒创建。对于不克隆 WAV 的引擎，请在此导入已准备好的音色（音色仅在获得同意的情况下搜索，且不提取付费资源）。</string>
+  <string name="vs_import_common_data">通用数据</string>
+  <string name="vs_field_import_name">音色名称（可选，默认为文件名）</string>
+  <string name="vs_field_import_notes">备注 / 来源 / 同意</string>
+  <string name="vs_use_default_import_title">导入时设为默认音色</string>
+  <string name="vs_supertonic_section">Supertonic 3 · 自定义风格</string>
+  <string name="vs_supertonic_ready_hint">支持 Supertonic 3 的 JSON 风格文件（style_ttl + style_dp）或单音色的 voice.bin。JSON 会在手机上转换为 voice.bin（51,760 字节）并保存到 files/tts/voices/supertonic/；不会复制 ONNX 文件。要试听或分配它，请先激活一个 Supertonic 模型。</string>
+  <string name="vs_supertonic_not_ready_hint">请先激活一个完整的 Supertonic 3 模型以导入自定义风格，从而避免混用其他引擎的音色（Kokoro、Pocket MediaPipe 或 Pocket Sherpa）。</string>
+  <string name="vs_choose_supertonic_file">选择 Supertonic 的 JSON 或 voice.bin</string>
+  <string name="vs_kokoro_section">Kokoro · 音色混合（不克隆）</string>
+  <string name="vs_kokoro_ready_hint" formatted="false">Kokoro 不克隆 WAV：它通过混合当前模型中已有音色的风格向量来创建新音色（例如 70 % Dora + 30 % Alex）。JSON 格式：{\"voices\": {\"ef_dora\": 0.7, \"em_alex\": 0.3}}；音色必须属于同一语言。</string>
+  <string name="vs_kokoro_not_ready_hint">Kokoro 不克隆音色：它混合模型中已有的音色。请先激活一个完整的 Kokoro 模型以导入混合 JSON。</string>
+  <string name="vs_choose_kokoro_file">选择 Kokoro 混合 JSON</string>
+  <string name="vs_mediapipe_section">Pocket MediaPipe · PKTV 侧载音色</string>
+  <string name="vs_mediapipe_ready_hint">将复制到当前模型「%1$s」的 voices/ 文件夹，命名为 &lt;id&gt;.bin，不会修改 .litertlm。你也可以直接使用模型内置的音色而无需导入任何内容（例如西班牙语包中的 lola；英语/多语言包中的 alba 等）。</string>
+  <string name="vs_mediapipe_not_ready_hint">请先激活一个完整的 Pocket MediaPipe 模型以导入侧载音色（.bin PKTV）。</string>
+  <string name="vs_choose_pktv_file">选择侧载音色（.bin PKTV）</string>
+  <string name="vs_pktv_format_hint">PKTV 格式：头部「PKTV」+ uint32 T + T 帧，每帧 24,576 字节（bfloat16）。复制前会进行校验。</string>
+  <string name="vs_guide_title">录音室快速指南</string>
+  <string name="vs_guide_intro">这是一个音色工作室，而不是文本生成器。要听音色说话，请打开「文字转语音」并选择此处保存的样本。</string>
+  <string name="vs_guide_step1">1. 打开「录音」并朗读默认文本（或自行编辑）；计时器会告诉你是否达到 5–12 秒。请在安静环境下录音，避免削波。</string>
+  <string name="vs_guide_step2">2. 点击波形放置光标，并使用「标记起/止」；也可以拖动滑块。然后点击「应用剪裁」。</string>
+  <string name="vs_guide_step3">3. 选择预设（自然、旁白、贴近、耳语、电话），并调整噪声门、压缩器、齿音抑制和临场感。</string>
+  <string name="vs_guide_step4">4. 点击「应用处理链并分析」；用耳机对比 A 原始 / B 效果后 / C 参考 / D 清理 / E RNNoise / F DPDFNet。「检查音频」会标出静音、削波和音量跳变及其片段。</string>
+  <string name="vs_guide_step5">5. 重复 3–5 段录音，用星星评分，并让「选择最佳」把胜出版本带回录音室。</string>
+  <string name="vs_guide_step6">6. 填写名称、标签和备注后保存；设为默认或导出为 WAV。</string>
+  <string name="vs_guide_step7">7. 在「文字转语音」中使用已保存的音色，并在那里输入文本（此外还有本地增强）。</string>
+  <string name="vs_limits_title">诚实的限制</string>
+  <string name="vs_limit1">可导入 WAV、MP3、M4A、OGG 或 FLAC：压缩格式会使用系统编解码器转换为单声道 24 kHz 的 WAV PCM16（无需新增库）。</string>
+  <string name="vs_limit2">最长录制 30 秒；Pocket TTS 只利用 12 秒的参考音频。</string>
+  <string name="vs_limit3">「参考」变体保留说话节奏，是默认保存的版本；「清理」仅在对比时缩短停顿。</string>
+  <string name="vs_limit4">这是使用经典 DSP、可选 RNNoise 或 DPDFNet 的本地处理：没有 F5-TTS/OpenVoice 类型的克隆，也没有音色转换。</string>
+  <string name="vs_limit5">DPDFNet（10.5 MB）内置于 APK 中，可离线运行；RNNoise 与它会清理同一样本以便对比。</string>
+  <string name="vs_limit6">0–100 的评分是启发式参考（时长、噪声和削波），并非实验室测量值。</string>
+  <string name="vs_limit7">「检查音频」是信号审计（静音、削波、音量）：它会提示片段，但不衡量自然度或与音色的相似度。</string>
+  <string name="vs_limit8">「录音」的文本仅用于朗读参考：不会生成语音。录音室不做克隆或音色转换。</string>
+  <string name="vs_limit9">没有持久会话历史：录音和撤销仅在界面打开期间保留（文本会被保存）。</string>
+  <string name="vs_dialog_delete_title">删除音色</string>
+  <string name="vs_dialog_delete_message">将从音色库中删除「%1$s」。</string>
+  <string name="vs_cancel">取消</string>
+  <string name="vs_dialog_edit_title">编辑音色</string>
+  <string name="vs_field_name">名称</string>
+  <string name="vs_field_tags_short">标签</string>
+  <string name="vs_save">保存</string>
+  <string name="vs_report_file">文件：%1$s</string>
+  <string name="vs_report_format">格式：%1$s · %2$d Hz · %3$d 声道 · %4$d 位</string>
+  <string name="vs_unknown">未知</string>
+  <string name="vs_report_duration">时长：%1$.2f 秒 · 大小：%2$.0f KB</string>
+  <string name="vs_report_peak">效果前/后峰值：%1$.0f / %2$.0f dBFS</string>
+  <string name="vs_report_rms">效果前/后 RMS：%1$.0f / %2$.0f dBFS</string>
+  <string name="vs_report_pitch">近似音高：%1$s · 噪声门：%2$.0f %%</string>
+  <string name="vs_report_duration_clean">原始 → 清理：%1$.1f 秒 → %2$.1f 秒</string>
+  <string name="vs_report_snr">前/后 SNR：%1$s → %2$s</string>
+  <string name="vs_close">关闭</string>
+  <string name="ct_catalog_mmproj_label">视觉（mmproj F16）</string>
+  <string name="ct_catalog_mmproj_note">向模型发送图像所需的文件。请与模型一并进行下载。</string>
+  <string name="ct_catalog_gemma4_e4b_litert_label">Gemma 4 E4B · LiteRT-LM</string>
+  <string name="ct_catalog_gemma4_e4b_litert_note">Google 官方版本。聊天、视觉和音频集于单个文件：12 GB 手机上最佳平衡。</string>
+  <string name="ct_catalog_gemma4_e2b_litert_label">Gemma 4 E2B · LiteRT-LM</string>
+  <string name="ct_catalog_gemma4_e2b_litert_note">E4B 的轻量版本，同样支持视觉和音频。8 GB 上的稳妥选择。</string>
+  <string name="ct_catalog_gemma4_e4b_gguf_label">Gemma 4 E4B · GGUF</string>
+  <string name="ct_catalog_gemma4_e4b_gguf_note">Unsloth。添加 F16 投影器后支持视觉。选择适合你内存的量化版本。</string>
+  <string name="ct_catalog_gemma4_e2b_gguf_label">Gemma 4 E2B · GGUF</string>
+  <string name="ct_catalog_gemma4_e2b_gguf_note">Unsloth。带投影器支持视觉；在 8 GB 手机上比 E4B 更合适。</string>
+  <string name="ct_catalog_qwen3_vl_label">Qwen3 VL 4B · GGUF</string>
+  <string name="ct_catalog_qwen3_vl_note">阿里巴巴的多模态模型。想换个风格时作为 Gemma 的替代。</string>
+  <string name="ct_catalog_gemma3_1b_label">Gemma 3 1B · LiteRT-LM</string>
+  <string name="ct_catalog_gemma3_1b_note">最小的模型：几乎任何手机都能启动，响应迅速。</string>
+  <string name="ct_catalog_qwen_1p5b_label">Qwen2.5 1.5B · LiteRT-LM</string>
+  <string name="ct_catalog_qwen_1p5b_note">紧凑且快速，适合短对话。</string>
+  <string name="ct_catalog_deepseek_r1_label">DeepSeek R1 1.5B · LiteRT-LM</string>
+  <string name="ct_catalog_deepseek_r1_note">逐步推理。比 Gemma 更慢、更冗长。</string>
+  <string name="ct_catalog_llama_label">Llama 3.2 3B · GGUF</string>
+  <string name="ct_catalog_llama_note">快速紧凑的文本模型，不支持视觉。</string>
+  <string name="ct_catalog_abliterado_e4b_litert_label">Abliterado · Gemma 4 E4B · LiteRT-LM</string>
+  <string name="ct_catalog_abliterado_e4b_litert_note">官方 E4B 的社区转换版，移除了拒绝行为；视觉和音频保持不变。在 12 GB 上最快获得无过滤 E4B 的方式。</string>
+  <string name="ct_catalog_abliterado_e2b_litert_label">Abliterado · Gemma 4 E2B · LiteRT-LM</string>
+  <string name="ct_catalog_abliterado_e2b_litert_note">E2B 规模的适度消除，视觉和音频保持不变。即使在 8 GB 上也绰绰有余。</string>
+  <string name="ct_catalog_darkidol_e2b_label">DarkIdol · Gemma 4 E2B</string>
+  <string name="ct_catalog_darkidol_e2b_note">面向角色的无过滤角色扮演。使用 Gemma 4 E2B 原始 F16 投影器。</string>
+  <string name="ct_catalog_darkidol_e4b_label">DarkIdol · Gemma 4 E4B</string>
+  <string name="ct_catalog_darkidol_e4b_note">更具层次的角色扮演；使用 Gemma 4 E4B 原始 F16 投影器。在 12 GB 上刚好够用。</string>
+  <string name="ct_catalog_abliterix_label">Abliterix · Gemma 4 E4B</string>
+  <string name="ct_catalog_abliterix_note">完全消除：无拒绝行为。使用 Gemma 4 E4B 原始 F16 投影器支持视觉。</string>
+  <string name="ct_catalog_warning_tight">对 %2$d GB 内存的 %1$s 来说刚好够用：可能会较慢。</string>
+  <string name="ct_catalog_warning_too_big">%1$s 无法宽裕地放入 %2$s（%3$d GB）：请选择更低的量化版本。</string>
+  <string name="ct_agent_task_label">智能体技能</string>
+  <string name="ct_agent_task_description">使用技能和工具与本地语言模型聊天</string>
+  <string name="ct_agent_task_short_description">使用技能和工具解决任务</string>
+  <string name="ct_disabled_skill_title">技能 \"%1$s\" 当前已停用</string>
+  <string name="ct_skill_loading_prefix">加载中</string>
+  <string name="ct_skill_loaded_prefix">已加载</string>
+  <string name="ct_skill_executing_prefix">执行中</string>
+  <string name="ct_skill_executed_prefix">已执行</string>
+  <string name="ct_skill_loading_label">正在加载技能 \"%1$s\"</string>
+  <string name="ct_skill_load_title">加载 \"%1$s\"</string>
+  <string name="ct_skill_load_desc">描述：%1$s</string>
+  <string name="ct_skill_load_failed">无法加载技能 \"%1$s\"</string>
+  <string name="ct_skill_execute_failed">无法执行技能 \"%1$s\"</string>
+  <string name="ct_js_script_executing">正在执行 JS 脚本 \"%1$s/%2$s\"</string>
+  <string name="ct_js_script_execute_title">执行 JS 脚本：\"%1$s/%2$s\"</string>
+  <string name="ct_js_script_details">- URL：%1$s\n- 数据：%2$s</string>
+  <string name="ct_intent_executing">正在执行意图 \"%1$s\"</string>
+  <string name="ct_intent_execute_title">执行意图 \"%1$s\"</string>
+  <string name="ct_intent_parameters">参数：%1$s</string>
+  <string name="ct_delete_script_confirm">确定要删除 \'%1$s\' 吗？</string>
+  <string name="ct_show_password">显示密码</string>
+  <string name="ct_hide_password">隐藏密码</string>
+  <string name="ct_skill_tester_input_data">输入数据</string>
+  <string name="ct_skill_tester_custom_data">自定义数据</string>
+  <string name="ct_example_task_label">模型查看器</string>
+  <string name="ct_example_category_label">示例</string>
+  <string name="ct_example_task_description">此示例任务演示一个自定义任务，它读取并显示模型文件的内容（含演示文本）。下面的「模型」根据文件提供方式（手动复制到手机或从互联网下载）以不同方式配置。</string>
+  <string name="ct_example_model_local_name">本地模型</string>
+  <string name="ct_example_model_local_info">读取手动复制到 `{ext_files_dir}/example_task/` 的模型文件 `model.txt`。</string>
+  <string name="ct_example_model_remote_name">远程模型</string>
+  <string name="ct_example_model_remote_info">从互联网下载模型文件（演示用 README.md）。</string>
+  <string name="ct_text_color_label">文字颜色：</string>
+  <string name="ct_tryout_map_label">交互地图</string>
+  <string name="ct_tryout_password_label">密码生成器</string>
+  <string name="ct_tryout_hash_label">计算哈希</string>
+  <string name="ct_tryout_budget_label">开支管理</string>
+  <string name="ct_tryout_translator_label">翻译器</string>
+  <string name="ct_tryout_email_label">发送邮件</string>
+  <string name="ct_tryout_mood_label">记录我的心情</string>
+  <string name="ct_tryout_wikipedia_label">查询维基百科</string>
+  <string name="ct_tryout_qr_label">生成二维码</string>
+  <string name="common_accept_user_agreement">接受用户协议</string>
+  <string name="common_also_delete_projector">同时删除视觉投影器（%1$s）</string>
+  <string name="common_ask_audio_description">使用设备端大型语言模型即时转写或翻译音频片段</string>
+  <string name="common_ask_audio_label">转写音频</string>
+  <string name="common_ask_audio_short_description">转写并翻译音频</string>
+  <string name="common_ask_image_description">使用设备端大型语言模型对图像提问</string>
+  <string name="common_ask_image_label">向图像提问</string>
+  <string name="common_ask_image_short_description">对图像提问</string>
+  <string name="common_attach_document">附加文档</string>
+  <string name="common_attached_document_block">\n\n---\n📄 **附件文档：%1$s**\n```\n%2$s\n```\n---\n</string>
+  <string name="common_benchmark_config_title">性能测试设置</string>
+  <string name="common_call">通话</string>
+  <string name="common_cd_back_to_minimal">返回 Minimal</string>
+  <string name="common_cd_clear_filter">清除筛选</string>
+  <string name="common_cd_close_conversation_mode">关闭对话模式</string>
+  <string name="common_cd_close_viewer">关闭查看器</string>
+  <string name="common_cd_conversation_mode">对话模式</string>
+  <string name="common_cd_dictate_in_message">在消息中听写</string>
+  <string name="common_cd_enable_voice">启用语音</string>
+  <string name="common_cd_hands_free_conversation">免提对话</string>
+  <string name="common_cd_hide_thinking">隐藏推理</string>
+  <string name="common_cd_mute_voice">静音语音</string>
+  <string name="common_cd_open_text_conversation">打开文字对话</string>
+  <string name="common_cd_send_message">发送消息</string>
+  <string name="common_cd_show_thinking">显示推理</string>
+  <string name="common_cd_stop_dictation">停止听写</string>
+  <string name="common_character_instruction_header">\n角色指示：</string>
+  <string name="common_chat_info_title">聊天信息</string>
+  <string name="common_chat_memory_summary_header">\n记忆（已遗忘内容的摘要）：</string>
+  <string name="common_check_internet_connection">请检查你的网络连接。</string>
+  <string name="common_choose_wav_file">选择 WAV 文件</string>
+  <string name="common_clear_history_confirm">确定要清除历史记录吗？此操作无法撤销。</string>
+  <string name="common_clear_history_title">清除历史记录？</string>
+  <string name="common_content_truncated">\n\n[内容因长度被截断]</string>
+  <string name="common_context_usage">上下文：~%1$d / %2$d tokens（%3$d%%）</string>
+  <string name="common_context_window_active">上下文：%1$d tokens · 滑动记忆已启用</string>
+  <string name="common_context_window_usage">上下文：%1$d tokens（%2$d%%）</string>
+  <string name="common_conversation_corrupt_restart">模型的对话已损坏。正在重启；请重新发送消息。</string>
+  <string name="common_copied">已复制</string>
+  <string name="common_delete_message_desc">将删除此消息以及之后的所有内容。你可以编辑自己的最后一条消息并重新生成回复。</string>
+  <string name="common_delete_message_failed">无法删除消息：%1$s</string>
+  <string name="common_delete_message_title">删除消息？</string>
+  <string name="common_delete_model_files">将从手机中删除「%1$s」的文件。</string>
+  <string name="common_document_fallback">文档</string>
+  <string name="common_download_and_try">下载并试用</string>
+  <string name="common_download_background_info">你可以切换应用或锁定设备。\n下载将在后台继续。\n完成时我们会通知你。</string>
+  <string name="common_edit_message">编辑消息</string>
+  <string name="common_empty_parentheses">（空）</string>
+  <string name="common_empty_response_restart">模型返回了空回复。正在重启对话；请重新发送消息。</string>
+  <string name="common_engine_create_failed">无法创建引擎</string>
+  <string name="common_error_message">错误：%1$s</string>
+  <string name="common_experimental_npu_required">实验性功能：此设备需要具备 NPU 硬件</string>
+  <string name="common_gemma_tos_link">Gemma 服务条款</string>
+  <string name="common_gemma_tos_prefix">\"Google AI Edge Gallery 应用中的 Gemma 模型受 \"</string>
+  <string name="common_gemma_tos_suffix">\"约束。请查看这些条款并确保在继续之前接受它们。\"</string>
+  <string name="common_llm_chat_description">与设备端大型语言模型聊天</string>
+  <string name="common_llm_chat_label">AI 聊天</string>
+  <string name="common_llm_chat_short_description">与设备端 LLM 聊天</string>
+  <string name="common_local_dictation_unavailable">本地听写不可用：请在「语音转文字」中下载模型。</string>
+  <string name="common_log_level_info">信息</string>
+  <string name="common_log_level_warning">警告</string>
+  <string name="common_memory_retrieval_header">\n记忆检索（本轮）：</string>
+  <string name="common_mic_enable_failed">无法启用麦克风：%1$s</string>
+  <string name="common_mode_minimal">Minimal</string>
+  <string name="common_mode_text">文字</string>
+  <string name="common_model_delete_keeps_data">你的聊天、角色和设置会保留。随时可以从目录重新下载。</string>
+  <string name="common_model_not_initialized">模型实例尚未初始化。</string>
+  <string name="common_model_picker_hint">仅显示已下载或已导入的模型。要添加更多，请打开 应用 → 模型。</string>
+  <string name="common_model_still_loading">模型仍在加载</string>
+  <string name="common_model_still_loading_detail">%1$s（%2$s）。请几秒后重新发送消息。</string>
+  <string name="common_models_of">%1$s 的模型</string>
+  <string name="common_more_actions">更多操作</string>
+  <string name="common_narrator">旁白</string>
+  <string name="common_narrator_prefix">\"旁白：\"</string>
+  <string name="common_next_page">下一页</string>
+  <string name="common_no_limit">无上限</string>
+  <string name="common_no_memory_retrieval">此聊天未启用记忆检索。</string>
+  <string name="common_no_messages_call">还没有消息。在下方说话或输入以开始。</string>
+  <string name="common_no_one_can_reply_scene">无人可以回复：已被静音或闲聊度为 0。请选择一个角色并发送空消息。</string>
+  <string name="common_no_one_can_talk_random_scene">无人可以随机发言：已被静音或闲聊度为 0。请选择一个角色并发送空消息。</string>
+  <string name="common_nothing_to_summarize">目前还没有可总结的内容。</string>
+  <string name="common_open_user_agreement">打开用户协议</string>
+  <string name="common_or_create_your_own">或创建你自己的</string>
+  <string name="common_perf_frag">⚡ ~%1$.1f frag/s · 首 token %2$.1f 秒 · %3$.1f 秒</string>
+  <string name="common_perf_gguf">⚡ 生成 %1$.1f t/s · 提示 %2$.0f t/s（%3$d tok） · %4$d tok · %5$.1f 秒</string>
+  <string name="common_perf_litert">⚡ LiteRT · 预加载 %1$d tok · KV %2$d tok · 首 token %3$.2f 秒</string>
+  <string name="common_previous_page">上一页</string>
+  <string name="common_projector_delete_hint">如果只重新安装模型，没有它将无法读取图像。你可以从目录重新下载。</string>
+  <string name="common_projector_kept">视觉投影器（%1$s）已保留：%2$s</string>
+  <string name="common_projector_reason_active">是引擎当前正在使用的</string>
+  <string name="common_projector_reason_in_use">仍在使用中。</string>
+  <string name="common_projector_reason_preset">被已保存的引擎使用</string>
+  <string name="common_projector_reason_shared">被同一系列的其他已安装模型使用</string>
+  <string name="common_record_audio_note">录制语音备注</string>
+  <string name="common_regenerate">重新生成</string>
+  <string name="common_response_too_short_to_continue">回复太短，无法继续</string>
+  <string name="common_scene_me">我</string>
+  <string name="common_scene_muted">已静音</string>
+  <string name="common_scene_narrator_desc">让场景说话（旁白）</string>
+  <string name="common_scene_random">随机</string>
+  <string name="common_scene_random_desc">让某人随机回复</string>
+  <string name="common_scene_suggest">建议</string>
+  <string name="common_scene_suggest_desc">旁白提出一个动作</string>
+  <string name="common_session_restarted">会话已重启</string>
+  <string name="common_silence">静音</string>
+  <string name="common_sliding_window_active">滑动窗口：已启用。旧消息将被总结。</string>
+  <string name="common_sliding_window_inactive">滑动窗口：暂时不需要。</string>
+  <string name="common_space_freed_approx">将释放约 %1$s。</string>
+  <string name="common_speak">说话</string>
+  <string name="common_speech_recognition_error">语音识别：错误 %1$d</string>
+  <string name="common_start">开始</string>
+  <string name="common_state_listening">聆听中…</string>
+  <string name="common_state_listening_muted">聆听中…（语音关闭）</string>
+  <string name="common_state_speaking">说话中…</string>
+  <string name="common_state_thinking">思考中…</string>
+  <string name="common_status_loading_model">⏳ 正在加载模型…</string>
+  <string name="common_status_processing">⏳ 正在处理…</string>
+  <string name="common_stop">停止</string>
+  <string name="common_swipe_down_for_text">向下滑动查看文字</string>
+  <string name="common_hold_mic_to_speak">轻点麦克风或按住说话</string>
+  <string name="common_tap_mic_to_speak">轻点麦克风说话</string>
+  <string name="common_tap_record_to_start">轻点录音按钮开始</string>
+  <string name="common_tos_app_body">使用此应用即表示你同意 [Google 服务条款](https://policies.google.com/terms?hl=en-US)。\n\n要了解我们收集哪些信息及其原因、如何使用，以及如何查看和更新，请参阅 [Google 隐私政策](https://policies.google.com/privacy?hl=en-US)。\n\n每个模型的使用均受相应模型的许可条款约束。</string>
+  <string name="common_try_example">试用示例</string>
+  <string name="common_try_model">试用</string>
+  <string name="common_uninstall">卸载</string>
+  <string name="common_uninstall_model">卸载模型</string>
+  <string name="common_uninstall_with_size">卸载（%1$s）</string>
+  <string name="common_unknown_network_error">未知网络错误</string>
+  <string name="common_user_agreement_required_desc">此模型需要先接受许可。请点击下方按钮查看并接受用户协议。接受后，关闭该标签页以继续下载模型。</string>
+  <string name="common_vision_disabled_image_not_sent">此模型未启用视觉：图像不会发送。</string>
+  <string name="common_vision_settings_with_limit">视觉设置 · %1$s</string>
+  <string name="common_voice">语音</string>
+  <string name="common_voice_off">语音关闭</string>
+  <string name="common_voice_off_tap_speaker">语音关闭 · 点击扬声器启用</string>
+  <string name="tts_settings_title">文字转语音</string>
+  <string name="tts_settings_subtitle">语音模型、音色和自动朗读</string>
+  <string name="tts_imported_model_default">已导入</string>
+  <string name="tts_import_extra_formats">%1$s 也支持 Supertonic：%2$s 或 MediaPipe 模型（%3$s）。</string>
+  <string name="tts_import_partial">已复制 %1$d 个文件，但缺少：%2$s</string>
+  <string name="tts_import_success">已导入模型（%1$d 个文件）。</string>
+  <string name="tts_delete_model_title">删除模型</string>
+  <string name="tts_delete_model_body">删除「%1$s」（%2$d MB）？可以重新下载。</string>
+  <string name="tts_formats_help_title">各模型支持的格式</string>
+  <string name="tts_formats_help_body">导入适用于 Pocket TTS（lm_flow、lm_main、encoder、decoder、text_conditioner、vocab.json 和 token_scores.json）、Supertonic（四个 .onnx、tts.json、unicode_indexer.bin 和 voice.bin）以及 Pocket MediaPipe（*.litertlm）。Kokoro 通过搜索按钮下载；其音色包含在 voices.bin 中。</string>
+  <string name="tts_understood">知道了</string>
+  <string name="tts_sherpa_ok">sherpa-onnx 库：已就绪。</string>
+  <string name="tts_sherpa_missing">sherpa-onnx 库：应用中没有。请将 sherpa-onnx 的 .aar 复制到 Android/src/app/libs/sherpa-onnx.aar 并重新编译。</string>
+  <string name="tts_voice_model">语音模型</string>
+  <string name="tts_no_models">尚未安装任何模型。</string>
+  <string name="tts_model_line">%1$s · %2$d MB</string>
+  <string name="tts_model_incomplete">%1$s · 不完整，缺少：%2$s</string>
+  <string name="tts_search_models">搜索模型 / 粘贴 Hugging Face 链接</string>
+  <string name="tts_import_folder">导入模型文件夹</string>
+  <string name="tts_see_format">查看所需格式</string>
+  <string name="tts_desc_pocket">Pocket TTS：克隆语音样本；使用步数和自有音色。</string>
+  <string name="tts_desc_mediapipe">Pocket MediaPipe：内置音色与 PKTV 侧载音色；完整音色且无需步数。</string>
+  <string name="tts_desc_kokoro">Kokoro：内置 54 种音色；无需步数。不克隆音色：支持已有音色的混合。</string>
+  <string name="tts_desc_supertonic">Supertonic：内置音色、31 种语言及可导入的自有风格（JSON/voice.bin）。</string>
+  <string name="tts_desc_install">安装模型以查看其功能。</string>
+  <string name="tts_voice">音色</string>
+  <string name="tts_kokoro_mixes_title">自有混合（不克隆；混合 Kokoro 音色）</string>
+  <string name="tts_voice_kokoro_mix">%1$s · Kokoro（混合）</string>
+  <string name="tts_imported_styles">已导入的风格</string>
+  <string name="tts_mediapipe_side_voices">侧载音色：在语音工作室 &gt; 导入中导入 PKTV 文件（.bin）；会在不改动 .litertlm 的情况下复制到模型中。模型及基础音色许可：CC-BY-4.0（Kyutai）。</string>
+  <string name="tts_default_voice">默认音色</string>
+  <string name="tts_what_is_read">朗读内容</string>
+  <string name="tts_scope_all">全部</string>
+  <string name="tts_scope_dialogue">仅对话</string>
+  <string name="tts_scope_narration_dialogue">旁白与对话</string>
+  <string name="tts_hold_to_listen_title">长按收听</string>
+  <string name="tts_hold_to_listen_desc">在通话模式下，点击麦克风以开启或关闭免提，或长按说话；松开后麦克风关闭。如果你更习惯普通点击，可关闭此功能。</string>
+  <string name="tts_call_visualizer">通话可视化</string>
+  <string name="tts_visualizer_desc">%1$s 对麦克风和 TTS 语音作出反应。</string>
+  <string name="tts_speed_label">速度（0.5 - 2.0）</string>
+  <string name="tts_pocket_steps">Pocket 步数：%1$d</string>
+  <string name="tts_pocket_steps_help">应用默认使用 5 步（对话标准）：1 步时小模型更容易重复；5 步更稳定且仍保持实时；10 = 最高质量。</string>
+  <string name="tts_supertonic_steps">Supertonic 步数：%1$d</string>
+  <string name="tts_supertonic_steps_help">Supertone 建议 5-12 步；应用默认使用 5 步（与 Pocket 相同的通用标准）。6-10 步可提升细节，但会稍慢一些。</string>
+  <string name="tts_threads_auto">TTS 线程：自动（%1$d）</string>
+  <string name="tts_threads_count">TTS 线程：%1$d</string>
+  <string name="tts_threads_help">0 = 自动：性能核心数的一半（1-3）；此手机上 = %1$d。Kokoro 多给一两个核心或与文本模型相同数量的核心会更好；想榨干性能就调高滑块。</string>
+  <string name="tts_live_speak_title">边写边说</string>
+  <string name="tts_live_speak_desc">从第一句完整的话开始。语音与模型共用处理器：生成可能稍慢。</string>
+  <string name="tts_auto_read_title">自动朗读每条回复</string>
+  <string name="tts_auto_read_desc">你也可以点击每条消息上的扬声器。</string>
+  <string name="tts_playback_other_apps">「边写边说」和「自动朗读每条回复」是角色和自由聊天的设置。在此应用中，朗读在点击「朗读」时开始。</string>
+  <string name="tts_test_voice">测试音色</string>
+  <string name="tts_search_voice">按名称或标签搜索音色</string>
+  <string name="tts_no_saved_voices_studio">没有已保存的音色。请在语音工作室中创建。</string>
+  <string name="tts_no_voice_match">没有匹配的音色。</string>
+  <string name="tts_in_use">使用中</string>
+  <string name="tts_cd_listen">收听 %1$s</string>
+  <string name="tts_cd_delete_voice_named">删除 %1$s</string>
+  <string name="tts_delete_voice_title">删除「%1$s」？</string>
+  <string name="tts_delete_voice_body">使用该音色的角色将恢复为默认音色。</string>
+  <string name="tts_delete">删除</string>
+  <string name="tts_cancel">取消</string>
+  <string name="tts_all_voices_count">全部（%1$d）</string>
+  <string name="tts_search_voice_name">按名称搜索音色</string>
+  <string name="tts_voice_number">音色 %1$d</string>
+  <string name="tts_cd_listen_voice">收听音色 %1$d</string>
+  <string name="tts_voice_number_lang">音色 %1$d · %2$s</string>
+  <string name="tts_own_voice_supertonic_file">自有音色：Supertonic · %1$s</string>
+  <string name="tts_own_voice_supertonic_builtin">自有音色：Supertonic #%1$d</string>
+  <string name="tts_own_voice_supertonic_builtin_lang">自有音色：Supertonic #%1$d · %2$s</string>
+  <string name="tts_own_voice_mediapipe">自有音色：Pocket MediaPipe · %1$s</string>
+  <string name="tts_own_voice_kokoro_mix">自有音色：Kokoro（混合） · %1$s</string>
+  <string name="tts_own_voice">自有音色：%1$s</string>
+  <string name="tts_default_voice_from_settings">使用文本转语音设置中的默认音色。</string>
+  <string name="tts_all_languages">所有语言</string>
+  <string name="tts_model_from_settings_label">文本转语音设置中的（%1$s）</string>
+  <string name="tts_model_from_settings_no_model">文本转语音设置中的（无模型）</string>
+  <string name="tts_character_voice_title">角色音色</string>
+  <string name="tts_voice_language">音色语言</string>
+  <string name="tts_no_models_language">此语言下没有带音色的模型。请试试「所有语言」或在文本转语音设置中下载其他模型。</string>
+  <string name="tts_voices">音色</string>
+  <string name="tts_no_active_model">没有启用的语音模型。请在文本转语音设置中选择或下载模型。</string>
+  <string name="tts_no_pocket_voices_language">没有标记为此语言的音色。请在音色库中标记，或选择「所有语言」。</string>
+  <string name="tts_model_no_voices_language">此模型没有该语言的音色。请试试「所有语言」。</string>
+  <string name="tts_done">完成</string>
+  <string name="tts_character_this_voice">此角色的音色</string>
+  <string name="tts_voice_model_line_saved">%1$s · 模型：%2$s</string>
+  <string name="tts_voice_model_line_global">%1$s · 全局模型</string>
+  <string name="tts_bound_model_missing">指定的语音模型已不再安装；将使用文本转语音设置中的模型。</string>
+  <string name="tts_voice_model_mismatch">此音色属于 %1$s，而指定的模型是 %2$s：在选择兼容音色前将使用默认音色。</string>
+  <string name="tts_choose_voice">选择音色</string>
+  <string name="tts_remove">移除</string>
+  <string name="tts_test_phrase_default">你好，这是我的声音。你觉得听起来怎么样？</string>
+  <string name="tts_invalid_wav">该文件不是可读的 WAV（16/24/32 位 PCM）。</string>
+  <string name="tts_record_failed">无法录音（麦克风是否被占用？）。</string>
+  <string name="tts_recorded_voice_name">录制的音色</string>
+  <string name="tts_mic_permission_needed">没有麦克风权限无法录音。</string>
+  <string name="tts_voices_dialog_hint">上传 .wav 或录制约 5-12 秒的单一声音样本，不要有背景噪音。</string>
+  <string name="tts_upload_wav">上传 .wav</string>
+  <string name="tts_record_stop_timer">停止（%1$s）</string>
+  <string name="tts_record">录音</string>
+  <string name="tts_new_voice_line">新音色 · %1$s</string>
+  <string name="tts_stop">停止</string>
+  <string name="tts_listen_sample">收听样本</string>
+  <string name="tts_name">名称</string>
+  <string name="tts_voice_language_single">音色语言</string>
+  <string name="tts_no_language">无语言</string>
+  <string name="tts_custom_tag">自定义标签</string>
+  <string name="tts_add">添加</string>
+  <string name="tts_clean_voice_title">保存时清理音色</string>
+  <string name="tts_clean_voice_desc">去除直流、低频和嘶声，降低噪音，选取最长 12 秒的最佳片段，统一音量并转换为 24 kHz 单声道 WAV。推荐用于 Pocket TTS，它会按样本原样克隆。</string>
+  <string name="tts_save_voice_failed">无法保存音色。</string>
+  <string name="tts_save_voice">保存音色</string>
+  <string name="tts_discard">丢弃</string>
+  <string name="tts_my_voices_count">我的音色（%1$d）</string>
+  <string name="tts_test_text_label">测试文本（会说话的麦克风按钮）</string>
+  <string name="tts_search_voice_tag">按名称或标签搜索</string>
+  <string name="tts_no_saved_voices_yet">还没有已保存的音色。</string>
+  <string name="tts_model_or_library_missing">缺少模型或语音库（角色扮演 &gt; 语音）。</string>
+  <string name="tts_cd_test_voice">用测试文本试听</string>
+  <string name="tts_cd_delete_voice">删除音色</string>
+  <string name="tts_use_voice">使用「%1$s」</string>
+  <string name="rpmain_characters_title">角色</string>
+  <string name="rpmain_menu">菜单</string>
+  <string name="rpmain_back">返回</string>
+  <string name="rpmain_create">创建</string>
+  <string name="rpmain_import">导入</string>
+  <string name="rpmain_no_characters_title">你还没有角色</string>
+  <string name="rpmain_no_characters_body">使用导入按钮导入 SillyTavern 或 Layla 卡片（.json 或 .png），或点击创建来新建一个。</string>
+  <string name="rpmain_delete_character_title">删除 %1$s？</string>
+  <string name="rpmain_delete_character_body">你与此角色已有的聊天会被保留。</string>
+  <string name="rpmain_delete">删除</string>
+  <string name="rpmain_cancel">取消</string>
+  <string name="rpmain_chat_as">聊天身份</string>
+  <string name="rpmain_no_persona">无人设（使用「用户」）</string>
+  <string name="rpmain_change">更改</string>
+  <string name="rpmain_no_description">无描述</string>
+  <string name="rpmain_need_model">请先添加一个模型以开始聊天</string>
+  <string name="rpmain_memory">记忆</string>
+  <string name="rpmain_edit">编辑</string>
+  <string name="rpmain_share">分享</string>
+  <string name="rpmain_cannot_read_image">无法读取该图片。</string>
+  <string name="rpmain_create_character">创建角色</string>
+  <string name="rpmain_edit_character">编辑角色</string>
+  <string name="rpmain_tab_main">主要信息</string>
+  <string name="rpmain_tab_appearance">外观</string>
+  <string name="rpmain_tab_world">世界</string>
+  <string name="rpmain_tab_advanced">高级</string>
+  <string name="rpmain_field_name">名称</string>
+  <string name="rpmain_name_required">名称为必填项</string>
+  <string name="rpmain_field_description">描述</string>
+  <string name="rpmain_field_personality">性格</string>
+  <string name="rpmain_field_scenario">场景</string>
+  <string name="rpmain_field_tags">标签（以逗号分隔）</string>
+  <string name="rpmain_greetings_hint">问候语。开始聊天时使用第一条；如果添加多条，则随机选择一条。</string>
+  <string name="rpmain_field_first_greeting">初始问候语</string>
+  <string name="rpmain_alt_greeting">备选问候语 %1$d</string>
+  <string name="rpmain_remove_greeting">移除问候语</string>
+  <string name="rpmain_add">添加</string>
+  <string name="rpmain_macros_hint">你可以在任意字段中使用 {{char}} 和 {{user}}。</string>
+  <string name="rpmain_lore_hint">仅当对话提及世界书关键词时才会加入提示词的世界信息。\"始终启用\" 会在每一轮都加入。</string>
+  <string name="rpmain_lore_max_label">每条消息最多世界书条目数（0-20）</string>
+  <string name="rpmain_lore_title_label">标题（可选）</string>
+  <string name="rpmain_remove_entry">移除条目</string>
+  <string name="rpmain_lore_keys_label">关键词（以逗号分隔）</string>
+  <string name="rpmain_lore_content">内容</string>
+  <string name="rpmain_lore_active">启用</string>
+  <string name="rpmain_lore_always_active">始终启用</string>
+  <string name="rpmain_add_entry">添加条目</string>
+  <string name="rpmain_engine_saved_title">角色保存的引擎</string>
+  <string name="rpmain_engine_saved_hint">打开聊天时应用模型、视觉、人设、采样和性能设置。其优先级高于下方的模型。</string>
+  <string name="rpmain_engine_default_option">推理设置中的</string>
+  <string name="rpmain_character_model_title">此角色的模型</string>
+  <string name="rpmain_character_model_hint">如果不选择，将使用推理设置中的模型。</string>
+  <string name="rpmain_default_inference_with_model">推理设置默认（%1$s）</string>
+  <string name="rpmain_default_inference">推理设置默认</string>
+  <string name="rpmain_model_unavailable">%1$s（不可用）</string>
+  <string name="rpmain_field_example_dialogue">示例对话（使用 &lt;START&gt; 分隔）</string>
+  <string name="rpmain_field_system_prompt">系统提示（留空 = 默认）</string>
+  <string name="rpmain_field_post_history">历史记录后的指令</string>
+  <string name="rpmain_field_creator_notes">作者备注</string>
+  <string name="rpmain_field_creator">作者</string>
+  <string name="rpmain_save">保存</string>
+  <string name="rpmain_chat_background">聊天背景</string>
+  <string name="rpmain_chat_background_hint">显示在消息后方。纯色背景会轻柔动画；你的图片则静态且淡化显示。</string>
+  <string name="rpmain_none">无</string>
+  <string name="rpmain_custom_image">自定义图片</string>
+  <string name="rpmain_choose_image">选择图片</string>
+  <string name="rpmain_image_ready">图片已就绪</string>
+  <string name="rpmain_no_custom_image">无自定义图片</string>
+  <string name="rpmain_expression">表情</string>
+  <string name="rpmain_expression_hint">暂存备用：目前角色不会自动获得表情。</string>
+  <string name="rpmain_clear_logs_title">清除已保存的日志</string>
+  <string name="rpmain_clear_logs_body">将删除已保存的日志会话、诊断模式的最近生成记录及上次异常退出记录。不会改动聊天、角色、模型或设置。新的测试将从干净状态开始。</string>
+  <string name="rpmain_logs_cleared">日志已清除；下次测试将从干净状态开始。</string>
+  <string name="rpmain_logs_clear_failed">无法清除：%1$s</string>
+  <string name="rpmain_settings_title">设置</string>
+  <string name="rpmain_settings_subtitle">偏好、备份与支持</string>
+  <string name="rpmain_inference_settings">推理设置</string>
+  <string name="rpmain_inference_settings_subtitle">模型、视觉、人设与保存的引擎</string>
+  <string name="rpmain_tts_settings">文本转语音设置</string>
+  <string name="rpmain_tts_settings_subtitle">语音模型（Pocket TTS、Kokoro）、音色与自动朗读</string>
+  <string name="rpmain_appearance">外观</string>
+  <string name="rpmain_appearance_subtitle">浅色/深色主题与调色板（Material You 或 Nexo 调色板）</string>
+  <string name="rpmain_sampler">采样</string>
+  <string name="rpmain_sampler_subtitle">温度、Top-P、Top-K、Min-P、XTC、DRY 与保存的设置</string>
+  <string name="rpmain_engine_perf">引擎性能</string>
+  <string name="rpmain_engine_perf_subtitle">线程、batch、flash attention 与视觉</string>
+  <string name="rpmain_support_section">支持与数据</string>
+  <string name="rpmain_backup_title">备份</string>
+  <string name="rpmain_backup_subtitle">角色、记忆、人设、保存的设置与场景打包为一个 .zip（不含聊天）</string>
+  <string name="rpmain_backup_chooser_title">保存备份</string>
+  <string name="rpmain_backup_failed">无法创建备份：%1$s</string>
+  <string name="rpmain_restore_title">恢复备份</string>
+  <string name="rpmain_restore_subtitle">选择要从 .zip 中恢复的内容（合并而不丢失你的更改）或导入 .json/.png 卡片</string>
+  <string name="rpmain_export_logs_title">导出日志</string>
+  <string name="rpmain_export_logs_subtitle">用于反馈错误：最近会话日志、设备、上次退出与诊断模式</string>
+  <string name="rpmain_clear_logs_subtitle">清除日志会话与先前诊断而不删除聊天或模型（用于干净测试）</string>
+  <string name="rpmain_diag_mode_title">诊断模式</string>
+  <string name="rpmain_diag_mode_subtitle">在日志中保存精确指令、原始回复、tokens/s 以及每条回复的停止原因（最近 30 条）。其中包含你的聊天：分享前请先检查报告。</string>
+  <string name="rpmain_allow_screenshots">允许截屏</string>
+  <string name="rpmain_allow_screenshots_subtitle">允许应用出现在截屏和录屏中。出于隐私默认关闭。</string>
+  <string name="misc1_add_character_hint">至少添加一个角色来让场景充满活力</string>
+  <string name="misc1_add_to_downloads">添加到下载</string>
+  <string name="misc1_allowlist_load_failed">无法加载模型列表</string>
+  <string name="misc1_allowlist_unexpected_error">加载模型列表时发生意外错误</string>
+  <string name="misc1_api_docs">API 文档</string>
+  <string name="misc1_cancel">取消</string>
+  <string name="misc1_cap_audio">音频</string>
+  <string name="misc1_cap_audio_hint">可以收听语音消息或音频。</string>
+  <string name="misc1_cap_image">图像</string>
+  <string name="misc1_cap_image_hint">可以读取你在聊天中附上的照片。</string>
+  <string name="misc1_cap_thinking">思考</string>
+  <string name="misc1_cap_thinking_hint">在回复前显示其推理过程。</string>
+  <string name="misc1_change_characters">更改角色</string>
+  <string name="misc1_changes_saved">更改已保存</string>
+  <string name="misc1_choose_characters">从库中选择角色</string>
+  <string name="misc1_choose_example">选择一个示例</string>
+  <string name="misc1_clean_residues_button">清理残留（%1$s）</string>
+  <string name="misc1_clean_residues_title">清理残留</string>
+  <string name="misc1_close">关闭</string>
+  <string name="misc1_context_above_rec">高于推荐值可能因内存不足而崩溃；如遇到闪退请调低。</string>
+  <string name="misc1_context_clamped">将保存为 %1$d：最小值为 512，最大值为 32768。</string>
+  <string name="misc1_context_high">偏高：消耗较多内存且通常更慢。</string>
+  <string name="misc1_context_max">最大值：仅对小模型有意义。可能非常慢或崩溃。</string>
+  <string name="misc1_context_recommended">针对你的手机推荐（%1$d GB）：%2$d</string>
+  <string name="misc1_context_too_low">太低：角色会很快忘记几条消息前发生的事。</string>
+  <string name="misc1_context_tradeoff">上下文越多 = 内存越多且更慢。上下文越少 = 历史越少且记忆更差。</string>
+  <string name="misc1_create_scenario">创建场景</string>
+  <string name="misc1_create_scenario_sub">创建你自己的世界、阵容和剧情</string>
+  <string name="misc1_delete">删除</string>
+  <string name="misc1_delete_projector">删除投影器</string>
+  <string name="misc1_delete_projector_confirm">删除「%1$s」？将释放其空间，如果它是当前使用的，引擎将没有视觉功能，直到选择或导入另一个。</string>
+  <string name="misc1_delete_scene_body">已用此场景创建的聊天会被保留。</string>
+  <string name="misc1_delete_scene_title">删除「%1$s」？</string>
+  <string name="misc1_dismiss">丢弃</string>
+  <string name="misc1_done">完成</string>
+  <string name="misc1_download">下载</string>
+  <string name="misc1_edit">编辑</string>
+  <string name="misc1_edit_model_desc">只标记模型确实具备的能力：启用的能力会在聊天和应用中增加选项。</string>
+  <string name="misc1_edit_model_title">编辑 %1$s</string>
+  <string name="misc1_edit_roleplay_title">编辑角色扮演</string>
+  <string name="misc1_editor_language">语言</string>
+  <string name="misc1_editor_style">风格</string>
+  <string name="misc1_editor_tone">语调</string>
+  <string name="misc1_engine">引擎</string>
+  <string name="misc1_engine_gguf">此模型为 GGUF，始终在 CPU 上使用 llama.cpp 运行。</string>
+  <string name="misc1_engine_npu_warning">实验性：需要带 NPU 的硬件，在此设备上可能失败。</string>
+  <string name="misc1_engine_only">仅支持 %1$s。</string>
+  <string name="misc1_example_code">示例代码</string>
+  <string name="misc1_files">文件</string>
+  <string name="misc1_group_turns_help">启用「模型回复我的消息」时：0 = 仅主角回复；1–3 = 之后其他角色会在新消息中自行回应，并连锁直到该上限。</string>
+  <string name="misc1_group_turns_label">我发言后的群组轮次</string>
+  <string name="misc1_hf_empty_repo">此仓库没有 .gguf 或 .litertlm 文件。</string>
+  <string name="misc1_hf_help">「下载」会将链接添加到下载并立即开始；「添加到下载」只保存。两种情况下进度都会在此处和下载中显示，切换界面后会继续。</string>
+  <string name="misc1_hf_no_results">「%1$s」没有结果。</string>
+  <string name="misc1_hf_open_failed">无法打开 %1$s：%2$s</string>
+  <string name="misc1_hf_ram_note">你的手机有 %1$s 内存。能宽裕容纳的模型会被标记。\"mmproj\" 是视觉部分。</string>
+  <string name="misc1_hf_search_failed">无法搜索：%1$s</string>
+  <string name="misc1_hf_search_placeholder">例如，qwen 3b，或 用户/仓库</string>
+  <string name="misc1_hf_split_warning">此模型被拆分为多个文件，目前还无法这样下载。请寻找单文件版本。</string>
+  <string name="misc1_hf_subtitle">搜索 .gguf 模型或粘贴链接</string>
+  <string name="misc1_import">导入</string>
+  <string name="misc1_import_error">导入错误</string>
+  <string name="misc1_import_mmproj">导入投影器（mmproj）</string>
+  <string name="misc1_import_mmproj_in_progress">正在导入投影器…</string>
+  <string name="misc1_import_mmproj_subtitle">为 GGUF 模型提供视觉功能的 .gguf 文件</string>
+  <string name="misc1_import_model">导入模型</string>
+  <string name="misc1_import_model_note">引擎会自动选择：GGUF 使用 CPU 上的 llama.cpp；LiteRT 在 CPU 上启动，可在「编辑」中切换到 GPU。</string>
+  <string name="misc1_import_model_subtitle">手机中的 .gguf、.litertlm 或 .task 文件</string>
+  <string name="misc1_kind_split">拆分为多个文件</string>
+  <string name="misc1_kind_vision">视觉</string>
+  <string name="misc1_max_context">最大上下文</string>
+  <string name="misc1_mmproj_deleted">投影器「%1$s」已删除</string>
+  <string name="misc1_mmproj_empty">还没有投影器。点击 + 并导入 .gguf 文件（mmproj）。</string>
+  <string name="misc1_mmproj_import_failed">无法导入：必须是 .gguf 文件（mmproj）</string>
+  <string name="misc1_mmproj_import_warning">警告：「%1$s」名称中没有「mmproj」；请确认它是投影器。已为 GGUF 选中。</string>
+  <string name="misc1_mmproj_imported">投影器「%1$s」已导入并选中。</string>
+  <string name="misc1_mmproj_in_use_size">%1$s · 使用中</string>
+  <string name="misc1_mmproj_section">视觉投影器（mmproj）</string>
+  <string name="misc1_model_imported_ok">模型导入成功</string>
+  <string name="misc1_model_replies_subtitle">开启：发送后只有一个角色回复（你指定的角色，或按健谈程度选一个）。关闭：仅作为上下文；由你选择谁说话（随机或发送空消息）</string>
+  <string name="misc1_model_replies_title">模型回复我的消息</string>
+  <string name="misc1_models_title">模型</string>
+  <string name="misc1_mute_character">将 %1$s 静音</string>
+  <string name="misc1_narrator_subtitle">AI 也可以叙述环境、事件和动作</string>
+  <string name="misc1_narrator_title">包含旁白</string>
+  <string name="misc1_new_roleplay_title">新角色扮演</string>
+  <string name="misc1_no_characters">无角色</string>
+  <string name="misc1_no_characters_yet">你还没有角色。请在「角色」中创建或导入。</string>
+  <string name="misc1_no_connection">无连接</string>
+  <string name="misc1_no_description">无描述</string>
+  <string name="misc1_ooc_help">在聊天中输入 (( … )) 可以与模型进行出戏（OOC）交流而不延续场景。</string>
+  <string name="misc1_participants_count">参与者（%1$d）</string>
+  <string name="misc1_percent">%1$d %%</string>
+  <string name="misc1_persona_inactive">你有人设，但没有启用的。请在 角色 → 人设 中启用。</string>
+  <string name="misc1_persona_none">你没有任何人设。请在 角色 → 人设 中创建以你身份写作。</string>
+  <string name="misc1_persona_off">关闭：不提及你的人设，你以某个角色或旁白的身份写作</string>
+  <string name="misc1_persona_title">使用我的人设</string>
+  <string name="misc1_progress_of">%1$s / %2$s</string>
+  <string name="misc1_promo_desc">Gemma 4 将前沿智能带到你的手机和本地设备。</string>
+  <string name="misc1_promo_title">Gemma 4：现已推出</string>
+  <string name="misc1_prompt_input_placeholder">输入内容</string>
+  <string name="misc1_prompt_preview">提示词预览</string>
+  <string name="misc1_read_more">了解更多</string>
+  <string name="misc1_residue_line">• %1$s：%2$d 个文件，%3$s</string>
+  <string name="misc1_residue_orphan_mmproj">无模型的视觉投影器</string>
+  <string name="misc1_residue_orphan_model">已不在列表中的模型</string>
+  <string name="misc1_residue_partial">未完成的下载</string>
+  <string name="misc1_residues_card_body">还剩 %1$s 的未完成下载、已不在列表中的模型或无模型的视觉投影器。清理它们不会删除任何已安装的模型、聊天或角色。</string>
+  <string name="misc1_residues_clean_button">清理（%1$s）</string>
+  <string name="misc1_residues_dialog_intro">仅删除以下没有任何模型使用的文件：</string>
+  <string name="misc1_residues_freed">已释放 %1$s</string>
+  <string name="misc1_residues_kept">你已安装的模型、聊天、角色和设置都不会被改动。</string>
+  <string name="misc1_residues_title">未使用的文件</string>
+  <string name="misc1_response_placeholder">回复将显示在此处</string>
+  <string name="misc1_roleplay_editor_subtitle">创建一个场景让你的角色在其中活动</string>
+  <string name="misc1_roleplay_name_label">角色扮演名称</string>
+  <string name="misc1_roleplay_name_placeholder">例如，Eldermoor 的最后一盏提灯</string>
+  <string name="misc1_save">保存</string>
+  <string name="misc1_scenarios_all_count">所有场景（%1$d）</string>
+  <string name="misc1_scenarios_empty">你还没有场景。创建一个并选择你库中的哪些角色参与。</string>
+  <string name="misc1_scenarios_search">搜索场景、标签…</string>
+  <string name="misc1_scenarios_subtitle">多个角色共处一个场景：你控制一个，AI 控制其余</string>
+  <string name="misc1_scenarios_title">角色扮演场景</string>
+  <string name="misc1_scene_default_name">场景</string>
+  <string name="misc1_scene_default_title">场景</string>
+  <string name="misc1_scene_language_help">自动跟随你的语言和场景的语言。固定一个语言会强制旁白和对话使用该语言，即使角色卡是其他语言。</string>
+  <string name="misc1_scene_language_label">场景语言</string>
+  <string name="misc1_scene_no_chars">此场景没有角色：至少添加一个。</string>
+  <string name="misc1_scene_open_failed">无法打开场景：%1$s</string>
+  <string name="misc1_scene_options_label">场景选项</string>
+  <string name="misc1_scene_prompt_help">这会在每次对话开始时展示给 AI。</string>
+  <string name="misc1_scene_prompt_label">场景提示</string>
+  <string name="misc1_scene_prompt_placeholder">定义场景。我们在哪里？刚刚发生了什么？氛围如何？</string>
+  <string name="misc1_sd_cfg_label">CFG 比例</string>
+  <string name="misc1_sd_model_info">已导入 SD GGUF 模型</string>
+  <string name="misc1_sd_steps_label">步数</string>
+  <string name="misc1_search">搜索</string>
+  <string name="misc1_select_characters_title">选择角色</string>
+  <string name="misc1_select_format">%1$s：%2$s</string>
+  <string name="misc1_summary_concise">简明摘要（约 50 字）</string>
+  <string name="misc1_summary_headline">标题或题目</string>
+  <string name="misc1_summary_key_points">要点（3-5）</string>
+  <string name="misc1_summary_one_sentence">一句话摘要</string>
+  <string name="misc1_summary_short_paragraph">短段落（1-2 句）</string>
+  <string name="misc1_tab_catalog">目录</string>
+  <string name="misc1_tab_my_models">我的模型（%1$d）</string>
+  <string name="misc1_tags_help">点击标签以添加或移除；你也可以输入新的标签。</string>
+  <string name="misc1_tags_label">标签</string>
+  <string name="misc1_tags_placeholder">奇幻，恋爱，科幻</string>
+  <string name="misc1_talkativeness_help">「发言」决定点击随机时谁出场。0 % = 只有用其标签强制选择时才会出场。</string>
+  <string name="misc1_talkativeness_label">发言</string>
+  <string name="misc1_task_description">在设备上使用大型语言模型的单轮使用场景</string>
+  <string name="misc1_task_label">提示词实验室</string>
+  <string name="misc1_task_short_description">单轮使用场景</string>
+  <string name="misc1_template_code">代码片段</string>
+  <string name="misc1_template_free_form">自由文本</string>
+  <string name="misc1_template_rewrite_tone">按语气改写</string>
+  <string name="misc1_template_summarize">总结文本</string>
+  <string name="misc1_tokens_label">词元（512–32768）</string>
+  <string name="misc1_tokens_value">%1$d 词元</string>
+  <string name="misc1_tone_casual">随意</string>
+  <string name="misc1_tone_concise">简洁</string>
+  <string name="misc1_tone_enthusiastic">热情</string>
+  <string name="misc1_tone_formal">正式</string>
+  <string name="misc1_tone_friendly">友好</string>
+  <string name="misc1_tone_polite">礼貌</string>
+  <string name="misc1_try">试试</string>
+  <string name="misc1_understood">明白了</string>
+  <string name="misc1_unknown_error">未知错误</string>
+  <string name="misc1_unmute_character">取消 %1$s 的静音</string>
+  <string name="misc1_unnamed_scene">未命名场景</string>
+  <string name="misc1_unsupported_file_body">仅支持 .task、.litertlm 或 .gguf 文件。</string>
+  <string name="misc1_unsupported_file_title">不支持的文件类型</string>
+  <string name="misc1_unsupported_web_body">该模型似乎仅限网页使用，应用不支持它。</string>
+  <string name="misc1_unsupported_web_title">不支持的模型类型</string>
+  <string name="misc1_use_vision_too">也在「视觉」中使用</string>
+  <string name="misc1_vision_engine">图像引擎（视觉）</string>
+  <string name="misc1_vision_engine_help">它是「读取」照片的编码器。如果视觉功能失败或附加图像时模型崩溃，请试试 CPU。重新打开聊天或「视觉」后生效。</string>
+  <string name="misc1_weight_percent"> (%1$d %%)</string>
+  <string name="app_apps_bench_desc">测量你的模型速度</string>
+  <string name="app_apps_bench_name">性能测试</string>
+  <string name="app_apps_chat_desc">直接与模型对话</string>
+  <string name="app_apps_chat_name">自由聊天</string>
+  <string name="app_apps_history_desc">你之前的对话</string>
+  <string name="app_apps_history_name">历史记录</string>
+  <string name="app_apps_imagegen_desc">在手机上创建图像</string>
+  <string name="app_apps_imagegen_name">图像生成器</string>
+  <string name="app_apps_models_desc">推荐目录、下载、导入和删除</string>
+  <string name="app_apps_models_name">模型</string>
+  <string name="app_apps_personajes_desc">与拥有语音、视觉和记忆的角色一对一交谈</string>
+  <string name="app_apps_personajes_name">角色</string>
+  <string name="app_apps_promptlab_desc">一次性测试提示词</string>
+  <string name="app_apps_promptlab_name">提示词实验室</string>
+  <string name="app_apps_scenarios_desc">多角色场景：你控制其中一个</string>
+  <string name="app_apps_scenarios_name">角色扮演</string>
+  <string name="app_apps_search">搜索应用</string>
+  <string name="app_apps_store_desc">从 Chub 和其他来源下载角色卡（可选 NSFW）</string>
+  <string name="app_apps_store_name">角色商店</string>
+  <string name="app_apps_stt_desc">实时听写、音频文件和语音模型（Whisper 和 Kroko）</string>
+  <string name="app_apps_stt_name">语音转文字</string>
+  <string name="app_apps_subtitle">每个应用都能独立运行；角色扮演把它们全部结合在一起</string>
+  <string name="app_apps_title">应用</string>
+  <string name="app_apps_tts_desc">Pocket TTS 和 Kokoro 独立使用：输入并聆听</string>
+  <string name="app_apps_tts_name">文字转语音</string>
+  <string name="app_apps_vision_desc">描述图像并针对图像提问</string>
+  <string name="app_apps_vision_name">视觉</string>
+  <string name="app_apps_voice_studio_desc">语音工作室：录音、编辑、效果、A/B/C/D、多次录音和素材库（仅音频）</string>
+  <string name="app_apps_voice_studio_name">语音工作室</string>
+  <string name="app_asr_dialog_cancel">取消</string>
+  <string name="app_asr_dialog_close">关闭</string>
+  <string name="app_asr_dialog_download">下载</string>
+  <string name="app_asr_dialog_downloading_file">正在下载 %1$s…</string>
+  <string name="app_asr_dialog_failed">失败：%1$s。请重试以继续。</string>
+  <string name="app_asr_dialog_installed">已安装</string>
+  <string name="app_asr_dialog_intro">完全本地识别：音频不会离开手机，可离线使用。只需下载一次。</string>
+  <string name="app_asr_dialog_title">下载听写模型</string>
+  <string name="app_asr_settings_cancel">取消</string>
+  <string name="app_asr_settings_delete">删除</string>
+  <string name="app_asr_settings_delete_message">删除「%1$s」（%2$d MB）？之后可以重新下载。</string>
+  <string name="app_asr_settings_delete_title">删除听写模型</string>
+  <string name="app_asr_settings_download_model">下载 Kroko/Parakeet 模型</string>
+  <string name="app_asr_settings_incomplete">不完整，缺少：%1$s</string>
+  <string name="app_asr_settings_intro_missing_lib">应用缺少 sherpa-onnx 库：请将 .aar 复制到 Android/src/app/libs/ 并重新编译。</string>
+  <string name="app_asr_settings_intro_ok">说话时文字会显示在聊天中。你停止说话后才会发送该轮内容。可离线使用。</string>
+  <string name="app_asr_settings_kind_offline">按轮次（Parakeet）</string>
+  <string name="app_asr_settings_kind_streaming_no_vad">实时 · 无语音检测</string>
+  <string name="app_asr_settings_kind_streaming_vad">实时 · 有语音检测</string>
+  <string name="app_asr_settings_models_title">Kroko 和 Parakeet 模型（sherpa-onnx）</string>
+  <string name="app_asr_settings_no_models">未安装任何听写模型。</string>
+  <string name="app_asr_settings_no_models_whisper">没有 Kroko/Parakeet 模型；将使用 Whisper。</string>
+  <string name="app_asr_settings_use_local_toggle">在聊天中使用本地听写</string>
+  <string name="app_asr_settings_whisper_ready_note">Whisper 已安装：即使没有 Kroko/Parakeet，本地听写也能正常工作。</string>
+  <string name="app_bench_accel_auto">自动</string>
+  <string name="app_bench_accelerator_heading">加速器（LiteRT）</string>
+  <string name="app_bench_applied_note">已应用到你的聊天：%1$s（上下文不会更改）。</string>
+  <string name="app_bench_apply_best">将最佳配置应用到我的聊天</string>
+  <string name="app_bench_auto_apply_hint">点击模型上的「将最佳配置应用到我的聊天」来使用它。</string>
+  <string name="app_bench_auto_best_line">%1$s 的最佳配置：%2$s\n</string>
+  <string name="app_bench_auto_desc">自动优化会测试线程数、读取线程数、nBatch、flash 注意力和分阶段 KV（每个模型最多 %1$d 次测试，约 15–20 分钟），并确定每个阶段的胜出配置。使用 1 次带预热的运行，最多 64 个词元。请保持手机连接电源。</string>
+  <string name="app_bench_auto_note">自动使用每个模型的默认值。</string>
+  <string name="app_bench_auto_optimize">自动优化</string>
+  <string name="app_bench_auto_progress">正在自动优化 %1$s · 第 %2$d/5 阶段（%3$s）· 第 %4$d 次测试</string>
+  <string name="app_bench_cancel">取消</string>
+  <string name="app_bench_choose_models">选择模型</string>
+  <string name="app_bench_choose_winner_hint">在 模型 → 编辑 → 引擎 中选择胜出者。</string>
+  <string name="app_bench_clear">清除</string>
+  <string name="app_bench_compare_engines">比较引擎</string>
+  <string name="app_bench_compare_note">每个 LiteRT 模型都会用其所有引擎（CPU、GPU…）进行测量，以查看哪个在此处表现更好。</string>
+  <string name="app_bench_config_row_detail">%1$s t/s 生成 · %2$s t/s 读取 · RAM %3$s GB</string>
+  <string name="app_bench_decode_label">解码词元（生成）</string>
+  <string name="app_bench_engine_note">GGUF 和 LiteRT 的数值由各引擎以自己的方式测量：请始终在同一引擎内比较。</string>
+  <string name="app_bench_engine_row_detail">%1$s · %2$s t/s 生成 · %3$s t/s 读取 · RAM %4$s GB</string>
+  <string name="app_bench_flash_auto">自动</string>
+  <string name="app_bench_flash_heading">Flash 注意力</string>
+  <string name="app_bench_flash_off">关闭</string>
+  <string name="app_bench_flash_on">开启</string>
+  <string name="app_bench_gguf_accel_note">GGUF 始终在 CPU 上运行：加速器仅影响标记的 LiteRT 模型。</string>
+  <string name="app_bench_gguf_compare_note">GGUF 始终在 CPU 上运行：比较仅影响标记的 LiteRT 模型。</string>
+  <string name="app_bench_gguf_settings_desc">它们独立于你的聊天设置：你可以在这里测试，而不会改动它们。</string>
+  <string name="app_bench_gguf_settings_title">GGUF 引擎设置（仅性能测试）</string>
+  <string name="app_bench_hide_prompt">隐藏提示词</string>
+  <string name="app_bench_how_to_measure">如何测量</string>
+  <string name="app_bench_keep_awake">请保持手机连接电源并让应用保持打开：测量期间屏幕不会熄灭。</string>
+  <string name="app_bench_kv_type">KV 类型</string>
+  <string name="app_bench_measured_engines">已测量的引擎（按评分）：</string>
+  <string name="app_bench_metric_generation">生成 t/s</string>
+  <string name="app_bench_metric_reading">读取 t/s</string>
+  <string name="app_bench_metrics_detail">%1$s%2$s · 首词元 %3$s 秒 · 提示词 %4$s%5$d 词元 · 生成 %6$d 词元 · RAM %7$s GB · 加载 %8$s 秒 · %9$d 次 · 总计 %10$s 秒</string>
+  <string name="app_bench_no_mmap">无 mmap</string>
+  <string name="app_bench_no_models">没有已下载或导入的模型。请在模型管理器中导入。</string>
+  <string name="app_bench_not_measured"> · 未测量</string>
+  <string name="app_bench_prefill_label">Prefill 词元（读取提示词）</string>
+  <string name="app_bench_progress_tag"> (%1$s)</string>
+  <string name="app_bench_progress_test">第 %1$d 次测试，共 %2$d 次：%3$s</string>
+  <string name="app_bench_recommend_best_desc">在你已测量的模型中，生成（50 %%）、读取（20 %%）和内存（30 %%）之间的最佳平衡。评分 %1$s/100 · %2$s t/s。</string>
+  <string name="app_bench_recommended_device">推荐用于你的设备</string>
+  <string name="app_bench_recommend_guess_desc">这是能在你的 RAM 中舒适容纳的最大模型（%1$d GB，上限 40 %%）。请在下方测量以确认。</string>
+  <string name="app_bench_repack">重新打包</string>
+  <string name="app_bench_results">结果</string>
+  <string name="app_bench_run_button">运行（%1$d）</string>
+  <string name="app_bench_runs_label">运行次数（取平均值）</string>
+  <string name="app_bench_same_config">所有选中的模型使用相同配置，这样数值才可比较。</string>
+  <string name="app_bench_show_prompt">查看提示词</string>
+  <string name="app_bench_subtitle">逐一测量你的模型速度</string>
+  <string name="app_bench_sweep_flash">Flash 注意力</string>
+  <string name="app_bench_sweep_heading">自动扫描：逐个测试每个值</string>
+  <string name="app_bench_sweep_kv">KV</string>
+  <string name="app_bench_sweep_none">无</string>
+  <string name="app_bench_sweep_reload_note">每个值都会重新加载模型：每个 GGUF 模型 %1$d 次测试。</string>
+  <string name="app_bench_sweep_threads">线程</string>
+  <string name="app_bench_sweep_threads_read">读取线程</string>
+  <string name="app_bench_sweep_values_label">值（例如 64, 128, 512）</string>
+  <string name="app_bench_sweep_values_support">Flash 注意力：0 自动，1 关闭，2 开启 · KV：0 f32，1 f16，2 bf16，3 q8_0，6 q4_0 · 线程：0 = 自动 · 上下文固定为 2048（属于聊天设置，不影响速度）</string>
+  <string name="app_bench_tested_configs">已测试的配置（按评分）：</string>
+  <string name="app_bench_threads_batch_label">读取线程（0=相同）</string>
+  <string name="app_bench_threads_label">线程（0=自动）</string>
+  <string name="app_bench_title">模型性能测试</string>
+  <string name="app_bench_unmeasured_guess">未测量的推测</string>
+  <string name="app_bench_warmup_label">先进行一次预热运行（不计入）</string>
+  <string name="app_bench_working">处理中…</string>
+  <string name="app_store_add">添加</string>
+  <string name="app_store_adult_confirm">我已满 18 岁，启用</string>
+  <string name="app_store_adult_message">将显示作者标记为 NSFW（+18）的角色卡。它们属于第三方内容，未经 Nexo 审核。仅在你已成年时启用。</string>
+  <string name="app_store_adult_title">成人内容</string>
+  <string name="app_store_already_added_cd">已添加</string>
+  <string name="app_store_cancel">取消</string>
+  <string name="app_store_go">前往</string>
+  <string name="app_store_import_link_cd">通过链接导入</string>
+  <string name="app_store_import_link_help">Chub（用户/项目）、Chub 设定集（会添加到某个角色）、Pygmalion、RisuRealm、AI Character Cards（AICC/作者/角色卡）、Perchance（实验性）、JannyAI（可能因其防机器人保护而失败）或指向 .png/.json 的直链。</string>
+  <string name="app_store_import_link_title">通过链接或 ID 导入</string>
+  <string name="app_store_jump_no_total">输入页码。加载该页后即可得知总页数。</string>
+  <string name="app_store_jump_title">跳到某一页</string>
+  <string name="app_store_jump_total">共有 %1$d 页。请输入你想跳到的页码。</string>
+  <string name="app_store_link_or_id">链接或 ID</string>
+  <string name="app_store_lore_dialog_text">%1$d 条条目。选择要添加到的角色（它已有的条目会保留）。</string>
+  <string name="app_store_lore_dialog_title">设定集：%1$s</string>
+  <string name="app_store_no_characters">你还没有角色。</string>
+  <string name="app_store_no_results">没有结果。</string>
+  <string name="app_store_nsfw">+18</string>
+  <string name="app_store_page">页</string>
+  <string name="app_store_preview_already_imported">已导入</string>
+  <string name="app_store_preview_by_author">作者 @%1$s</string>
+  <string name="app_store_preview_creator_notes">创作者备注</string>
+  <string name="app_store_preview_description">描述</string>
+  <string name="app_store_preview_first_greeting">初始问候</string>
+  <string name="app_store_preview_greetings_count">问候语（%1$d）</string>
+  <string name="app_store_preview_import">导入</string>
+  <string name="app_store_preview_no_scenario">未设定场景。</string>
+  <string name="app_store_preview_personality">性格</string>
+  <string name="app_store_preview_scenario">当前场景</string>
+  <string name="app_store_random_character_cd">找不到想要的？来一个随机角色</string>
+  <string name="app_store_random_page_cd">随机页</string>
+  <string name="app_store_search_placeholder">在 Chub 中搜索角色</string>
+  <string name="app_store_subtitle">来自 Chub 和其他来源的角色卡</string>
+  <string name="app_store_surprise_me">给我惊喜</string>
+  <string name="app_store_title">角色商店</string>
+  <string name="app_store_view_card_cd">查看角色卡</string>
+  <string name="app_stt_audio_chat_tip">聊天会打开音频选择器：你可以从麦克风录音或选择文件。</string>
+  <string name="app_stt_audio_compatible_models">兼容的模型（%1$d）</string>
+  <string name="app_stt_audio_download">下载</string>
+  <string name="app_stt_audio_download_tip">下载完成后，请返回此标签页：模型将显示为「打开」。</string>
+  <string name="app_stt_audio_find_models">查找支持音频的模型</string>
+  <string name="app_stt_audio_installed_suffix"> · 已安装</string>
+  <string name="app_stt_audio_intro">「理解音频」使用支持音频的 LiteRT-LM 模型（例如 Gemma 4）回答关于音频的问题。它不会逐字转写：而是理解所说的内容。</string>
+  <string name="app_stt_audio_no_model_desc">安装一个兼容模型以针对录音或文件提问。它们占用数 GB，可从 模型 → 目录 下载。</string>
+  <string name="app_stt_audio_no_model_title">你还没有安装任何支持音频的模型</string>
+  <string name="app_stt_audio_open">打开</string>
+  <string name="app_stt_clear">清空</string>
+  <string name="app_stt_copy">复制</string>
+  <string name="app_stt_file_download_model">下载 %1$s 模型</string>
+  <string name="app_stt_file_install_to_pick">安装一个模型以选择音频</string>
+  <string name="app_stt_file_intro">从手机中选择一个 .wav、.mp3、.m4a 或其他音频文件，它会在设备本地用 %1$s 转写。 </string>
+  <string name="app_stt_file_long_parakeet">长文件会在每 15-20 秒的停顿处切分，这是 Parakeet 最擅长的处理方式。</string>
+  <string name="app_stt_file_long_windows">长文件会被切成 30 秒的片段。</string>
+  <string name="app_stt_file_missing_model">未安装任何 %1$s 模型。请在「模型」中下载（也可以在这里下载）。</string>
+  <string name="app_stt_file_missing_parakeet_exception">未安装任何 Parakeet。</string>
+  <string name="app_stt_file_missing_whisper_exception">未安装任何 Whisper。</string>
+  <string name="app_stt_file_model_parakeet">模型：%1$s · 自动检测语言</string>
+  <string name="app_stt_file_model_whisper">模型：%1$s · 语言：%2$s</string>
+  <string name="app_stt_file_no_parakeet">未安装 Parakeet 模型。</string>
+  <string name="app_stt_file_no_whisper">未安装 Whisper 模型。</string>
+  <string name="app_stt_file_pick_audio">选择音频</string>
+  <string name="app_stt_file_preparing_audio">正在准备音频…</string>
+  <string name="app_stt_file_transcribe_error">无法转写音频。</string>
+  <string name="app_stt_file_transcribing">正在转写…</string>
+  <string name="app_stt_file_transcription_label">转写文本（可以修改）</string>
+  <string name="app_stt_live_engine_info">引擎：%1$s。文本会留在手机上；你可以随时复制到剪贴板或清空。</string>
+  <string name="app_stt_live_listening">正在聆听…请说话，然后安静下来即可转写。</string>
+  <string name="app_stt_live_mic_permission">没有麦克风权限无法听写。</string>
+  <string name="app_stt_live_missing_parakeet">未安装任何 Parakeet 模型。请在「模型」标签页中下载。</string>
+  <string name="app_stt_live_missing_streaming">缺少实时模型或 sherpa-onnx 库。请查看「模型」标签页。</string>
+  <string name="app_stt_live_missing_whisper">未安装任何 Whisper 模型。请在「模型」标签页中下载。</string>
+  <string name="app_stt_live_no_engine">没有可用的听写模型。请在「模型」标签页中下载。</string>
+  <string name="app_stt_live_preparing">正在准备语音引擎…</string>
+  <string name="app_stt_live_start_listening">开始聆听</string>
+  <string name="app_stt_live_stop_listening">停止聆听</string>
+  <string name="app_stt_live_text_label">听写文本（可以修改）</string>
+  <string name="app_stt_live_text_placeholder">你说的话会显示在这里。</string>
+  <string name="app_stt_settings_active">当前使用</string>
+  <string name="app_stt_settings_active_variant"> · 当前使用：%1$s</string>
+  <string name="app_stt_settings_auto_language_note">自动会自行检测；固定语言在短句中更快也更可靠。</string>
+  <string name="app_stt_settings_choose_language_cd">选择语言</string>
+  <string name="app_stt_settings_download">下载</string>
+  <string name="app_stt_settings_downloading">正在下载</string>
+  <string name="app_stt_settings_engine_desc">实时模式会在你说话时识别，并在你停止说话后发送该轮内容。Whisper 和 Parakeet 会录下该轮并在结束时转写：稍慢一些，但在有噪音时通常更准确。</string>
+  <string name="app_stt_settings_engine_title">听写引擎</string>
+  <string name="app_stt_settings_english_only">「%1$s」只能转写英语，所以这里没有可选语言。如果你说其他语言，请选择多语言模型。</string>
+  <string name="app_stt_settings_english_tab_note">这些模型只能理解英语：在英语方面更准确也更快，但不适用于西班牙语。Turbo 和 Large v3 没有英语版本。</string>
+  <string name="app_stt_settings_english_variant">英语 %1$s</string>
+  <string name="app_stt_settings_english_variants_note">仅英语。q8_0 是质量/大小的最佳平衡；q5_0/q5_1 最轻量；f16 是参考标准。</string>
+  <string name="app_stt_settings_family_english">%1$s · 英语</string>
+  <string name="app_stt_settings_hide_languages_cd">隐藏语言</string>
+  <string name="app_stt_settings_intro">「实时」、聊天听写和「文件」都使用你在这里选择的引擎。「理解音频」不使用这些模型：它需要支持音频的 LiteRT-LM 模型。</string>
+  <string name="app_stt_settings_language_chip">语言：%1$s</string>
+  <string name="app_stt_settings_missing_languages">缺少的语言（芬兰语、匈牙利语、越南语…）：在搜索框中输入以查看是否有。</string>
+  <string name="app_stt_settings_multilingual_variants_note">q8_0 是质量/大小的最佳平衡；q5_1/q5_0 最轻量；f16 是参考标准。</string>
+  <string name="app_stt_settings_no_english_models">没有仅英语的模型。Turbo 和 Large v3 仅为多语言模型。</string>
+  <string name="app_stt_settings_no_language_match">没有与「%1$s」匹配的语言。</string>
+  <string name="app_stt_settings_no_multilingual_models">没有可用的多语言模型。</string>
+  <string name="app_stt_settings_no_whisper_note">未安装 Whisper 时，Whisper 引擎无法工作。此标签页中的所有模型都是多语言的（可检测或接受你选择的语言）。</string>
+  <string name="app_stt_settings_parakeet_desc">25 种语言（包括西班牙语）；停止说话后转写该轮，无中间结果。</string>
+  <string name="app_stt_settings_recommended">推荐用于你的手机（%1$d GB）</string>
+  <string name="app_stt_settings_search_language">搜索语言</string>
+  <string name="app_stt_settings_search_language_placeholder">芬兰语、葡萄牙语、pt…</string>
+  <string name="app_stt_settings_status_downloading"> · 正在下载…</string>
+  <string name="app_stt_settings_status_failed"> · 下载失败</string>
+  <string name="app_stt_settings_status_installed"> · 已安装</string>
+  <string name="app_stt_settings_streaming_desc">输入框中显示中间结果并即时响应。Kroko 模型。</string>
+  <string name="app_stt_settings_tab_english">英语</string>
+  <string name="app_stt_settings_tab_multilingual">多语言</string>
+  <string name="app_stt_settings_use">使用</string>
+  <string name="app_stt_settings_versions_info">%1$d–%2$d MB · %3$d 个版本</string>
+  <string name="app_stt_settings_view_versions_cd">查看版本</string>
+  <string name="app_stt_settings_whisper_desc">更准确；无中间结果，停止说话后转写。需单独模型。</string>
+  <string name="app_stt_settings_whisper_language_title">Whisper 语言</string>
+  <string name="app_stt_settings_whisper_models_title">Whisper 模型</string>
+  <string name="app_stt_subtitle">完全本地的听写和转写 · 离线</string>
+  <string name="app_stt_tab_audio">理解音频</string>
+  <string name="app_stt_tab_file">文件</string>
+  <string name="app_stt_tab_live">实时</string>
+  <string name="app_stt_tab_models">模型</string>
+  <string name="app_stt_title">语音转文字</string>
+  <string name="app_tts_auto_voice">自动</string>
+  <string name="app_tts_custom_style">自定义风格</string>
+  <string name="app_tts_export_audio">导出音频</string>
+  <string name="app_tts_input_label">输入你想听的内容</string>
+  <string name="app_tts_kokoro_mix">Kokoro 混合</string>
+  <string name="app_tts_model_button">模型：%1$s</string>
+  <string name="app_tts_no_model">无模型</string>
+  <string name="app_tts_no_models_menu">无模型。请打开「模型和声音」。</string>
+  <string name="app_tts_no_voice">无声音</string>
+  <string name="app_tts_read">朗读</string>
+  <string name="app_tts_status_exported">音频已导出。在下一次朗读前，你可以再次导出。</string>
+  <string name="app_tts_status_export_hint">导出音频会保存最近一次完整朗读。重新朗读或停止生成时会丢弃。</string>
+  <string name="app_tts_status_generating">正在生成并播放…点击「停止」可取消。</string>
+  <string name="app_tts_status_ready">音频已就绪：你可以再次聆听或导出。</string>
+  <string name="app_tts_stop">停止</string>
+  <string name="app_tts_subtitle">PocketTTS、Kokoro 和 Supertonic · 无需语言模型</string>
+  <string name="app_tts_tab_models">模型和声音</string>
+  <string name="app_tts_tab_reading">朗读</string>
+  <string name="app_tts_title">文字转语音</string>
+  <string name="app_tts_voice_button">声音：%1$s</string>
+  <string name="app_tts_voice_number">声音 %1$d</string>
+  <string name="app_tts_voice_with_lang">声音 %1$d · %2$s</string>
+  <string name="app_vision_add_projector">添加投影器（.gguf）</string>
+  <string name="app_vision_answer_heading">模型回答</string>
+  <string name="app_vision_budget_added_label">会添加到系统提示词：</string>
+  <string name="app_vision_camera_permission_error">没有相机权限无法拍照。</string>
+  <string name="app_vision_change_image">更换</string>
+  <string name="app_vision_choose_image">选择图像</string>
+  <string name="app_vision_copied">已复制</string>
+  <string name="app_vision_copy">复制</string>
+  <string name="app_vision_dialog_image_instruction_label">仅发送图像时的指令</string>
+  <string name="app_vision_dialog_max_tokens_label">每次描述的最大词元数（-1 = 无限制）</string>
+  <string name="app_vision_dialog_reset">重置</string>
+  <string name="app_vision_dialog_save">保存</string>
+  <string name="app_vision_dialog_scope_note">仅应用于「视觉」应用。聊天和角色扮演不会改变。</string>
+  <string name="app_vision_dialog_system_prompt_label">系统提示词</string>
+  <string name="app_vision_dialog_title">视觉设置</string>
+  <string name="app_vision_dialog_tokens_note">默认为 256。调低可加快响应；调高可允许更长的描述。</string>
+  <string name="app_vision_edit">编辑</string>
+  <string name="app_vision_error_prefix">错误：%1$s</string>
+  <string name="app_vision_hide">隐藏</string>
+  <string name="app_vision_image_instruction_label">图像指令</string>
+  <string name="app_vision_image_open_error">无法打开该图像。</string>
+  <string name="app_vision_import_error">无法导入：必须是 .gguf（mmproj）</string>
+  <string name="app_vision_importing">正在导入…</string>
+  <string name="app_vision_litert_integrated">此模型（LiteRT）已集成视觉功能：不需要投影器。</string>
+  <string name="app_vision_loading_model">⏳ 正在加载模型…</string>
+  <string name="app_vision_max_tokens_label">最大词元数</string>
+  <string name="app_vision_model_label">模型</string>
+  <string name="app_vision_model_load_error">无法加载模型（请检查下方的文件）。</string>
+  <string name="app_vision_model_ready">模型已就绪。</string>
+  <string name="app_vision_no_image">还没有图像</string>
+  <string name="app_vision_no_model_hint">没有支持视觉的模型。请在「下载」中下载（勾选「也在视觉中使用」）或在下方导入。如果你来自旧安装，请重新导入：Android 会按包隔离文件。</string>
+  <string name="app_vision_no_models_files">没有支持视觉的模型。请在「下载」中下载（带视觉）或在此导入文件及其 mmproj。</string>
+  <string name="app_vision_no_vision">无视觉</string>
+  <string name="app_vision_photo_open_error">无法打开拍摄的照片。</string>
+  <string name="app_vision_placeholder">处理图像后，描述会显示在这里。</string>
+  <string name="app_vision_preparing_model">正在准备模型…</string>
+  <string name="app_vision_process_image">处理图像</string>
+  <string name="app_vision_processing">⏳ 正在处理图像…首次响应可能需要几分钟。</string>
+  <string name="app_vision_projector_label">视觉投影器（mmproj）</string>
+  <string name="app_vision_projector_selected">已选择投影器「%1$s」：模型将重新加载。</string>
+  <string name="app_vision_projector_speed_tip">速度提示：F16 或 Q8_0 投影器通常比 BF16 更快，Gemma 4 E2B 比 E4B 更轻。切换文件后模型会自动重新加载。</string>
+  <string name="app_vision_reset">重置</string>
+  <string name="app_vision_section_files_subtitle">文本模型和视觉投影器（mmproj）。</string>
+  <string name="app_vision_section_files_title">模型文件</string>
+  <string name="app_vision_section_image_subtitle">选择照片、用相机拍摄一张，然后点击「处理图像」。</string>
+  <string name="app_vision_section_image_title">测试图像</string>
+  <string name="app_vision_section_prompt_subtitle">向模型询问什么。</string>
+  <string name="app_vision_section_prompt_title">提示词模板</string>
+  <string name="app_vision_section_tokens_subtitle">每次描述的最大词元数（-1 = 无限制）。</string>
+  <string name="app_vision_section_tokens_title">回答长度</string>
+  <string name="app_vision_stop">停止</string>
+  <string name="app_vision_subtitle">用本地模型描述图像 · 全部在一个界面中</string>
+  <string name="app_vision_system_prompt_label">系统提示词</string>
+  <string name="app_vision_take_photo">拍照</string>
+  <string name="app_vision_timing_note">精确时间（提示词、词元/秒、停止原因）保留在诊断模式中：设置 &gt; 导出日志。</string>
+  <string name="app_vision_title">视觉</string>
+  <string name="app_vision_tokens_note">调低会缩短它书写所需的时间；不会改变它「看」图像所需的时间。该值会添加到系统提示词中，让模型完整结束描述而不被截断。</string>
+  <string name="nexo_language_section">Nexo 语言</string>
+  <string name="nexo_language_system_detected">跟随系统（检测到：%1$s）</string>
+  <string name="nexo_language_system_fallback">跟随系统（检测到：%1$s；将使用 %2$s）</string>
+  <string name="nexo_language_spanish">Español</string>
+  <string name="nexo_language_english">English</string>
+  <string name="nexo_language_french">Français</string>
+  <string name="nexo_language_german">Deutsch</string>
+  <string name="nexo_language_italian">Italiano</string>
+  <string name="nexo_language_portuguese">Português</string>
+  <string name="nexo_language_chinese">中文</string>
+  <string name="nexo_language_hindi">हिन्दी</string>
+  <string name="nexo_language_russian">Русский</string>
+  <string name="nexo_language_japanese">日本語</string>
+  <string name="nexo_language_korean">한국어</string>
+  <string name="vs_field_language">声音语言</string>
+  <string name="vs_language_none">无语言</string>
+  <string name="home_model_count_one">1 个模型</string>
+  <string name="home_model_count_other">%1$d 个模型</string>
+  <string name="home_experimental">实验性功能</string>
+  <string name="misc2_mem_no_notes_absorb">没有可吸收的笔记。</string>
+  <string name="misc2_mem_choose_model">请在推理设置中选择模型，才能吸收记忆。</string>
+  <string name="misc2_mem_model_not_loaded">模型尚未完成加载。</string>
+  <string name="misc2_mem_batch_stalled">第 %1$d/%2$d 批生成已停滞（%3$d 秒内没有新 token）。</string>
+  <string name="misc2_mem_batch_timeout">第 %1$d/%2$d 批超过了 %3$d 秒的限制。</string>
+  <string name="misc2_unknown_error">未知错误</string>
+  <string name="misc2_graph_filter_all">全部</string>
+  <string name="misc2_graph_filter_temporal">时间</string>
+  <string name="misc2_memory_default_topic">回忆</string>
+  <string name="misc2_memory_edit">编辑</string>
+  <string name="misc2_memory_delete">删除</string>
+  <string name="misc2_memory_importance">重要度 %1$d/10</string>
+  <string name="misc2_memory_consolidate_nothing">没有足够的笔记或旧记忆可供整合（需要 3 条至少 7 天前的记忆）。</string>
+  <string name="misc2_memory_consolidating">正在整合…</string>
+  <string name="misc2_memory_consolidating_batch">正在整合第 %1$d/%2$d 批…</string>
+  <string name="misc2_memory_consolidate_no_summary">模型没有生成有用的摘要。没有删除任何内容。</string>
+  <string name="misc2_memory_consolidate_done">已提炼 %1$d 条记忆，整合 %2$d 条；已停止注入 %3$d 条原始记忆，并删除 %4$d 条笔记。</string>
+  <string name="misc2_memory_title">长期记忆</string>
+  <string name="misc2_memory_subtitle">查看并编辑每个角色记住的内容</string>
+  <string name="misc2_memory_no_characters">还没有角色。</string>
+  <string name="misc2_memory_of_character">%1$s 的记忆</string>
+  <string name="misc2_memory_view_graph">查看图谱</string>
+  <string name="misc2_memory_search">搜索记忆…</string>
+  <string name="misc2_memory_empty">还没有记忆。</string>
+  <string name="misc2_memory_settings_title">按角色设置</string>
+  <string name="misc2_memory_use_toggle">对此角色使用记忆</string>
+  <string name="misc2_memory_auto_toggle">自动收集记忆</string>
+  <string name="misc2_memory_raw_title">未处理的记忆（%1$d）</string>
+  <string name="misc2_memory_raw_description">聊天时即时保存的轻量笔记。每条笔记本身就已成为结构化记忆，并向图谱添加节点；「整合」会提炼这些笔记、重新总结旧记忆，并删除所有笔记，包括 2 条桥梁笔记。</string>
+  <string name="misc2_memory_consolidating_note">正在整合…（如果需要加载模型可能会比较慢；请勿离开此屏幕）</string>
+  <string name="misc2_memory_consolidate_button">整合（吸收 + 清理）</string>
+  <string name="misc2_memory_consolidate_description">「整合」取代「吸收」：提炼笔记、重新总结旧记忆、清理它们在图谱中的节点，并删除所有桥梁笔记。</string>
+  <string name="misc2_memory_edit_note">编辑笔记</string>
+  <string name="misc2_memory_delete_note">删除笔记</string>
+  <string name="misc2_memory_total">记忆总数：%1$d</string>
+  <string name="misc2_memory_delete_all">全部删除</string>
+  <string name="misc2_memory_edit_title">编辑记忆</string>
+  <string name="misc2_memory_save">保存</string>
+  <string name="misc2_memory_cancel">取消</string>
+  <string name="misc2_memory_delete_all_confirm">要删除 %1$s 的所有记忆吗？</string>
+  <string name="misc2_memory_close">关闭</string>
+  <string name="misc2_memory_graph_title">%1$s 的图谱</string>
+  <string name="misc2_memory_graph_loading">正在加载图谱…</string>
+  <string name="misc2_memory_graph_counts">%1$d 个节点 · %2$d 条关系</string>
+  <string name="misc2_downloads_section_recommended">推荐</string>
+  <string name="misc2_downloads_section_assistants">助手</string>
+  <string name="misc2_downloads_section_roleplay">角色扮演</string>
+  <string name="misc2_downloads_section_links">你的链接</string>
+  <string name="misc2_downloads_device_info">设备：%1$s · %2$s RAM。每个模型最好控制在 %3$s 以下。</string>
+  <string name="misc2_downloads_fit_legend">绿色：完全合适 · 琥珀色：勉强合适 · 红色：太大。</string>
+  <string name="misc2_downloads_search_hf">  从 Hugging Face 搜索并链接</string>
+  <string name="misc2_downloads_quant_help">根据你的 RAM 选择量化版本：计算中包含视觉投影器。暂停后继续会保留已下载的部分。</string>
+  <string name="misc2_downloads_first_model">如果是你的第一个模型，可以从这里开始。</string>
+  <string name="misc2_downloads_projector_size"> + %1$s 投影器</string>
+  <string name="misc2_downloads_vision">视觉</string>
+  <string name="misc2_downloads_no_variant_fits">没有任何量化版本能在此设备上宽松运行。</string>
+  <string name="misc2_downloads_recommended">推荐：%1$s (%2$s)</string>
+  <string name="misc2_downloads_variant_installed_cd">该量化版本已下载</string>
+  <string name="misc2_downloads_partial_bytes">剩余 %1$s 未完成</string>
+  <string name="misc2_downloads_remove_link">移除链接</string>
+  <string name="misc2_downloads_state_idle">未下载</string>
+  <string name="misc2_downloads_state_downloading">正在下载</string>
+  <string name="misc2_downloads_state_paused">已暂停</string>
+  <string name="misc2_downloads_state_failed">失败</string>
+  <string name="misc2_downloads_state_completed">已完成</string>
+  <string name="misc2_downloads_error">错误：%1$s</string>
+  <string name="misc2_downloads_download">下载</string>
+  <string name="misc2_downloads_pause">暂停</string>
+  <string name="misc2_downloads_cancel">取消</string>
+  <string name="misc2_downloads_resume">继续</string>
+  <string name="misc2_downloads_discard_partial">丢弃未完成部分（%1$s）</string>
+  <string name="misc2_downloads_retry">重试</string>
+  <string name="misc2_downloads_open_installed">在“我的模型”中打开</string>
+  <string name="misc2_downloads_installed">已安装</string>
+  <string name="misc2_imagegen_saved_snackbar">已保存到 Imágenes/LocalDiffusion</string>
+  <string name="misc2_imagegen_import_model">  导入 GGUF 模型</string>
+  <string name="misc2_imagegen_save_gallery">  保存到相册</string>
+  <string name="misc2_imagegen_prompt_label">提示词</string>
+  <string name="misc2_imagegen_prompt_placeholder">一只坐在沙发上的逼真猫咪…</string>
+  <string name="misc2_imagegen_negative_prompt_label">反向提示词</string>
+  <string name="misc2_imagegen_steps">步数</string>
+  <string name="misc2_imagegen_cfg_scale">CFG 缩放</string>
+  <string name="misc2_imagegen_generate">  生成</string>
+  <string name="misc2_imagegen_generated_image_cd">生成的图像</string>
+  <string name="misc2_imagegen_empty_hint">输入提示词并点击“生成”</string>
+  <string name="misc2_imagegen_step_progress">第 %1$d / %2$d 步</string>
+  <string name="misc2_imagegen_starting">正在启动…</string>
+  <string name="misc2_imagegen_loading_model">正在加载模型…</string>
+  <string name="misc2_imagegen_download_model_hint">下载模型以开始使用</string>
+  <string name="misc2_imagegen_size">尺寸</string>
+  <string name="misc2_imagegen_importing">正在导入模型… %1$d%%</string>
+  <string name="misc2_imagegen_task_label">图像生成</string>
+  <string name="misc2_imagegen_task_description">使用设备端的 Stable Diffusion 根据文本提示词生成图像</string>
+  <string name="misc2_imagegen_task_short_description">本地图像生成</string>
+  <string name="misc2_imagegen_model_q4_description">Stable Diffusion 1.5 的 Q4_0 量化版本（约 2.1 GB）。在设备端生成时兼顾质量与体积的良好平衡。</string>
+  <string name="misc2_imagegen_model_q8_description">Stable Diffusion 1.5 的 Q8_0 量化版本（约 4.0 GB）。适合内存充足的设备，质量更高。</string>
+  <string name="misc2_imagegen_load_error">无法从 %1$s 加载 Stable Diffusion 模型</string>
+  <string name="misc2_imagegen_file_info_error">无法读取文件信息</string>
+  <string name="misc2_imagegen_import_error">导入时出错：%1$s</string>
+  <string name="misc2_imagegen_model_not_loaded_error">模型未加载</string>
+  <string name="misc2_imagegen_prompt_required">请先输入提示词</string>
+  <string name="misc2_imagegen_generate_error">生成时出错</string>
+  <string name="misc2_whisper_not_ready">请下载并初始化 Whisper 模型以开始使用</string>
+  <string name="misc2_whisper_transcribing">正在转写…</string>
+  <string name="misc2_whisper_stop_cd">停止</string>
+  <string name="misc2_whisper_recording">正在录音…点击停止</string>
+  <string name="misc2_whisper_record_cd">录音</string>
+  <string name="misc2_whisper_request_permission">点击授予麦克风权限</string>
+  <string name="misc2_whisper_tap_to_record">点击开始录音</string>
+  <string name="misc2_whisper_transcript_title">转写文本</string>
+  <string name="misc2_whisper_copy_cd">复制</string>
+  <string name="misc2_whisper_clear_cd">清除</string>
+  <string name="misc2_whisper_task_label">语音输入</string>
+  <string name="misc2_whisper_task_description">使用 Whisper 进行设备端语音转写。完全离线：音频绝不会离开你的手机。</string>
+  <string name="misc2_whisper_task_short_description">本地语音转写</string>
+  <string name="misc2_whisper_load_error">无法从 %1$s 加载 Whisper 模型</string>
+  <string name="misc2_whisper_max_duration">已达到 %1$d 秒的上限。</string>
+  <string name="misc2_whisper_no_audio">未录制音频</string>
+  <string name="misc2_whisper_model_not_loaded">模型未加载</string>
+  <string name="misc2_whisper_transcribe_error">无法转写音频</string>
+  <string name="misc2_benchmark_value">数值：%1$s</string>
+  <string name="misc2_benchmark_avg">平均值</string>
+  <string name="misc2_benchmark_median">中位数</string>
+  <string name="misc2_benchmark_min">最小</string>
+  <string name="misc2_benchmark_max">最大</string>
+  <string name="misc2_benchmark_model">模型</string>
+  <string name="misc2_benchmark_accelerator">加速器</string>
+  <string name="misc2_benchmark_prefill_tokens">预填充 token 数</string>
+  <string name="misc2_benchmark_decode_tokens">解码 token 数</string>
+  <string name="misc2_benchmark_runs">运行次数</string>
+  <string name="misc2_benchmark_app_version">应用版本</string>
+  <string name="misc2_benchmark_prefill_speed">预填充速度</string>
+  <string name="misc2_benchmark_decode_speed">解码速度</string>
+  <string name="misc2_benchmark_ttft">首 token 延迟</string>
+  <string name="misc2_benchmark_first_init">首次初始化时间</string>
+  <string name="misc2_benchmark_stable_init">稳定初始化时间</string>
+  <string name="misc2_benchmark_unit_tokens_per_sec">token/秒</string>
+  <string name="misc2_benchmark_clip_label">%1$s 的基准测试结果</string>
+  <string name="misc2_benchmark_csv_start_ms">开始时间（毫秒）</string>
+  <string name="misc2_benchmark_csv_end_ms">结束时间（毫秒）</string>
+  <string name="misc2_benchmark_csv_model_name">模型名称</string>
+  <string name="misc2_benchmark_csv_accelerator">加速器</string>
+  <string name="misc2_benchmark_csv_prefill_tokens">预填充 token 数</string>
+  <string name="misc2_benchmark_csv_decode_tokens">解码 token 数</string>
+  <string name="misc2_benchmark_csv_runs">运行次数</string>
+  <string name="misc2_benchmark_csv_app_version">应用版本</string>
+  <string name="misc2_benchmark_csv_prefill_speed">预填充速度（token/秒）</string>
+  <string name="misc2_benchmark_csv_decode_speed">解码速度（token/秒）</string>
+  <string name="misc2_benchmark_csv_ttft">首 token 延迟（秒）</string>
+  <string name="misc2_benchmark_csv_first_init_ms">首次初始化时间（毫秒）</string>
+  <string name="misc2_benchmark_csv_stable_init_ms">稳定初始化时间（毫秒）</string>
+  <string name="sys_auth_failed">身份验证失败</string>
+  <string name="sys_auth_chats">请验证身份以访问你的聊天记录</string>
+  <string name="sys_auth_encrypt">请验证身份以启用数据库加密</string>
+  <string name="sys_auth_decrypt">请验证身份以解密你的聊天记录</string>
+  <string name="sys_encrypt_prepare_failed">无法准备加密：%1$s</string>
+  <string name="sys_decrypt_prepare_failed">无法准备解密：%1$s</string>
+  <string name="sys_cancel">取消</string>
+  <string name="sys_incomplete_link">链接不完整</string>
+  <string name="sys_offline_active">离线模式已启用</string>
+  <string name="sys_download_failed">下载失败</string>
+  <string name="sys_download_channel">模型下载</string>
+  <string name="sys_downloading_model">正在下载模型</string>
+  <string name="sys_store_all_added">你已拥有此页面的所有角色，请再试一次</string>
+  <string name="sys_store_search_failed">搜索失败：%1$s</string>
+  <string name="sys_no_connection">无网络连接</string>
+  <string name="sys_backup_nothing">所选项中没有可恢复的内容。</string>
+  <string name="sys_backup_restored">已恢复：%1$s。你原本已有但不在备份中的内容会保留。</string>
+  <plurals name="sys_backup_new_char">
+    <item quantity="one">%d 个新角色</item>
+    <item quantity="other">%d 个新角色</item>
+  </plurals>
+  <plurals name="sys_backup_edited_char">
+    <item quantity="one">%d 个已编辑的角色副本</item>
+    <item quantity="other">%d 个已编辑的角色副本</item>
+  </plurals>
+  <plurals name="sys_backup_unchanged_char">
+    <item quantity="one">%d 个未更改的角色</item>
+    <item quantity="other">%d 个未更改的角色</item>
+  </plurals>
+  <plurals name="sys_backup_memories">
+    <item quantity="one">%d 条记忆</item>
+    <item quantity="other">%d 条记忆</item>
+  </plurals>
+  <plurals name="sys_backup_personas">
+    <item quantity="one">%d 个人设</item>
+    <item quantity="other">%d 个人设</item>
+  </plurals>
+  <plurals name="sys_backup_presets">
+    <item quantity="one">%d 个预设</item>
+    <item quantity="other">%d 个预设</item>
+  </plurals>
+  <plurals name="sys_backup_scenes">
+    <item quantity="one">%d 个场景</item>
+    <item quantity="other">%d 个场景</item>
+  </plurals>
+  <string name="data_config_dialog_title">配置</string>
+  <string name="data_config_max_tokens">最大 token 数</string>
+  <string name="data_config_topk">TopK</string>
+  <string name="data_config_topp">TopP</string>
+  <string name="data_config_temperature">温度</string>
+  <string name="data_config_default_max_tokens">默认最大 token 数</string>
+  <string name="data_config_default_topk">默认 TopK</string>
+  <string name="data_config_default_topp">默认 TopP</string>
+  <string name="data_config_default_temperature">默认温度</string>
+  <string name="data_config_support_image">支持图像</string>
+  <string name="data_config_support_audio">支持音频</string>
+  <string name="data_config_support_tiny_garden">支持 Tiny Garden</string>
+  <string name="data_config_support_mobile_actions">支持 Mobile Actions</string>
+  <string name="data_config_support_thinking">支持推理</string>
+  <string name="data_config_enable_thinking">启用推理</string>
+  <string name="data_config_max_result_count">最大结果数</string>
+  <string name="data_config_use_gpu">使用 GPU</string>
+  <string name="data_config_accelerator">加速器</string>
+  <string name="data_config_vision_accelerator">视觉加速器</string>
+  <string name="data_config_compatible_accelerators">兼容的加速器</string>
+  <string name="data_config_warm_up_iterations">预热迭代次数</string>
+  <string name="data_config_benchmark_iterations">基准测试迭代次数</string>
+  <string name="data_config_iterations">迭代次数</string>
+  <string name="data_config_theme">主题</string>
+  <string name="data_config_name">名称</string>
+  <string name="data_config_model_type">模型类型</string>
+  <string name="data_config_model">模型</string>
+  <string name="data_config_reset_conversation_turn_count">重置对话前的轮数</string>
+  <string name="data_config_prefill_tokens">预填充 token 数</string>
+  <string name="data_config_decode_tokens">解码 token 数</string>
+  <string name="data_config_number_of_runs">运行次数</string>
+  <string name="data_scene_language_auto">自动</string>
+  <string name="data_scene_language_es">西班牙语</string>
+  <string name="data_scene_language_en">英语</string>
+  <string name="data_scene_language_pt">葡萄牙语</string>
+  <string name="data_scene_language_fr">法语</string>
+  <string name="data_budget_part_description">描述</string>
+  <string name="data_budget_part_personality">性格</string>
+  <string name="data_budget_part_scenario">情景</string>
+  <string name="data_budget_part_example_dialogue">对话示例</string>
+  <string name="data_budget_part_system_prompt">自定义提示词</string>
+  <string name="data_budget_part_author_instructions">作者说明</string>
+  <string name="data_budget_part_greeting_chosen">所选问候语</string>
+  <string name="data_budget_part_alternate_greetings">备选问候语</string>
+  <string name="data_budget_part_lorebook">Lorebook</string>
+  <string name="data_budget_part_creator_notes">创作者笔记</string>
+  <string name="data_budget_warning_no_model">选择模型以测量此角色的上下文。</string>
+  <string name="data_budget_warning_overflow">固定提示词已经放不下了：约 %3$d%% 的 %2$s 个 token（约 %1$s）。聊天开始时将先削减问候语；请精简较重的字段或增大上下文。</string>
+  <string name="data_budget_warning_high_usage">固定提示词占用约 %1$d%% 的上下文（%2$s / %3$s 个 token）。对话仅剩约 %4$s 个 token。</string>
+  <string name="data_budget_warning_heaviest">「%1$s」占得最多：%2$s 个字符（约 %3$s 个 token，占上下文的 %4$d%%）。</string>
+  <string name="data_budget_warning_huge_greeting">将使用的问候语约 %1$s 个 token（占上下文的 %2$d%%）。</string>
+  <string name="data_budget_warning_many_alternates">角色卡保存了 %1$s 条备选问候语（共 %2$s 个字符）。打开聊天时只会加入你选择的那条，但最好只保留少量且简短的内容。</string>
+  <string name="data_budget_warning_example_blocks">对话示例包含 %1$s 个区块（&lt;START&gt;）；最长的一块为 %2$s 个字符。</string>
+  <string name="data_budget_warning_lore_too_big">Lorebook 包含 %1$s 个条目（共 %2$s 个 token）：比整个上下文还多。每轮最多加入 %3$s 个。</string>
+  <string name="data_budget_warning_lore_big">Lorebook 包含 %1$s 个条目（%2$s 个 token）；每轮最多加入 %3$s 个，最长的一条为 %4$s 个字符。</string>
+  <string name="stt2_language_auto">自动</string>
+  <string name="stt2_engine_streaming">实时（Kroko）</string>
+  <string name="stt2_engine_whisper">Whisper 分轮转写</string>
+  <string name="stt2_engine_parakeet">Parakeet TDT 0.6B v3（25 种语言）</string>
+  <string name="stt2_quality_fast">快速</string>
+  <string name="stt2_quality_quality">质量</string>
+  <string name="stt2_quality_max">最高</string>
+  <string name="stt2_asr_kroko_label">Kroko 西班牙语（流式）</string>
+  <string name="stt2_asr_kroko_note">约 149 MB · 说话时实时识别，停止说话时结束该轮。CPU。</string>
+  <string name="stt2_asr_kroko_license">许可：Kroko 社区模型（CC-BY-SA）。分发应用前请查看说明。</string>
+  <string name="stt2_asr_parakeet_label">Parakeet TDT 0.6B v3（25 种语言）</string>
+  <string name="stt2_asr_parakeet_note">约 670 MB · 停止说话时转写该轮；在 25 种语言中支持西班牙语。CPU。</string>
+  <string name="stt2_asr_parakeet_license">许可 CC-BY-4.0：NVIDIA parakeet-tdt-0.6b-v3 权重，由 sherpa-onnx 项目导出为 ONNX。分发应用时必须署名。</string>
+  <string name="stt2_whisper_tiny_en_name">Whisper Tiny（英语）</string>
+  <string name="stt2_whisper_tiny_en_info">最快，仅英语（约 74 MB）。</string>
+  <string name="stt2_whisper_tiny_en_q8_0_name">Whisper Tiny（英语 · q8_0）</string>
+  <string name="stt2_whisper_tiny_en_q8_0_info">英语 Tiny 几乎无损（约 42 MB）：极快。</string>
+  <string name="stt2_whisper_tiny_en_q5_1_name">Whisper Tiny（英语 · q5_1）</string>
+  <string name="stt2_whisper_tiny_en_q5_1_info">压缩版英语 Tiny（约 31 MB）：目录中最轻的。</string>
+  <string name="stt2_whisper_tiny_name">Whisper Tiny</string>
+  <string name="stt2_whisper_tiny_info">快速且支持多语言（约 74 MB）。</string>
+  <string name="stt2_whisper_tiny_q8_0_name">Whisper Tiny（q8_0）</string>
+  <string name="stt2_whisper_tiny_q8_0_info">Tiny 几乎无损（约 42 MB）：非常快速且准确。</string>
+  <string name="stt2_whisper_tiny_q5_1_name">Whisper Tiny（q5_1）</string>
+  <string name="stt2_whisper_tiny_q5_1_info">压缩版 Tiny（约 31 MB）：加载几乎瞬间完成，精确度稍低。</string>
+  <string name="stt2_whisper_base_en_name">Whisper Base（英语）</string>
+  <string name="stt2_whisper_base_en_info">更高精度，仅英语（约 141 MB）。</string>
+  <string name="stt2_whisper_base_en_q8_0_name">Whisper Base（英语 · q8_0）</string>
+  <string name="stt2_whisper_base_en_q8_0_info">英语 Base 几乎无损（约 78 MB）。</string>
+  <string name="stt2_whisper_base_en_q5_1_name">Whisper Base（英语 · q5_1）</string>
+  <string name="stt2_whisper_base_en_q5_1_info">压缩版英语 Base（约 57 MB）。</string>
+  <string name="stt2_whisper_base_name">Whisper Base</string>
+  <string name="stt2_whisper_base_info">更高精度，支持多语言（约 141 MB）。</string>
+  <string name="stt2_whisper_base_q8_0_name">Whisper Base（q8_0）</string>
+  <string name="stt2_whisper_base_q8_0_info">Base 几乎无损（约 78 MB）：均衡之选。</string>
+  <string name="stt2_whisper_base_q5_1_name">Whisper Base（q5_1）</string>
+  <string name="stt2_whisper_base_q5_1_info">压缩版 Base（约 57 MB）：加载快速且占用空间小。</string>
+  <string name="stt2_whisper_small_en_name">Whisper Small（英语）</string>
+  <string name="stt2_whisper_small_en_info">高精度，仅英语（约 465 MB）。</string>
+  <string name="stt2_whisper_small_en_q8_0_name">Whisper Small（英语 · q8_0）</string>
+  <string name="stt2_whisper_small_en_q8_0_info">英语 Small 几乎无损（约 252 MB）：英语精度很高。</string>
+  <string name="stt2_whisper_small_en_q5_1_name">Whisper Small（英语 · q5_1）</string>
+  <string name="stt2_whisper_small_en_q5_1_info">压缩版英语 Small（约 181 MB）。</string>
+  <string name="stt2_whisper_small_name">Whisper Small</string>
+  <string name="stt2_whisper_small_info">高精度，支持多语言（约 465 MB）。</string>
+  <string name="stt2_whisper_small_q8_0_name">Whisper Small（q8_0）</string>
+  <string name="stt2_whisper_small_q8_0_info">Small 几乎无损（约 252 MB）：质量高且比 f16 更轻。</string>
+  <string name="stt2_whisper_small_q5_1_name">Whisper Small（q5_1）</string>
+  <string name="stt2_whisper_small_q5_1_info">压缩版 Small（约 181 MB）：精确度稍低，任何手机都能装下。</string>
+  <string name="stt2_whisper_medium_name">Whisper Medium</string>
+  <string name="stt2_whisper_medium_info">精度非常好，支持多语言（约 1.43 GB）。在 CPU 上较慢。</string>
+  <string name="stt2_whisper_medium_en_name">Whisper Medium（英语）</string>
+  <string name="stt2_whisper_medium_en_info">精度非常好，仅英语（约 1.43 GB）。在 CPU 上较慢。</string>
+  <string name="stt2_whisper_medium_en_q8_0_name">Whisper Medium（英语 · q8_0）</string>
+  <string name="stt2_whisper_medium_en_q8_0_info">英语 Medium 几乎无损（约 785 MB）。</string>
+  <string name="stt2_whisper_medium_en_q5_0_name">Whisper Medium（英语 · q5_0）</string>
+  <string name="stt2_whisper_medium_en_q5_0_info">压缩版英语 Medium（约 514 MB）。</string>
+  <string name="stt2_whisper_medium_q8_0_name">Whisper Medium（q8_0）</string>
+  <string name="stt2_whisper_medium_q8_0_info">Medium 几乎无损（约 785 MB）：适合内存充足的手机，质量高。</string>
+  <string name="stt2_whisper_medium_q5_0_name">Whisper Medium（q5_0）</string>
+  <string name="stt2_whisper_medium_q5_0_info">压缩版 Medium（约 514 MB）：在 6-8 GB 手机上均衡之选。</string>
+  <string name="stt2_whisper_large_v3_turbo_name">Whisper Large v3 Turbo</string>
+  <string name="stt2_whisper_large_v3_turbo_info">large 系列中精度/速度比最佳（约 1.51 GB）。</string>
+  <string name="stt2_whisper_large_v3_turbo_q8_0_name">Whisper Large v3 Turbo（q8_0）</string>
+  <string name="stt2_whisper_large_v3_turbo_q8_0_info">Turbo 几乎无损（约 833 MB）：大型模型中实际可用的最佳质量。</string>
+  <string name="stt2_whisper_large_v3_turbo_q5_0_name">Whisper Large v3 Turbo（q5_0）</string>
+  <string name="stt2_whisper_large_v3_turbo_q5_0_info">压缩版 Turbo（约 547 MB）：更轻，精确度稍低。</string>
+  <string name="stt2_whisper_large_v3_name">Whisper Large v3</string>
+  <string name="stt2_whisper_large_v3_info">最高多语言精度（约 2.88 GB）。仅有 f16：没有压缩版本；需要的话请用 Turbo。</string>
+  <string name="ttsx_lang_es">西班牙语</string>
+  <string name="ttsx_lang_en">英语</string>
+  <string name="ttsx_lang_en_us">英语（美国）</string>
+  <string name="ttsx_lang_en_gb">英语（英国）</string>
+  <string name="ttsx_lang_fr">法语</string>
+  <string name="ttsx_lang_pt">葡萄牙语</string>
+  <string name="ttsx_lang_pt_br">葡萄牙语（巴西）</string>
+  <string name="ttsx_lang_de">德语</string>
+  <string name="ttsx_lang_it">意大利语</string>
+  <string name="ttsx_lang_nl">荷兰语</string>
+  <string name="ttsx_lang_ja">日语</string>
+  <string name="ttsx_lang_zh">中文</string>
+  <string name="ttsx_lang_ko">韩语</string>
+  <string name="ttsx_lang_hi">印地语</string>
+  <string name="ttsx_lang_ru">俄语</string>
+  <string name="ttsx_voice_subtitle">%1$s · %2$s</string>
+  <string name="ttsx_gender_female">女</string>
+  <string name="ttsx_gender_male">男</string>
+  <string name="ttsx_voice_label_locale">%1$s · %2$s · %3$s</string>
+  <string name="ttsx_mediapipe_lateral">%1$s · 侧向</string>
+  <string name="ttsx_variant_with_rest">%1$s (%2$s)</string>
+  <string name="ttsx_pocket_variant_root">主版本（仓库根目录）</string>
+  <string name="ttsx_engine_other">其他引擎</string>
+  <string name="ttsx_engine_compatible">兼容</string>
+  <string name="ttsx_toast_model_unavailable">所选语音模型已不可用。</string>
+  <string name="ttsx_toast_no_model">缺少语音模型：请在「语音设置」中下载或导入。</string>
+  <string name="ttsx_toast_voice_engine_mismatch">该语音来自 %1$s，而当前模型是 %2$s。请选择一个 %3$s 模型来使用它。</string>
+  <string name="ttsx_toast_supertonic_incomplete">Supertonic 模型不完整。</string>
+  <string name="ttsx_toast_kokoro_incomplete">Kokoro 模型不完整。</string>
+  <string name="ttsx_toast_mediapipe_incomplete">Pocket MediaPipe 模型不完整（缺少 .litertlm）。</string>
+  <string name="ttsx_toast_pocket_no_sample">请在「语音设置」或角色中选择一个语音样本（.wav）。</string>
+  <string name="ttsx_toast_pocket_incomplete">Pocket TTS 模型不完整。</string>
+  <string name="ttsx_toast_no_text">此范围内没有可朗读的文本（是否仅限对话且没有引号？）。</string>
+  <string name="ttsx_toast_voice_error">语音：%1$s</string>
+  <string name="ttsx_visualizer_orb_label">光球</string>
+  <string name="ttsx_visualizer_orb_desc">随声音呼吸的核心与光晕。</string>
+  <string name="ttsx_visualizer_bars_label">柱条</string>
+  <string name="ttsx_visualizer_bars_desc">随声音升高的中央均衡器。</string>
+  <string name="ttsx_visualizer_wave_label">波形</string>
+  <string name="ttsx_visualizer_wave_desc">中央自然起伏的波峰与波纹。</string>
+  <string name="ttsx_visualizer_ring_label">光环</string>
+  <string name="ttsx_visualizer_ring_desc">环绕光球的柱条与波峰。</string>
+  <string name="ttsx_visualizer_orb_touch">点击光球或滑动以查看对话</string>
+  <string name="ttsx_visualizer_bars_touch">点击柱条或滑动以查看对话</string>
+  <string name="ttsx_visualizer_wave_touch">点击波形或滑动以查看对话</string>
+  <string name="ttsx_visualizer_ring_touch">触摸圆环或滑动查看对话</string>
+  <string name="ttsx_fx_preset_natural">自然</string>
+  <string name="ttsx_fx_preset_narration">旁白</string>
+  <string name="ttsx_fx_preset_close">贴近</string>
+  <string name="ttsx_fx_preset_whisper">耳语</string>
+  <string name="ttsx_fx_preset_phone">电话</string>
+  <string name="ttsx_fx_note_empty">样本为空：未应用效果。</string>
+  <string name="ttsx_fx_note_trimmed">修剪了边缘 %1$.1f 秒的静音。</string>
+  <string name="ttsx_fx_note_presence_added">为声音添加了临场感。</string>
+  <string name="ttsx_fx_note_highs_softened">柔化了高频（温暖音色）。</string>
+  <string name="ttsx_fx_note_gate">噪声门在 %1$.0f %% 的时间内处于激活状态。</string>
+  <string name="ttsx_fx_note_deesser">齿音消除器设为 %1$d %%，以抑制齿音。</string>
+  <string name="ttsx_script_describe_short">≈ %1$.1f 秒 · 太短（最少 5 秒）</string>
+  <string name="ttsx_script_describe_ideal">≈ %1$.1f 秒 · 理想范围（5-12 秒）</string>
+  <string name="ttsx_script_describe_long">≈ %1$.1f 秒 · 太长（引擎使用 12 秒）</string>
+  <string name="ttsx_quality_level_good">良好</string>
+  <string name="ttsx_quality_level_improve">可改进</string>
+  <string name="ttsx_quality_level_bad">差</string>
+  <string name="ttsx_quality_tip_too_short">只剩 %1$.1f 秒的人声。请录制 5 到 12 秒，以便克隆有足够的样本。</string>
+  <string name="ttsx_quality_tip_short">样本有点短（%1$.1f 秒）；8-12 秒会更稳定。</string>
+  <string name="ttsx_quality_tip_noisy">背景噪声很大（%1$.0f dB）。请在安静的房间里录制并尝试降噪。</string>
+  <string name="ttsx_quality_tip_some_noise">噪声明显（%1$.0f dB）。已有所降低，但更安静的录音效果会更好。</string>
+  <string name="ttsx_quality_tip_clipped">原始录音出现削波（%1$.1f %% 的采样）。请降低输入音量或远离麦克风。</string>
+  <string name="ttsx_quality_tip_too_long">你录制了 %1$.0f 秒，但引擎使用 12 秒：已选择人声最多的片段。</string>
+  <string name="ttsx_quality_tip_good">时长、音量和噪声都合适：此样本可用于克隆。</string>
+  <string name="ttsx_clean_note_clipped">录音出现削波（%1$.1f %% 的采样）：请离远一点或降低音量重新录制。</string>
+  <string name="ttsx_clean_note_too_short">样本太短。</string>
+  <string name="ttsx_clean_note_no_voice">样本中未检测到人声。</string>
+  <string name="ttsx_clean_note_snr">估计噪声：%1$.0f dB → %2$.0f dB。</string>
+  <string name="ttsx_clean_note_window">已选择人声最连续的片段（最多 %1$d 秒）：引擎只使用 %2$d 秒。</string>
+  <string name="ttsx_clean_note_short">只剩 %1$.1f 秒的人声；5-12 秒克隆效果更好。</string>
+  <string name="ttsx_clean_note_noisy">背景噪声较多（%1$.0f dB）；已降低，但在安静环境中录制更好。</string>
+  <string name="ttsx_clean_note_low_voice">结果中只有 %1$.0f %% 检测为人声；请检查背景噪声或噪声门。</string>
+  <string name="ttsx_denoiser_describe">在 %1$d %% 的音频块中检测到人声。</string>
+  <string name="ttsx_store_kokoro_bad_size">Kokoro 混合文件的大小不符合预期（%1$d 字节）。</string>
+  <string name="ttsx_store_mediapipe_no_model">在导入侧载声音前，请先激活一个 Pocket MediaPipe 模型。</string>
+  <string name="ttsx_store_mediapipe_copy_failed">无法复制侧载声音。</string>
+  <string name="ttsx_engine_kokoro_mix">Kokoro（现有声音混合）</string>
+  <string name="ttsx_voice_tag_hombre">男</string>
+  <string name="ttsx_voice_tag_mujer">女</string>
+  <string name="ttsx_voice_tag_narrador">旁白</string>
+  <string name="ttsx_voice_tag_personaje">角色</string>
+  <string name="ttsx_voice_tag_calmado">平静</string>
+  <string name="ttsx_voice_tag_energico">有活力</string>
+  <string name="ttsx_voice_tag_grave">低沉</string>
+  <string name="ttsx_voice_tag_suave">柔和</string>
+  <string name="ttsx_voice_tag_robotico">机械</string>
+  <string name="ttsx_voice_tag_calido">温暖</string>
+  <string name="ttsx_audit_empty">音频为空</string>
+  <string name="ttsx_audit_invalid">无效采样</string>
+  <string name="ttsx_audit_clipping">削波</string>
+  <string name="ttsx_audit_silence">长时间静音</string>
+  <string name="ttsx_audit_quiet">音量过低</string>
+  <string name="ttsx_audit_loud">音量过高</string>
+  <string name="rpmain_nexo_settings">Nexo 设置</string>
+  <string name="rpmain_nexo_settings_subtitle">界面外观、主题和语言</string>
+  <string name="vs_script_restore_default">恢复示例脚本</string>
+  <string name="tiny_garden_task_label">Tiny Garden</string>
+  <string name="tiny_garden_task_description">使用自然语言在这个完全离线的迷你游戏中种植、浇水和收获。\n\n注意：它使用针对低延迟优化的实验性 FunctionGemma 模型。由于其体积小巧（270M），它适合简单指令，但在更复杂的交互中回答可能会有变化。</string>
+  <string name="tiny_garden_task_short_description">用自然语言种植</string>
+  <string name="mobile_actions_task_label">Mobile Actions</string>
+  <string name="mobile_actions_task_description">通过 Function Gemma 在设备上执行操作</string>
+  <string name="mobile_actions_task_short_description">激活手机操作</string>
+  <string name="model_info_gemma4_e2b_litert">适用于 Android 的 Gemma 4 E2B 变体，使用 [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM/blob/main/docs/api/kotlin/getting_started.md)。支持多模态输入和最高 32 000 个 token 的上下文。**Gemma 4 现已推出！**</string>
+  <string name="model_info_gemma4_e4b_litert">适用于 Android 的 Gemma 4 E4B 变体，使用 [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM/blob/main/docs/api/kotlin/getting_started.md)。支持多模态输入和最高 32 000 个 token 的上下文。**Gemma 4 现已推出！**</string>
+  <string name="model_info_gemma3_1b_litert">[google/Gemma-3-1B-IT](https://huggingface.co/google/Gemma-3-1B-IT) 的 4 位量化变体，适用于 Android，使用 [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM/blob/main/kotlin/README.md)。</string>
+  <string name="model_info_qwen2_5_1_5b_litert">[Qwen/Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct) 变体，适用于 Android，使用 [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM/blob/main/kotlin/README.md)。</string>
+  <string name="model_info_deepseek_r1_1_5b_litert">[deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B) 变体，适用于 Android，使用 [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM/blob/main/kotlin/README.md)。</string>
+  <string name="model_info_tiny_garden_270m">为 Tiny Garden 微调的 Function Gemma 270M 模型。</string>
+  <string name="model_info_mobile_actions_270m">为 Mobile Actions 微调的 Function Gemma 270M 模型。</string>
+  <string name="fit_label_good">很适合</string>
+  <string name="fit_label_tight">刚好</string>
+  <string name="fit_label_too_big">太大</string>
+  <string name="fit_label_unknown">无数据</string>
+  <string name="common_of">/</string>
+  <string name="hf_model_fallback">模型</string>
+  <string name="hf_vision_mmproj">视觉（mmproj %1$s）</string>
+  <string name="hf_vision_mmproj_no_quant">视觉（mmproj）</string>
+  <string name="palette_label_auto">自动</string>
+  <string name="palette_label_nexo">Nexo（蓝色）</string>
+  <string name="palette_label_violet">紫色</string>
+  <string name="palette_label_green">绿色</string>
+  <string name="palette_label_rose">玫瑰色</string>
+  <string name="palette_label_amber">琥珀色</string>
+  <string name="palette_label_red">红色</string>
+  <string name="palette_label_cyan">青色</string>
+  <string name="palette_label_turquoise">绿松石色</string>
+  <string name="palette_label_custom">自定义颜色</string>
+  <string name="appearance_wallpaper_nebula">星云</string>
+  <string name="appearance_wallpaper_aurora">极光</string>
+  <string name="appearance_wallpaper_rain">雨</string>
+  <string name="appearance_wallpaper_forest">森林</string>
+  <string name="appearance_expression_neutral">平静</string>
+  <string name="appearance_expression_happy">开心</string>
+  <string name="appearance_expression_sad">悲伤</string>
+  <string name="appearance_expression_angry">生气</string>
+  <string name="appearance_expression_surprised">惊讶</string>
+  <string name="appearance_expression_jealous">吃醋</string>
+  <string name="chat_export_title">Nexo 聊天导出</string>
+  <string name="chat_export_exported">已导出：%1$s</string>
+  <string name="chat_export_total">对话总数：%1$d</string>
+  <string name="chat_export_conversation_n">--- 对话 %1$d：\"%2$s\" ---</string>
+  <string name="chat_export_conversation">对话：%1$s</string>
+  <string name="chat_export_model">模型：%1$s</string>
+  <string name="chat_export_date">日期：%1$s</string>
+  <string name="chat_export_user">你</string>
+  <string name="chat_export_assistant">助手</string>
+  <string name="chat_export_saved">已保存到 Downloads/%1$s</string>
+  <string name="chat_export_error">导出出错</string>
+  <string name="rp_msg_imported_one">已导入角色：%1$s</string>
+  <string name="rp_msg_imported_many">已导入 %1$d 个角色</string>
+  <string name="rp_msg_import_failed_card">无法导入角色卡</string>
+  <string name="rp_msg_import_failed">无法导入：%1$s</string>
+  <string name="rp_msg_unknown_error">未知错误</string>
+  <string name="rp_msg_restore_nothing">该 .zip 中没有可恢复的内容。</string>
+  <string name="rp_msg_restore_failed">无法恢复：%1$s</string>
+  <string name="rp_msg_save_failed">无法保存：%1$s</string>
+  <string name="rp_msg_save_persona_failed">无法保存人设：%1$s</string>
+  <string name="rp_msg_select_persona_failed">无法切换人设：%1$s</string>
+  <string name="rp_msg_delete_persona_failed">无法删除人设：%1$s</string>
+  <string name="rp_msg_duplicate_failed">无法复制：%1$s</string>
+  <string name="rp_msg_delete_failed">无法删除：%1$s</string>
+  <string name="rp_msg_load_failed">无法加载角色：%1$s</string>
+  <string name="rp_msg_open_chat_failed">无法打开聊天：%1$s</string>
+  <string name="rp_copy_name">%1$s 的副本</string>
+  <string name="sys_store_invalid_card">角色卡无效</string>
+  <string name="sys_store_download_failed">无法下载：%1$s</string>
+  <string name="sys_store_error">错误</string>
+  <string name="sys_store_added">已添加：%1$s</string>
+  <string name="sys_store_import_failed">无法导入：%1$s</string>
+  <string name="sys_store_added_from">已从 %1$s 添加：%2$s</string>
+  <string name="sys_store_lore_added">世界书「%1$s」（%2$d 条）已添加到 %3$s</string>
+  <string name="sys_store_lore_failed">无法添加世界书：%1$s</string>
+  <string name="ttsx_model_legacy">旧模型</string>
+  <string name="ttsx_voice_legacy_default">默认</string>
+  <string name="ttsx_pktv_too_small">文件太小，不可能是 PKTV 声音。</string>
+  <string name="ttsx_pktv_bad_magic">不是 PocketTTS 声音（PKTV .bin）：缺少「PKTV」文件头。</string>
+  <string name="ttsx_pktv_bad_frames">PKTV 文件头声明了无效的帧数（%1$d）。</string>
+  <string name="ttsx_pktv_bad_size">PKTV 大小无效：%1$d 帧应占 %2$d 字节，而文件有 %3$d 字节。</string>
+  <string name="ttsx_pocket_v2_folder">该文件夹使用 v2 格式的名称（flow_lm_*、mimi_*、tokenizer.model），无法直接导入。请使用「查找模型 / 粘贴 Hugging Face 链接」（会转换分词器并插入 BOS），或重命名为：%1$s。</string>
+  <string name="ttsx_pocket_no_parts">在该文件夹中未找到 Pocket TTS 文件。应包含：%1$s（.int8.onnx 变体也可以）。</string>
+  <string name="ttsx_voice_default_name">声音</string>
+  <string name="ttsx_voice_legacy_character">角色声音 %1$s</string>
+  <string name="asr_err_parakeet_transcribe">Parakeet 无法转写：%1$s</string>
+  <string name="card_err_empty">文件为空</string>
+  <string name="card_err_too_large">文件太大</string>
+  <string name="card_err_png_no_data">PNG 不包含角色数据</string>
+  <string name="card_err_invalid_json">文件不是有效的 JSON</string>
+  <string name="card_err_not_object">角色卡 JSON 必须是一个对象</string>
+  <string name="card_err_no_name">角色卡没有名称</string>
+  <string name="card_err_data_too_large">角色数据太大</string>
+  <string name="card_err_open_file">无法打开文件</string>
+  <string name="card_err_zip_no_cards">zip 中没有有效的角色卡</string>
+  <string name="store_err_unrecognized_link">无法识别该内容。支持 Chub 链接或 ID（用户/项目）、Chub 世界书、Pygmalion、RisuRealm、AI Character Cards（AICC/作者/角色卡）、JannyAI、Perchance，或直接的 .png/.json 链接。</string>
+  <string name="store_err_chub_no_lorebook">Chub 未找到该世界书</string>
+  <string name="store_err_chub_no_lorebook_id">Chub 未返回世界书</string>
+  <string name="store_err_lorebook_empty">世界书中没有含文本的条目</string>
+  <string name="store_err_is_lorebook">那是世界书，不是角色</string>
+  <string name="store_err_chub_no_card">Chub 未返回角色卡</string>
+  <string name="store_err_pygmalion_no_character">Pygmalion 未返回角色</string>
+  <string name="store_err_janny_blocked">JannyAI 不允许下载（反机器人保护）。请在浏览器中下载文件并从「角色」中导入。</string>
+  <string name="store_err_perchance_unreadable">无法读取该 Perchance 角色</string>
+  <string name="store_http_redirect_no_target">重定向没有目标</string>
+  <string name="store_http_server_code">服务器返回了 %1$d</string>
+  <string name="store_http_too_many_redirects">重定向次数过多</string>
+  <string name="hf_err_redirect_no_target">重定向没有目标</string>
+  <string name="hf_err_too_many_redirects">重定向次数过多</string>
+  <string name="hf_err_https_only">仅允许 https 链接</string>
+  <string name="hf_err_not_found">未找到（是私有仓库还是名称错误？）</string>
+  <string name="hf_err_hf_responded">Hugging Face 返回了 %1$d</string>
+  <string name="hf_err_no_space">空间不足（需要 %1$d MB 可用空间）</string>
+  <string name="hf_err_cancelled">下载已取消</string>
+  <string name="hf_err_incomplete">下载不完整（%1$d / %2$d 字节）。请重试以继续。</string>
+  <string name="hf_err_save_failed">无法保存文件</string>
+  <string name="sys_offline_blocked_network">网络已阻止：Nexo 处于离线模式</string>
+  <string name="asr_err_missing_file">缺少文件 %1$s</string>
+  <string name="asr_err_mic_permission">缺少麦克风权限。</string>
+  <string name="asr_err_mic_permission_local">缺少本地听写所需的麦克风权限。</string>
+  <string name="asr_err_mic_open">无法打开麦克风：%1$s</string>
+  <string name="asr_err_mic_unavailable">麦克风不可用。</string>
+  <string name="asr_err_mic_unavailable_local">本地听写时麦克风不可用。</string>
+  <string name="asr_err_mic_read">无法从麦克风读取（%1$d）。</string>
+  <string name="asr_err_mic_read_code">无法从麦克风读取（代码 %1$d）。</string>
+  <string name="asr_status_listening_offline">正在聆听……说话后停顿即可转写。</string>
+  <string name="asr_status_heard_little">听到的声音太小；继续聆听……</string>
+  <string name="asr_status_heard_nothing">没有听到声音；继续聆听……</string>
+  <string name="asr_status_loading_parakeet">正在加载 Parakeet（首次较慢）……</string>
+  <string name="asr_err_load_parakeet">无法加载 Parakeet：%1$s</string>
+  <string name="asr_err_load_parakeet_models">无法加载 Parakeet。请在「模型」中重新下载。</string>
+  <string name="asr_err_parakeet_not_loaded">Parakeet 尚未加载。</string>
+  <string name="asr_err_empty_turn">这一轮没有听清任何内容。</string>
+  <string name="asr_err_empty_audio">音频为空。</string>
+  <string name="asr_err_empty_audio_result">音频中没有听清任何内容。</string>
+  <string name="asr_err_transcribe_turn">无法转写这一轮。</string>
+  <string name="asr_err_open_audio">无法打开该音频。请尝试 .wav、.mp3 或 .m4a。</string>
+  <string name="asr_status_transcribing_parakeet">正在用 Parakeet 转写这一轮……</string>
+  <string name="asr_status_transcribing_whisper">正在用 Whisper 转写这一轮……</string>
+  <string name="asr_status_loading_local">正在加载本地语音……</string>
+  <string name="asr_err_load_dictation">无法加载听写模型：%1$s</string>
+  <string name="asr_err_dictation_local">本地听写：%1$s</string>
+  <string name="asr_err_load_whisper">无法加载 Whisper 模型。请在「模型」中重新下载。</string>
+  <string name="asr_status_loading_whisper">正在加载 Whisper……</string>
+  <string name="bench_status_generating">正在生成……</string>
+  <string name="bench_status_freeing_memory">正在释放内存……</string>
+  <string name="bench_status_loading">正在加载 %1$s……</string>
+  <string name="bench_status_warmup">预热（不计入）……</string>
+  <string name="bench_status_pass">第 %1$d / %2$d 轮：正在处理提示……</string>
+  <string name="bench_err_timeout">超时（10 分钟）</string>
+  <string name="bench_err_no_output">模型没有生成任何内容</string>
+  <string name="bench_err_not_loaded">模型未加载</string>
+  <string name="bench_err_no_rounds">没有测量的轮次</string>
+  <string name="misc1_prompt_rewrite_prefix">用 %1$s 的语气重写以下文本： </string>
+  <string name="misc1_prompt_summarize_prefix">按以下格式总结下面的内容：%1$s： </string>
+  <string name="misc1_prompt_code_prefix">用 %1$s 编写一段代码，实现 </string>
+  <string name="misc1_example_free_form_1">为关于「20 岁的友谊」的播客提出 3 个主题。</string>
+  <string name="misc1_example_free_form_2">列出基本标志设计项目所需的关键部分。</string>
+  <string name="misc1_example_free_form_3">列举购买智能手表前需要考虑的 3 个优点和 3 个缺点。</string>
+  <string name="misc1_example_free_form_4">写一句关于科技未来的简短乐观的话。</string>
+  <string name="misc1_example_free_form_5">为一款帮助识别植物的移动应用生成 3 个可能的名字。</string>
+  <string name="misc1_example_free_form_6">用 2 句话解释 AI 与机器学习的区别。</string>
+  <string name="misc1_example_free_form_7">创作一首关于阳光下打盹的猫的简单俳句。</string>
+  <string name="misc1_example_free_form_8">列举 3 种用常见厨房食材让方便面更好吃的方法。</string>
+  <string name="misc1_example_rewrite_1">大家好：提醒一下，明天 10 点开会。快来参加！</string>
+  <string name="misc1_example_rewrite_2">我们的新软件更新包含多项错误修复和性能改进。</string>
+  <string name="misc1_example_rewrite_3">由于天气不好，我们决定推迟活动。</string>
+  <string name="misc1_example_rewrite_4">随信附上您要求的文档，请查阅。</string>
+  <string name="misc1_example_rewrite_5">欢迎加入团队。请查看入职材料。</string>
+  <string name="misc1_example_summarize_1">新款 Pixel 手机配备了先进的摄像头系统，在低光环境下表现更好，并提供 AI 编辑工具。屏幕更亮、更省电。它搭载最新的 Tensor 芯片，提供更快的处理和更出色的安全功能。电池续航也更长，对大多数用户来说足以使用一整天。</string>
+  <string name="misc1_example_summarize_2">自 1 月 24 日这个周五起，大熊猫 Bao Li 和 Qing Bao 可以在史密森尼国家动物园与保护生物学研究所（NZCBI）公开参观。这两只 3 岁的熊猫于去年 10 月抵达华盛顿，在首次亮相前经历了一段隔离期。根据 NZCBI 与 CWCA 的新协议，Qing Bao 和 Bao Li 将在美国停留十年，直到 2034 年 4 月，以换取每年 100 万美元的费用。这对熊猫还太年轻，无法繁殖，因为熊猫在 4 到 7 岁之间达到性成熟。「它们现在就像笨拙的青少年，」Lally 对 WUSA9 说。「还需要大约两年才能开始看到它们准备好交配的迹象」。</string>
+  <string name="misc1_example_code_1">创建一个显示 \"你好，世界！\" 的警告框</string>
+  <string name="misc1_example_code_2">声明一个名为 \'appName\' 的不可变变量，值为 \"AI 画廊\"</string>
+  <string name="misc1_example_code_3">使用 for 循环打印数字 1 到 5。</string>
+  <string name="misc1_example_code_4">编写一个返回整数平方的函数。</string>
+  <string name="ct_tryout_map_prompt">在交互式地图上显示 Googleplex。</string>
+  <string name="ct_tryout_password_prompt">生成一个包含符号的 20 位安全密码</string>
+  <string name="ct_tryout_hash_prompt">\"gemma\" 的 sha1 哈希是多少？</string>
+  <string name="ct_tryout_budget_prompt">今天记账 12 美元咖啡，并显示我的预算面板</string>
+  <string name="ct_tryout_translator_prompt">把 \'早上好，最近怎么样？\' 翻译成日语</string>
+  <string name="ct_tryout_email_prompt">发送一封内容为 \'早上好\' 的邮件到 abc@example.com。内容：\'今晚有什么计划？\'</string>
+  <string name="ct_tryout_mood_prompt">把昨天的情绪记为 2，因为下了不少雨；把今天的记为 9，因为打匹克球玩得很开心。然后显示我的情绪面板。</string>
+  <string name="ct_tryout_wikipedia_prompt">在维基百科上查询 2026 年奥斯卡奖。告诉我最佳影片是谁。</string>
+  <string name="ct_tryout_qr_prompt">为 https://deepmind.google/models/gemma/ 生成二维码</string>
+  <string name="mobile_actions_prompt_flash_on">打开手电筒</string>
+  <string name="mobile_actions_prompt_flash_off">关闭手电筒</string>
+  <string name="mobile_actions_prompt_create_contact">创建一个名为 John Smith 的联系人，邮箱为 js@example.com，电话为 123 456 7890。</string>
+  <string name="mobile_actions_prompt_send_email">发送邮件到 js@example.com，主题为 \"会议\"，正文为 \"你好 John，我们明天 15:00 见。\"</string>
+  <string name="mobile_actions_prompt_create_calendar_event">在明天 14:30 创建一个名为 \"团队会议\" 的日历事件</string>
+  <string name="mobile_actions_prompt_show_location_on_map">在地图上显示 Googleplex</string>
+  <string name="mobile_actions_prompt_open_wifi_settings">打开 WIFI 设置</string>
+  <string name="mobile_actions_prompt_set_alarm">设置 7:30 的闹钟</string>
+  <string name="mobile_actions_prompt_set_timer">设置 5 分钟定时器</string>
+  <string name="mobile_actions_prompt_dial_number">拨打 555-123-4567</string>
+  <string name="mobile_actions_prompt_send_sms">给 555-123-4567 发短信说我在路上了</string>
+  <string name="mobile_actions_prompt_open_url">在浏览器中打开 google.com</string>
+  <string name="mobile_actions_prompt_open_bluetooth_settings">打开蓝牙设置</string>
+  <string name="mobile_actions_prompt_open_sound_settings">打开声音设置</string>
+  <string name="skill_error_fetch_json">无法获取或解析 %1$s 的 JSON</string>
+  <string name="skill_error_load_list">无法加载技能列表：%1$s</string>
+  <string name="skill_error_fetch_md">无法下载 SKILL.md：%1$s</string>
+  <string name="skill_error_empty_md_url">%1$s 中的 SKILL.md 为空</string>
+  <string name="skill_error_parse_md_url">解析 %1$s 中的 SKILL.md 出错：%2$s</string>
+  <string name="skill_error_exists">已存在名为「%1$s」的技能。</string>
+  <string name="skill_error_no_dir">未选择任何目录。</string>
+  <string name="skill_error_md_not_found">所选目录中未找到 SKILL.md。</string>
+  <string name="skill_error_read_md">无法读取 SKILL.md：%1$s</string>
+  <string name="skill_error_parse_md">解析 SKILL.md 出错：%1$s</string>
+  <string name="skill_error_access_dir">无法访问所选目录。</string>
+  <string name="skill_error_unknown_conversion">转换 SKILL.md 时发生未知错误。</string>
+  <string name="skill_error_cannot_edit_builtin">无法编辑内置技能。</string>
+  <string name="skill_error_rename_dir">无法将技能目录从 %1$s 重命名为 %2$s。</string>
+  <string name="skill_error_save">无法保存技能：%1$s</string>
+  <string name="share_character_title">分享角色</string>
+  <string name="sys_download_channel_desc">模型下载通知</string>
+  <string name="sys_downloading_named">正在下载「%1$s」</string>
+  <string name="sys_downloading_progress">正在下载：%1$d %%</string>
+  <string name="sys_model_generic">模型</string>
+  <string name="ttsx_err_not_loaded">语音引擎未加载</string>
+  <string name="ttsx_err_engine_outdated">sherpa-onnx：缺少 %1$s（库版本过旧？）</string>
+  <string name="ttsx_err_kokoro_library">缺少支持 Kokoro 的 sherpa-onnx 库（app/libs/sherpa-onnx.aar）。</string>
+  <string name="ttsx_err_pocket_library">缺少支持 Pocket TTS 的 sherpa-onnx 库。请将 .aar 添加到 app/libs/sherpa-onnx.aar（参见语音屏幕上的说明）。</string>
+  <string name="ttsx_err_supertonic_library">缺少支持 Supertonic TTS 的 sherpa-onnx 库。请将 .aar 添加到 app/libs/sherpa-onnx.aar。</string>
+  <string name="ttsx_err_kokoro_load">无法加载 Kokoro：%1$s</string>
+  <string name="ttsx_err_mediapipe_library">此编译版本缺少 MediaPipe Tasks Audio 库。</string>
+  <string name="ttsx_err_mediapipe_model">未找到 Pocket MediaPipe 模型：%1$s</string>
+  <string name="ttsx_err_mediapipe_synth">Pocket MediaPipe 合成声音「%1$s」失败。</string>
+  <string name="ttsx_err_mediapipe_timeout">Pocket MediaPipe 合成耗时过长，已取消。</string>
+  <string name="ttsx_err_mediapipe_cancelled">合成已取消。</string>
+  <string name="ttsx_err_wav_invalid">声音样本不是有效的 WAV</string>
+  <string name="ttsx_err_mix_empty">混合 JSON 为空或过大。</string>
+  <string name="ttsx_err_json_invalid">文件不是有效的 JSON。</string>
+  <string name="ttsx_err_mix_not_object">混合 JSON 必须是一个对象。</string>
+  <string name="ttsx_err_mix_voices_block">缺少包含声音及权重的「voices」块。</string>
+  <string name="ttsx_err_mix_count">在「voices」中指定 1 到 %1$d 个 Kokoro 声音。</string>
+  <string name="ttsx_err_mix_unknown_voice">声音「%1$s」在此 Kokoro 模型中不存在。</string>
+  <string name="ttsx_err_mix_weight_number">「%1$s」的权重必须是数字。</string>
+  <string name="ttsx_err_mix_weight_positive">「%1$s」的权重必须大于 0。</string>
+  <string name="ttsx_err_mix_no_voices">混合中没有有效的声音。</string>
+  <string name="ttsx_err_mix_same_lang">只能混合同一语言的声音；「%1$s」属于其他语言。</string>
+  <string name="ttsx_err_mix_sum_positive">权重之和必须大于 0。</string>
+  <string name="ttsx_err_mix_missing_vector">缺少声音「%1$s」的向量。</string>
+  <string name="ttsx_err_mix_voice_size">声音「%1$s」的大小不是 %2$d 字节。</string>
+  <string name="ttsx_err_mix_no_base">未找到当前 Kokoro 模型的 voices.bin。</string>
+  <string name="ttsx_err_mix_base_format">voices.bin 不是预期的 Kokoro 声音格式。</string>
+  <string name="ttsx_err_mix_voice_missing_model">当前 Kokoro 模型只有 %1$d 个声音，不包含「%2$s」。</string>
+  <string name="backup_section_characters">角色</string>
+  <string name="backup_section_memories">记忆</string>
+  <string name="backup_section_personas">人设</string>
+  <string name="backup_section_presets">预设（引擎与采样）</string>
+  <string name="backup_section_scenes">场景</string>
+  <string name="rp_err_model_loading">模型仍在加载（%1$s）。请几秒后重新发送消息。</string>
+  <string name="rp_err_no_message">没有要发送的消息。</string>
+  <string name="rp_err_engine_busy_reset">引擎仍忙，暂时无法重置对话</string>
+  <string name="rp_err_engine_busy_generate">引擎仍在处理上一条回复；请几秒后重试。</string>
+  <string name="ttsx_err_onnx_no_graph">文件不是 ONNX 模型（缺少 graph）</string>
+  <string name="ttsx_err_onnx_no_output">编码器未声明输出</string>
+  <string name="ttsx_err_onnx_output_no_name">编码器输出没有名称</string>
+  <string name="ttsx_err_npy_bos_width">bos_before_voice.npy 的宽度不符合预期（%1$d）</string>
+  <string name="ttsx_err_npy_invalid">不是 .npy 文件</string>
+  <string name="ttsx_err_npy_version">不支持的 .npy 版本：%1$d</string>
+  <string name="ttsx_err_npy_header_truncated">.npy 文件头被截断</string>
+  <string name="ttsx_err_npy_no_shape">.npy 未声明 shape</string>
+  <string name="ttsx_err_npy_shape">BOS 的形状必须为 (1, 1, 宽度)：%1$s</string>
+  <string name="ttsx_err_npy_not_float">BOS 必须是 float32：%1$s</string>
+  <string name="ttsx_err_npy_incomplete">BOS 数据不完整</string>
+  <string name="ttsx_err_onnx_output_no_type">输出未声明类型</string>
+  <string name="ttsx_err_onnx_output_not_tensor">输出不是张量</string>
+  <string name="ttsx_err_onnx_output_no_shape">输出未声明形状</string>
+  <string name="ttsx_err_onnx_output_dims">编码器输出不是 3 维</string>
+  <string name="ttsx_err_proto_tag">无效的 protobuf 标签</string>
+  <string name="ttsx_err_proto_f64">f64 字段被截断</string>
+  <string name="ttsx_err_proto_len">length-delimited 字段被截断</string>
+  <string name="ttsx_err_proto_f32">f32 字段被截断</string>
+  <string name="ttsx_err_onnx_wire">ONNX 中不支持 wire type %1$d</string>
+  <string name="ttsx_err_proto_varint">varint 被截断</string>
+  <string name="ttsx_err_sp_eof">意外结束</string>
+  <string name="ttsx_err_sp_varint">varint 过长</string>
+  <string name="ttsx_err_sp_wire">字段类型 %1$d</string>
+  <string name="ttsx_err_sp_piece_truncated">片段被截断</string>
+  <string name="ttsx_err_sp_not_tokenizer">文件看起来不是 SentencePiece 的 tokenizer.model</string>
+  <string name="ttsx_err_sp_hf_not_unigram">tokenizer.json 不是带词表的 Unigram 模型</string>
+  <string name="ttsx_err_sp_empty">词表为空</string>
+  <string name="logs_share_title">发送日志</string>
+  <string name="logs_share_subject">Nexo 日志</string>
+  <string name="aicore_err_scope_init">初始化错误：CoroutineScope 为空</string>
+  <string name="aicore_status_available">模型可用</string>
+  <string name="aicore_status_downloading">正在下载（%1$d 字节）</string>
+  <string name="aicore_status_download_failed">下载失败：%1$s</string>
+  <string name="aicore_status_download_completed">下载完成</string>
+  <string name="aicore_status_unavailable">此设备不支持该功能。</string>
+  <string name="aicore_status_unknown">未知功能状态：%1$s</string>
+  <string name="aicore_err_unknown">未知错误</string>
+  <string name="aicore_err_download_unknown">未知下载错误</string>
+  <string name="aicore_err_unavailable">此设备上 AICore 模型不可用。</string>
+  <string name="aicore_err_not_initialized">AICore 模型实例尚未初始化。</string>
+  <string name="aicore_err_scope_inference">推断错误：CoroutineScope 为空</string>
+  <string name="aicore_err_inference">错误：%1$s</string>
+  <string name="rp_err_model_load_failed">无法加载 GGUF 模型</string>
+  <string name="rp_err_inference_failed">推断错误</string>
+</resources>

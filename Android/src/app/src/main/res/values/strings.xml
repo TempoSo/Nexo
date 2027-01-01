@@ -1889,6 +1889,15 @@ Cualquier uso de una Habilidad del agente está sujeto a los términos aplicable
   <string name="nexo_language_system_fallback">Seguir sistema (detectado: %1$s; se usará %2$s)</string>
   <string name="nexo_language_spanish">Español</string>
   <string name="nexo_language_english">English</string>
+  <string name="nexo_language_french">Français</string>
+  <string name="nexo_language_german">Deutsch</string>
+  <string name="nexo_language_italian">Italiano</string>
+  <string name="nexo_language_portuguese">Português</string>
+  <string name="nexo_language_chinese">中文</string>
+  <string name="nexo_language_hindi">हिन्दी</string>
+  <string name="nexo_language_russian">Русский</string>
+  <string name="nexo_language_japanese">日本語</string>
+  <string name="nexo_language_korean">한국어</string>
   <string name="vs_field_language">Idioma de la voz</string>
   <string name="vs_language_none">Sin idioma</string>
   <string name="home_model_count_one">1 modelo</string>

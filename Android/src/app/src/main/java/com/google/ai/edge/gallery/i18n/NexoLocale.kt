@@ -18,8 +18,9 @@ object NexoLocale {
   private const val PREFS = "nexo_language"
   private const val KEY_LANGUAGE = "language"
 
-  /** Códigos soportados por el catálogo de recursos (values y values-en). */
-  val SUPPORTED: List<String> = listOf("es", "en")
+  /** Códigos soportados por el catálogo de recursos (values, values-en y el resto de idiomas). */
+  val SUPPORTED: List<String> =
+    listOf("es", "en", "fr", "de", "it", "pt", "zh", "hi", "ru", "ja", "ko")
 
   private fun prefs(base: Context) = base.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 

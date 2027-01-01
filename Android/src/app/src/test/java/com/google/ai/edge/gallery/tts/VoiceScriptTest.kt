@@ -23,7 +23,21 @@ class VoiceScriptTest {
     assertEquals(VoiceScript.Fit.IDEAL, VoiceScript.fit(seconds))
     assertEquals(VoiceScript.DEFAULT, VoiceScript.defaultForLanguage("es"))
     assertEquals(VoiceScript.DEFAULT_EN, VoiceScript.defaultForLanguage("en"))
-    assertEquals(VoiceScript.DEFAULT, VoiceScript.defaultForLanguage("fr"))
+    assertEquals(VoiceScript.DEFAULT_FR, VoiceScript.defaultForLanguage("fr"))
+    assertEquals(VoiceScript.DEFAULT_DE, VoiceScript.defaultForLanguage("de"))
+    assertEquals(VoiceScript.DEFAULT_IT, VoiceScript.defaultForLanguage("it"))
+    assertEquals(VoiceScript.DEFAULT_PT, VoiceScript.defaultForLanguage("pt"))
+    assertEquals(VoiceScript.DEFAULT_ZH, VoiceScript.defaultForLanguage("zh"))
+    assertEquals(VoiceScript.DEFAULT_HI, VoiceScript.defaultForLanguage("hi"))
+    assertEquals(VoiceScript.DEFAULT_RU, VoiceScript.defaultForLanguage("ru"))
+    assertEquals(VoiceScript.DEFAULT_JA, VoiceScript.defaultForLanguage("ja"))
+    assertEquals(VoiceScript.DEFAULT_KO, VoiceScript.defaultForLanguage("ko"))
+    assertEquals(VoiceScript.DEFAULT, VoiceScript.defaultForLanguage("und"))
+    for (script in listOf(VoiceScript.DEFAULT_FR, VoiceScript.DEFAULT_DE, VoiceScript.DEFAULT_IT,
+      VoiceScript.DEFAULT_PT, VoiceScript.DEFAULT_HI, VoiceScript.DEFAULT_RU, VoiceScript.DEFAULT_KO)) {
+      assertEquals("Guion fuera de rango: $script", VoiceScript.Fit.IDEAL,
+        VoiceScript.fit(VoiceScript.estimateSeconds(script)))
+    }
   }
 
   @Test fun clasificaLosRangos() {

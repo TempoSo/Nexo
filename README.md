@@ -6,7 +6,7 @@
 
 [![Fork](https://img.shields.io/badge/Fork%20de-Box%20(jegly)-6272A4.svg)](https://github.com/jegly/Box)
 [![Android](https://img.shields.io/badge/Android-13%2B-50FA7B.svg?logo=android&logoColor=white)](https://developer.android.com)
-[![Idiomas](https://img.shields.io/badge/Idiomas-Espa%C3%B1ol%20%2F%20English-FFB86C.svg)]()
+[![Idiomas](https://img.shields.io/badge/Idiomas-11%20idiomas-FFB86C.svg)]()
 [![Red](https://img.shields.io/badge/Todo%20local-Sin%20nube-FF5555.svg)]()
 [![License](https://img.shields.io/badge/Licencia-Apache%202.0-8BE9FD.svg)](LICENSE)
 
@@ -68,7 +68,7 @@ Nace como fork de [Box](https://github.com/jegly/Box) (que a su vez parte de [Go
 - Inicio personalizable con tus apps favoritas fijadas.
 
 ### 🌍 Idioma, tema y accesibilidad
-- Interfaz en **español e inglés**, con opción de seguir automáticamente el idioma del sistema.
+- Interfaz en **11 idiomas** —español, inglés, francés, alemán, italiano, portugués, chino, hindi, ruso, japonés y coreano—, con opción de seguir automáticamente el idioma del sistema.
 - Tema claro, oscuro y varias paletas de color; **Material You** cuando el teléfono lo permite.
 - «Configuración de Nexo» reúne apariencia e idioma en un mismo lugar.
 

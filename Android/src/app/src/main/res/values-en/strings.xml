@@ -1889,6 +1889,15 @@ Any use of an Agent Skill is subject to the applicable terms for that Skill.</st
   <string name="nexo_language_system_fallback">Follow system (detected: %1$s; %2$s will be used)</string>
   <string name="nexo_language_spanish">Español</string>
   <string name="nexo_language_english">English</string>
+  <string name="nexo_language_french">Français</string>
+  <string name="nexo_language_german">Deutsch</string>
+  <string name="nexo_language_italian">Italiano</string>
+  <string name="nexo_language_portuguese">Português</string>
+  <string name="nexo_language_chinese">中文</string>
+  <string name="nexo_language_hindi">हिन्दी</string>
+  <string name="nexo_language_russian">Русский</string>
+  <string name="nexo_language_japanese">日本語</string>
+  <string name="nexo_language_korean">한국어</string>
   <string name="vs_field_language">Voice language</string>
   <string name="vs_language_none">No language</string>
   <string name="home_model_count_one">1 Model</string>
