@@ -1196,7 +1196,7 @@ Any use of an Agent Skill is subject to the applicable terms for that Skill.</st
   <string name="tts_scope_dialogue">Dialogue only</string>
   <string name="tts_scope_narration_dialogue">Narration and dialogue</string>
   <string name="tts_hold_to_listen_title">Hold to listen</string>
-  <string name="tts_hold_to_listen_desc">In call mode, tap the microphone to turn hands-free mode on or off, or hold it to talk and release when finished. Turn this off to use only the normal tap.</string>
+  <string name="tts_hold_to_listen_desc">In call mode, tap the microphone to turn hands-free mode on or off, or hold it to talk; when you release it, the microphone stays off. Turn this off to use only the normal tap.</string>
   <string name="tts_call_visualizer">Call visualizer</string>
   <string name="tts_visualizer_desc">%1$s Reacts to the microphone and TTS voice.</string>
   <string name="tts_speed_label">Speed (0.5 - 2.0)</string>

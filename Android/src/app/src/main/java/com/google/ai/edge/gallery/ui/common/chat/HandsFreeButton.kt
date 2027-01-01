@@ -104,7 +104,7 @@ fun HandsFreeButton(
   acceptTranscript: (String, Boolean) -> Boolean = { _, _ -> true },
   /**
    * Si es true, el botón admite dos gestos: un toque activa/desactiva el manos libres y mantener
-   * pulsado habla mientras se mantiene (push-to-talk), volviendo al estado anterior al soltar.
+   * pulsado habla mientras se mantiene (push-to-talk); al soltar, el micrófono queda desactivado.
    */
   holdToTalk: Boolean = false,
   /** Botón e icono configurables para el dock grande del modo llamada. */
@@ -125,8 +125,6 @@ fun HandsFreeButton(
   var motor by remember { mutableStateOf("") }
   /** true mientras dura un turno de mantener pulsado (grabando o esperando transcripción). */
   var modoPtt by remember { mutableStateOf(false) }
-  /** Estado del manos libres antes de un push-to-talk, para restaurarlo al terminar. */
-  var autoAntesPtt by remember { mutableStateOf(false) }
   /** Hay un push-to-talk soltado esperando la transcripción. */
   var pttResultadoPendiente by remember { mutableStateOf(false) }
   /** La voz de este turno se captó mientras el TTS hablaba: hay que filtrar eco por texto. */
@@ -162,21 +160,17 @@ fun HandsFreeButton(
     }
   }
 
-  /** Cierra el turno push-to-talk y restaura el manos libres si estaba activo antes de pulsar. */
+  /**
+   * Cierra el turno push-to-talk y deja siempre el micrófono desactivado, estuviera o no activo
+   * el manos libres antes de pulsar.
+   */
   fun terminarPtt() {
-    val restaurarAuto = autoAntesPtt
     modoPtt = false
     pttResultadoPendiente = false
     motor = ""
-    if (restaurarAuto) {
-      activo = true
-      esperando = true
-      onActiveRef.value(true)
-    } else {
-      activo = false
-      esperando = false
-      onActiveRef.value(false)
-    }
+    activo = false
+    esperando = false
+    onActiveRef.value(false)
   }
 
   fun entregar(texto: String) {
@@ -389,7 +383,6 @@ fun HandsFreeButton(
     motor = ""
     modoPtt = false
     pttResultadoPendiente = false
-    autoAntesPtt = false
     activo = false
     esperando = false
     riesgoEco = false
@@ -408,15 +401,14 @@ fun HandsFreeButton(
       } else parar()
     }
 
-  /** Inicia un turno temporal de pulsar para hablar recordando el estado del manos libres. */
+  /** Inicia un turno temporal de mantener pulsado para hablar; al terminar deja el micro apagado. */
   fun iniciarPtt() {
     if (!enabled) return
     if (!tienePermiso(context)) {
       permisoLauncher.launch(Manifest.permission.RECORD_AUDIO)
       return
     }
-    autoAntesPtt = activo
-    // Cancela la escucha automática actual sin cambiar el estado recordado.
+    // Cancela la escucha automática actual antes de empezar a grabar el turno push-to-talk.
     dictadoLocal.detener()
     dictadoWhisper.detener()
     dictadoParakeet.detener()

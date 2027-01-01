@@ -1196,7 +1196,7 @@ Cualquier uso de una Habilidad del agente está sujeto a los términos aplicable
   <string name="tts_scope_dialogue">Solo diálogo</string>
   <string name="tts_scope_narration_dialogue">Narración y diálogo</string>
   <string name="tts_hold_to_listen_title">Mantener pulsado para escuchar</string>
-  <string name="tts_hold_to_listen_desc">En el modo llamada, toca el micrófono para activar o desactivar el manos libres, o mantenlo pulsado para hablar y soltarlo al terminar. Desactívalo si prefieres usar solo el toque normal.</string>
+  <string name="tts_hold_to_listen_desc">En el modo llamada, toca el micrófono para activar o desactivar el manos libres, o mantenlo pulsado para hablar; al soltar, el micrófono queda desactivado. Desactívalo si prefieres usar solo el toque normal.</string>
   <string name="tts_call_visualizer">Visualizador de llamada</string>
   <string name="tts_visualizer_desc">%1$s Reacciona al micrófono y a la voz del TTS.</string>
   <string name="tts_speed_label">Velocidad (0.5 - 2.0)</string>
